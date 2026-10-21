@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from pathlib import Path
 
 import anndata as ad
@@ -12,6 +13,10 @@ import torch
 from sklearn.cluster import MiniBatchKMeans
 
 from src.approaches.population_transformer.anchored import weighted_population_without_replacement
+from src.approaches.population_transformer.gene_correlation_decoder import (
+    correlation_preservation, fit_correlation_slopes_full)
+from src.approaches.population_transformer.marginal_mapping import (
+    calibrate_split_alpha, map_marginals, predict_group_marginals)
 from src.approaches.population_transformer.nonlinear_pca import ApproximateKernelPCA, GroupTransitionTransformer
 from src.m0_contract import validate_task1_output
 from src.scripts.run_e028_official_only import ARCHITECTURES, read_partition, seed_all
@@ -95,6 +100,26 @@ def selective_group_expression(
     }
 
 
+def scale_prediction(prediction: dict, source_state: dict, magnitude: float) -> dict:
+    """E040: scale predicted center displacement and log-proportion change by `magnitude`.
+
+    magnitude == 1 returns the prediction untouched (bitwise default behaviour).
+    Dispersion is not scaled. Proportions are renormalised after scaling.
+    """
+    if magnitude == 1.0:
+        return prediction
+    floor = np.float64(1e-8)
+    log_source = np.log(np.maximum(source_state["proportion"].astype(np.float64), floor))
+    log_pred = np.log(np.maximum(prediction["proportion"].astype(np.float64), floor))
+    proportion = np.exp(log_source + magnitude * (log_pred - log_source))
+    proportion /= proportion.sum()
+    scaled = dict(prediction)
+    scaled["proportion"] = proportion.astype(np.float32)
+    scaled["latent_mean"] = (source_state["latent_mean"] + magnitude * (
+        prediction["latent_mean"] - source_state["latent_mean"])).astype(np.float32)
+    return scaled
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--e85", type=Path, default=Path("data/E85.h5ad"))
@@ -123,12 +148,35 @@ def main() -> None:
     parser.add_argument("--zero-change-scales", nargs="+", type=float, default=None)
     parser.add_argument("--models", nargs="+", choices=["group_delta", "small", "medium"],
                         default=["group_delta", "small", "medium"])
+    parser.add_argument("--magnitude-gamma", type=float, default=1.0,
+                        help="E040: scale of predicted displacement/log-proportion change (1 = unchanged)")
+    parser.add_argument("--prediction-npz", type=Path, default=None,
+                        help="E043: use this predicted state (proportion/latent_mean/latent_dispersion) for 'small' instead of a checkpoint")
+    parser.add_argument("--dump-prediction", type=Path, default=None,
+                        help="E043: save the (post-gamma) small predicted state and the input state to this npz")
+    parser.add_argument("--predict-only", action="store_true", help="E043: stop after --dump-prediction")
+    parser.add_argument("--nonhvg-zero-mode", choices=["beta", "copy"], default="beta",
+                        help="E049: non-input genes with zero anchor (beta = current rule)")
+    parser.add_argument("--nonhvg-expressed-mode", choices=["decoder", "copy", "correlation"], default="decoder",
+                        help="E049: non-input genes with expressed anchor (decoder = current rule)")
+    parser.add_argument("--corr-k", type=int, default=10)
+    parser.add_argument("--corr-ridge", type=float, default=1.0)
+    parser.add_argument("--corr-min-cells", type=int, default=20)
+    parser.add_argument("--small-architecture", nargs=3, type=int, metavar=("MODEL_DIM", "HEADS", "LAYERS"), default=None,
+                        help="E052: architecture of the 'small' checkpoint (default: ARCHITECTURES['small'])")
+    parser.add_argument("--marginal-mode", choices=["none", "composition", "shift", "shift_floor"], default="none",
+                        help="E053: quantile-map per-gene marginals of the generator output (none = current path)")
+    parser.add_argument("--marginal-bins", type=int, default=5)
+    parser.add_argument("--marginal-min-cells", type=int, default=10)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--generation-seed", type=int, default=None,
+                        help="E046: seed of cell sampling/decoding only (data split, encoder, K-means keep --seed); default = --seed")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     seed_all(args.seed, args.threads)
+    gen_seed = args.seed if args.generation_seed is None else args.generation_seed
     output_cells = args.n_cells if args.n_cells is not None else args.test_cells
     if not args.final_e10 and output_cells != args.test_cells:
         raise ValueError("n_cells is only distinct from test_cells for --final-e10")
@@ -203,36 +251,111 @@ def main() -> None:
     for name, checkpoint_path in (("small", args.small_checkpoint), ("medium", args.medium_checkpoint)):
         if name not in args.models:
             continue
-        architecture = ARCHITECTURES[name]
+        if name == "small" and args.prediction_npz is not None:
+            with np.load(args.prediction_npz) as stored:
+                predictions[name] = {key: stored[key].astype(np.float32) for key in
+                                     ("proportion", "latent_mean", "latent_dispersion")}
+            checkpoints[name] = {"prediction_npz": str(args.prediction_npz)}
+            continue
+        architecture = (dict(zip(("model_dim", "heads", "layers"), args.small_architecture))
+                        if name == "small" and args.small_architecture is not None else ARCHITECTURES[name])
         model = GroupTransitionTransformer(args.latent_dim, args.groups, architecture["model_dim"], architecture["heads"], architecture["layers"], 0.05).to(device)
         saved = torch.load(checkpoint_path, map_location=device, weights_only=False)
         model.load_state_dict(saved["state_dict"])
         model.eval()
         with torch.no_grad():
             raw = model(torch.tensor(input_features[None], device=device), ids)
-        predictions[name] = {key: value[0].cpu().numpy().astype(np.float32) for key, value in raw.items()}
+        predictions[name] = scale_prediction(
+            {key: value[0].cpu().numpy().astype(np.float32) for key, value in raw.items()},
+            input_state, args.magnitude_gamma)
         checkpoints[name] = {"epoch": int(saved["epoch"]), "validation_loss": float(saved["validation_loss"])}
 
+    if args.dump_prediction is not None and "small" in predictions:
+        args.dump_prediction.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(args.dump_prediction, **predictions["small"],
+                 **{f"input_{key}": value for key, value in input_state.items()})
+    if args.predict_only:
+        return
+
+    three_class = None
+    suffix = ""
+    correlation_report = None
+    details = None
+    if args.nonhvg_zero_mode != "beta" or args.nonhvg_expressed_mode != "decoder":
+        W = None
+        if args.nonhvg_expressed_mode == "correlation":
+            W, correlation_report, details = fit_correlation_slopes_full(
+                np.concatenate([e85[0][0], e95[0][0]]), np.concatenate([e85[1][0], e95[1][0]]), selected,
+                k=args.corr_k, ridge=args.corr_ridge, min_cells=args.corr_min_cells, train_split=len(e85[0][0]))
+        three_class = {"selected": selected, "W": W, "nonhvg_zero_mode": args.nonhvg_zero_mode,
+                       "nonhvg_expressed_mode": args.nonhvg_expressed_mode}
+        suffix = ("_zcopy" if args.nonhvg_zero_mode == "copy" else "") + (
+            {"copy": "_ecopy", "correlation": "_ecorr"}.get(args.nonhvg_expressed_mode, ""))
+    preservation = {}
     metrics: dict[str, dict] = {}
     contracts = {}
     activation_stats = {}
+    marginal_report = None
+    marginal_alpha = None
+    if args.marginal_mode != "none":
+        if not args.zero_change_scales or three_class is not None:
+            raise ValueError("--marginal-mode requires --zero-change-scales and the default decoder")
+        marginal_alpha = calibrate_split_alpha(e85[0][0], train_labels85, e95[0][0], train_labels95, args.groups,
+                                               args.marginal_bins, args.marginal_min_cells)
+        marginal_report = {"mode": args.marginal_mode, "alpha": marginal_alpha, "models": {}}
     for name, prediction in predictions.items():
         if args.zero_change_scales:
-            zero_matrices, labels = generate_zero_weighted(
-                prediction, input_state, source_latent, source, source_labels, encoder,
-                output_cells, args.seed, group_support, args.zero_change_scales,
-            )
-            variants = [(f"zero_{beta:g}", normalize_log1p_cp10k(matrix))
+            anchor_zero = None
+            if args.marginal_mode == "none":
+                zero_matrices, labels = generate_zero_weighted(
+                    prediction, input_state, source_latent, source, source_labels, encoder,
+                    output_cells, gen_seed, group_support, args.zero_change_scales, three_class=three_class,
+                )
+            else:
+                zero_matrices, labels, anchor_zero = generate_zero_weighted(
+                    prediction, input_state, source_latent, source, source_labels, encoder,
+                    output_cells, gen_seed, group_support, args.zero_change_scales, return_anchor_zero=True,
+                )
+                started = time.time()
+                eff = prediction["proportion"].copy()
+                eff[np.bincount(source_labels, minlength=args.groups) == 0] = 0
+                eff /= eff.sum()
+                present = [int(g) for g in np.flatnonzero(eff > 0)]
+                shifted = args.marginal_mode in ("shift", "shift_floor")
+                delta_mu = None
+                if shifted:
+                    loading = encoder.decoder_[:-1]
+                    delta_mu = {g: (prediction["latent_mean"][g] - input_state["latent_mean"][g]) @ loading for g in present}
+                marginals = predict_group_marginals(source, source_labels, present, delta_mu,
+                                                    marginal_alpha if shifted else None)
+                diagnostics = {}
+                for beta in list(zero_matrices):
+                    zero_matrices[beta], diagnostics[str(beta)] = map_marginals(
+                        zero_matrices[beta], labels, source, source_labels, marginals, gen_seed,
+                        keep_floor_mask=anchor_zero[beta] if args.marginal_mode == "shift_floor" else None)
+                marginal_report["models"][name] = {"seconds": time.time() - started, "diagnostics": diagnostics}
+                del anchor_zero
+            if details is not None:  # E049 diagnostic: correlation with top-k partners vs real E9.5 train cells
+                beta0 = args.zero_change_scales[0]
+                baseline, _ = generate_zero_weighted(
+                    prediction, input_state, source_latent, source, source_labels, encoder,
+                    output_cells, gen_seed, group_support, [beta0])
+                preservation[name] = correlation_preservation(
+                    {"decoder": baseline[float(beta0)], suffix.strip("_") or "current": zero_matrices[float(beta0)]},
+                    e95[0][0], selected, details, seed=args.seed)
+                del baseline
+            msuffix = {"none": "", "composition": "_mcomp", "shift": "_mshift", "shift_floor": "_mshiftf"}[args.marginal_mode]
+            variants = [(f"zero_{beta:g}{suffix}{msuffix}", normalize_log1p_cp10k(matrix))
                         for beta, matrix in zero_matrices.items()]
-            if not args.final_e10:
-                decoder, _ = generate(prediction, input_state, source_latent, source, source_labels, encoder, output_cells, args.seed)
+            if not args.final_e10 and args.marginal_mode == "none":
+                decoder, _ = generate(prediction, input_state, source_latent, source, source_labels, encoder, output_cells, gen_seed)
                 variants.insert(0, ("decoder", normalize_log1p_cp10k(decoder)))
         else:
             variants = None
         supported = prediction["proportion"].copy()
         supported[np.bincount(source_labels, minlength=args.groups) == 0] = 0
         supported /= supported.sum()
-        rows = weighted_population_without_replacement(supported, source_labels, output_cells, args.seed)
+        rows = weighted_population_without_replacement(supported, source_labels, output_cells, gen_seed)
         labels = source_labels[rows]
         rigid = normalize_log1p_cp10k(np.maximum(
             source[rows] + np.where(source[rows] > 0, expression_delta[labels] * np.float32(args.expressed_scale), 0), 0,
@@ -242,13 +365,13 @@ def main() -> None:
                 source[rows], labels, expression_delta, activation_mask, confidence,
                 e95[0][0], train_labels95, expressed_scale=args.expressed_scale,
                 activation_scale=args.activation_scale, max_activations_per_cell=args.max_activations_per_cell,
-                seed=args.seed,
+                seed=gen_seed,
             )
             activation_stats[name] = stats
             if args.final_e10:
                 variants = (("selective", selective),)
             else:
-                decoder, _ = generate(prediction, input_state, source_latent, source, source_labels, encoder, output_cells, args.seed)
+                decoder, _ = generate(prediction, input_state, source_latent, source, source_labels, encoder, output_cells, gen_seed)
                 decoder = normalize_log1p_cp10k(decoder)
                 variants = (("decoder", decoder), ("rigid", rigid), ("selective", selective))
         for variant, matrix in variants:
@@ -279,6 +402,10 @@ def main() -> None:
             "eligible_per_group_min_median_max": [int(eligible.min()), float(np.median(eligible)), int(eligible.max())],
         },
         "checkpoints": checkpoints,
+        "correlation_decoder": correlation_report,
+        "correlation_preservation": preservation or None,
+        "marginal_mapping": marginal_report,
+        "nonhvg_modes": {"zero": args.nonhvg_zero_mode, "expressed": args.nonhvg_expressed_mode},
         "interpretation": "E10.5 extrapolation without target access" if args.final_e10 else "known E8.5-to-E9.5 transition only; not E10.5 predictiveness",
     }
     (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2, default=str) + "\n")

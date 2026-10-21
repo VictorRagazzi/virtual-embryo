@@ -38,7 +38,20 @@ validação + arquivo .h5ad
 
 ## 2. Princípios
 
-### 2.1 O espaço principal é o embedding do scGPT
+### 2.0 Decisão D-ENC-001 (2026-10-15) — encoder efetivo
+
+> **Esta decisão substitui, para o pipeline de submissão, o desenho com scGPT descrito em 2.1, 3.2, 4 e 8, que fica preservado como histórico.**
+>
+> Desde E028, todos os experimentos e candidatas (E028–E038, incluindo a melhor submissão E036) usam `ApproximateKernelPCA` de `src/approaches/population_transformer/nonlinear_pca.py`: Nyström-RBF (256 landmarks, gamma 0,002, ridge 0,01) seguido de PCA 32D sobre 512 genes. O scGPT não é carregado nesses pipelines (só importado indiretamente via `run_scgpt_roundtrip.py`). A troca não havia sido registrada: E027 testou e rejeitou a substituição, e E028 a adotou sem justificativa explícita.
+>
+> O responsável formalizou a decisão em 2026-10-15:
+>
+> - o encoder do pipeline de submissão é Nyström-RBF + PCA (não é foundation model nem fonte externa de dados; é ajustado só nos dados permitidos);
+> - o componente "estilo LLM" da abordagem é o Transformer temporal sobre grupos/populações;
+> - o scGPT (M001) fica como histórico/ablação e não deve entrar em submissão sem nova decisão, dado que a regra oficial proíbe uso de dado retido "through a model pre-trained on it" e o corpus do M001 não tem manifesto de estágios;
+> - continua vedado introduzir outro foundation model sem decisão explícita.
+
+### 2.1 O espaço principal é o embedding do scGPT (histórico, ver D-ENC-001)
 
 O único embedding celular usado pela nova abordagem será o do scGPT. Não haverá combinação com Mouse Geneformer nem um segundo encoder celular na primeira versão.
 

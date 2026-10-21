@@ -1,0 +1,20 @@
+{
+  "task": "T1",
+  "reference_total": 55.21,
+  "items": [
+    {
+      "id": "e053_m1_shift_seed43",
+      "file": "outputs/population_transformer/E053/final_M1/e10_5_small_zero_0.01_mshift_1500.h5ad",
+      "sha256_prefix": "6a896bfaad72",
+      "model": "E053 M1 marginal shift seed43 beta0.01",
+      "experiment": "E053"
+    },
+    {
+      "id": "e040_seed43_g1.25_beta0.01",
+      "file": "outputs/population_transformer/E040/seed43_g1.25_beta0.01/e10_5_small_zero_0.01_1500.h5ad",
+      "sha256_prefix": "f7246d6f8081",
+      "model": "E040 seed43 gamma1.25 beta0.01",
+      "experiment": "E040"
+    }
+  ]
+}

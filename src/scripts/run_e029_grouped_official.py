@@ -12,8 +12,10 @@ import torch
 from sklearn.cluster import MiniBatchKMeans
 
 from src.approaches.population_transformer.anchored import weighted_population_without_replacement
+from src.approaches.population_transformer.gene_space_loss import (
+    gene_direction_loss, group_pseudobulk_delta, group_weights)
 from src.approaches.population_transformer.nonlinear_pca import (
-    ApproximateKernelPCA, GroupTransitionTransformer, decode_variants, decode_zero_weighted_change)
+    ApproximateKernelPCA, GroupTransitionTransformer, decode_three_class, decode_variants, decode_zero_weighted_change)
 from src.m0_contract import validate_task1_output
 from src.scripts.run_e028_official_only import ARCHITECTURES, read_partition, seed_all
 from src.scripts.run_m3_known_population import expression_metrics
@@ -38,9 +40,17 @@ def state_loss(prediction, target, observed):
     return loss + (prediction["latent_dispersion"][:, observed] - target["latent_dispersion"][observed]).square().mean()
 
 
+def gene_terms(source_expression, source_labels, target_expression, target_labels, target_proportion, groups, device):
+    """E045: tensors for gene_direction_loss from one (source, target) partition pair."""
+    delta, present = group_pseudobulk_delta(source_expression, source_labels, target_expression, target_labels, groups)
+    return {"target_delta": torch.tensor(delta, device=device),
+            "weights": torch.tensor(group_weights(target_proportion, present), device=device)}
+
+
 def fit_model(name, architecture, train_features, train_target, validation_features, validation_target,
-              validation_observed, args, device):
-    torch.manual_seed(args.seed)
+              validation_observed, args, device, genes=None):
+    """``genes`` (E045, optional): {"decoder_weight", "train": gene_terms, "validation": gene_terms}."""
+    torch.manual_seed(args.seed if args.model_seed is None else args.model_seed)
     model = GroupTransitionTransformer(args.latent_dim, args.groups, architecture["model_dim"],
                                        architecture["heads"], architecture["layers"], args.dropout).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=1e-4)
@@ -51,12 +61,29 @@ def fit_model(name, architecture, train_features, train_target, validation_featu
     val_x = torch.tensor(validation_features[None], device=device)
     val_target = {key: torch.tensor(value, device=device) for key, value in validation_target.items()}
     best = float("inf"); bad = 0; history = []; checkpoint = args.output_dir / f"{name}_checkpoint.pt"
+    weight = args.gene_direction_weight
+
+    def gene_loss(prediction, x, terms):
+        return gene_direction_loss(prediction["latent_mean"], x[..., 1:1 + args.latent_dim], genes["decoder_weight"],
+                                   terms["target_delta"], terms["weights"])
+
     for epoch in range(args.epochs):
         model.train(); optimizer.zero_grad(set_to_none=True); prediction = model(train_x, ids)
-        loss = state_loss(prediction, target, train_observed); loss.backward(); optimizer.step()
+        loss = state_loss(prediction, target, train_observed); record = {}
+        if weight > 0:
+            gene = gene_loss(prediction, train_x, genes["train"])
+            record = {"train_state_loss": float(loss.detach()), "train_gene_loss": float(gene.detach())}
+            loss = loss + weight * gene
+        loss.backward(); optimizer.step()
         model.eval()
-        with torch.no_grad(): validation = float(state_loss(model(val_x, ids), val_target, validation_observed))
-        history.append({"epoch": epoch, "train_loss": float(loss.detach()), "validation_loss": validation})
+        with torch.no_grad():
+            val_prediction = model(val_x, ids)
+            validation = float(state_loss(val_prediction, val_target, validation_observed))
+            if weight > 0:  # E045: checkpoint/early stopping stay on the validation state_loss only
+                val_gene = float(gene_loss(val_prediction, val_x, genes["validation"]))
+                record |= {"validation_state_loss": validation, "validation_gene_loss": val_gene,
+                           "validation_total_loss": validation + weight * val_gene}
+        history.append({"epoch": epoch, "train_loss": float(loss.detach()), "validation_loss": validation, **record})
         if validation < best - 1e-8:
             best = validation; bad = 0
             torch.save({"state_dict": model.state_dict(), "epoch": epoch, "validation_loss": validation}, checkpoint)
@@ -81,7 +108,7 @@ def generate(prediction, source_state, source_latent, source_expression, source_
 
 
 def generate_zero_weighted(prediction, source_state, source_latent, source_expression, source_labels,
-                           encoder, n_cells, seed, group_support, betas):
+                           encoder, n_cells, seed, group_support, betas, three_class=None, return_anchor_zero=False):
     """Generate E029 latents and shrink decoder changes only at anchor zeros."""
     supported = prediction["proportion"].copy()
     supported[np.bincount(source_labels, minlength=len(supported)) == 0] = 0
@@ -90,10 +117,21 @@ def generate_zero_weighted(prediction, source_state, source_latent, source_expre
     groups = source_labels[selected]
     scale = prediction["latent_dispersion"][groups] / np.maximum(source_state["latent_dispersion"][groups], 1e-4)
     latent = prediction["latent_mean"][groups] + (source_latent[selected] - source_state["latent_mean"][groups]) * np.clip(scale, 0, 3)
-    matrices = {float(beta): decode_zero_weighted_change(
-        encoder, latent.astype(np.float32), source_latent[selected], source_expression[selected],
-        groups, group_support, float(beta),
-    ) for beta in betas}
+    if return_anchor_zero:  # E053: also return {beta: anchor == 0}; only for the default decoder
+        pairs = {float(beta): decode_zero_weighted_change(
+            encoder, latent.astype(np.float32), source_latent[selected], source_expression[selected],
+            groups, group_support, float(beta), return_anchor_zero=True) for beta in betas}
+        return {b: v[0] for b, v in pairs.items()}, groups, {b: v[1] for b, v in pairs.items()}
+    if three_class is None:  # default path: unchanged
+        matrices = {float(beta): decode_zero_weighted_change(
+            encoder, latent.astype(np.float32), source_latent[selected], source_expression[selected],
+            groups, group_support, float(beta),
+        ) for beta in betas}
+    else:  # E049: dict with selected, W, nonhvg_zero_mode, nonhvg_expressed_mode
+        matrices = {float(beta): decode_three_class(
+            encoder, latent.astype(np.float32), source_latent[selected], source_expression[selected],
+            groups, group_support, float(beta), **three_class,
+        ) for beta in betas}
     return matrices, groups
 
 
@@ -108,7 +146,14 @@ def main() -> None:
     p.add_argument("--ridge", type=float, default=.01); p.add_argument("--epochs", type=int, default=250)
     p.add_argument("--patience", type=int, default=25); p.add_argument("--dropout", type=float, default=.05)
     p.add_argument("--learning-rate", type=float, default=1e-3); p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--model-seed", type=int, default=None, help="E040: seed only for model init/dropout (default: --seed)")
     p.add_argument("--threads", type=int, default=4); p.add_argument("--device", choices=["auto","cpu","cuda"], default="auto")
+    p.add_argument("--models", nargs="+", choices=list(ARCHITECTURES), default=list(ARCHITECTURES))
+    p.add_argument("--small-architecture", nargs=3, type=int, metavar=("MODEL_DIM", "HEADS", "LAYERS"), default=None,
+                   help="E052: override the 'small' architecture (default: ARCHITECTURES['small'])")
+    p.add_argument("--gene-direction-weight", type=float, default=0.0,
+                   help="E045: weight of 1-cos between decoded center deltas and real group pseudobulk deltas "
+                        "in the 32,285-gene space (0 = original state_loss, bit-identical)")
     args = p.parse_args(); args.output_dir.mkdir(parents=True, exist_ok=True); seed_all(args.seed, args.threads)
     if "_ex" in args.e85.name or "_ex" in args.e95.name: raise ValueError("E029 forbids _ex sources")
     device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else args.device if args.device != "auto" else "cpu")
@@ -134,10 +179,20 @@ def main() -> None:
             "latent_mean": states[0][2][0]["latent_mean"] + states[1][0][0]["latent_mean"] - states[0][0][0]["latent_mean"],
             "latent_dispersion": np.maximum(states[0][2][0]["latent_dispersion"] + states[1][0][0]["latent_dispersion"] - states[0][0][0]["latent_dispersion"], 0),
         }}
-    checkpoints = {}; ids = torch.arange(args.groups, device=device)[None]
-    for name, architecture in ARCHITECTURES.items():
+    checkpoints = {}; ids = torch.arange(args.groups, device=device)[None]; genes_terms = None
+    if args.gene_direction_weight > 0:
+        genes_terms = {"decoder_weight": torch.tensor(encoder.decoder_[:-1], device=device),
+                       **{name: gene_terms(e85[part][0], states[0][part][2], e95[part][0], states[1][part][2],
+                                           states[1][part][0]["proportion"], args.groups, device)
+                          for name, part in (("train", 0), ("validation", 1))}}
+    architectures = dict(ARCHITECTURES)
+    if args.small_architecture is not None:
+        architectures["small"] = dict(zip(("model_dim", "heads", "layers"), args.small_architecture))
+    for name, architecture in architectures.items():
+        if name not in args.models:
+            continue
         model, checkpoint = fit_model(name, architecture, states[0][0][1], states[1][0][0], states[0][1][1],
-                                      states[1][1][0], validation_observed, args, device)
+                                      states[1][1][0], validation_observed, args, device, genes_terms)
         model.eval()
         with torch.no_grad(): raw = model(torch.tensor(states[0][2][1][None], device=device), ids)
         predictions[name] = {key: value[0].cpu().numpy().astype(np.float32) for key, value in raw.items()}
@@ -158,7 +213,7 @@ def main() -> None:
                                  ("target", target, target_labels)):
         output = ad.AnnData(matrix, obs={"celltype": labels}, var={"gene": genes}); output.var_names = genes
         output.write_h5ad(args.output_dir / f"{name}.h5ad", compression="gzip")
-    result = {"metrics": metrics, "checkpoints": checkpoints, "architectures": ARCHITECTURES,
+    result = {"metrics": metrics, "checkpoints": checkpoints, "architectures": architectures,
               "groups": args.groups, "group_definition": "joint KMeans on disjoint E85/E95 training cells",
               "pairing": "same cluster id across stages; no cell pairs", "external_ex_used": False}
     (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")

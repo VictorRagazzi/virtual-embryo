@@ -74,6 +74,27 @@ Uso não permitido:
 
 Toda contribuição do Qwen deve ser tratada como código não confiável: revisar, executar testes e registrar no experimento quando afetar código ou resultado. Use `OLLAMA_BASE_URL` e `OLLAMA_MODEL` se já estiverem configuradas; não invente porta nem nome do modelo e não bloqueie um marco se o serviço estiver indisponível.
 
+## Auxiliar externo via opencode/DeepSeek
+
+Autorizado pelo responsável em 2026-10-15. O `opencode` (`~/.opencode/bin/opencode`, modelo `opencode/deepseek-v4.1-flash-free`) pode ser chamado de forma não interativa com `opencode run "<pedido>"` para economizar chamadas ao agente principal. As permissões ficam em `opencode.json` na raiz e são restritivas: leitura de código e docs, busca, consultas web e comandos `git`/`ls`/`wc` somente leitura; escrita, subagentes, diretórios externos e demais comandos shell negados; leitura de `.env`, `data/`, `outputs/`, `models/`, `predictions/` e arquivos de dados/pesos (`.h5ad`, `.npy`, `.pt` etc.) negada.
+
+Uso permitido:
+
+- exploração e resumo de código, docs e histórico Git;
+- localizar onde algo é implementado;
+- pesquisa web de documentação, datasets e regras (sem download);
+- escrever código, inclusive científico (gerador, métricas, normalização, estatística, pipeline de dados), como texto ou patch, a ser aplicado, revisado e testado pelo agente principal (liberado pelo responsável em 2026-10-19).
+
+O DeepSeek tem pouco contexto: mande pedidos pequenos e autocontidos (uma função ou um arquivo por vez), com assinaturas, caminhos e o código relevante colados no pedido, em vez de pedir que leia o repositório.
+
+Uso não permitido: as restrições do Qwen/Ollama acima, exceto a de escrever código, liberada no item anterior. Além disso, por ser um serviço externo gratuito, cujo conteúdo enviado pode ser retido pelo provedor:
+
+- não enviar `.env`, segredos, dados de expressão, `.h5ad`, checkpoints nem amostras de `outputs/`;
+- não afrouxar `opencode.json` nem usar `--auto` para contornar negações sem decisão do responsável;
+- não usá-lo para decisões experimentais (arquitetura, desenho, seleção de configurações, interpretação de resultados).
+
+Toda saída do DeepSeek é não confiável: revisar, testar e, se afetar código ou resultado, registrar no experimento. O pipeline científico não pode depender do opencode.
+
 ## Validação obrigatória
 
 Para cada marco:
