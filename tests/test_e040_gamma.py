@@ -36,3 +36,16 @@ def test_gamma_zero_returns_source():
     out = scale_prediction(pred, source, 0.0)
     np.testing.assert_allclose(out["proportion"], source["proportion"], atol=1e-6)
     np.testing.assert_allclose(out["latent_mean"], source["latent_mean"], atol=1e-6)
+
+
+def test_group_gamma_constant_matches_scalar_and_rows_scale():
+    source, pred = case()
+    np.testing.assert_allclose(scale_prediction(pred, source, np.full(3, 1.25))["latent_mean"],
+                               scale_prediction(pred, source, 1.25)["latent_mean"], atol=1e-6)
+    g = np.array([0.5, 1.0, 2.0])
+    out = scale_prediction(pred, source, g)
+    np.testing.assert_allclose(out["latent_mean"] - source["latent_mean"],
+                               g[:, None] * (pred["latent_mean"] - source["latent_mean"]), atol=1e-6)
+    lr = np.log(out["proportion"] / source["proportion"])
+    target = g * np.log(pred["proportion"] / source["proportion"])
+    np.testing.assert_allclose(lr - lr.mean(), target - target.mean(), atol=1e-5)

@@ -100,14 +100,16 @@ def selective_group_expression(
     }
 
 
-def scale_prediction(prediction: dict, source_state: dict, magnitude: float) -> dict:
+def scale_prediction(prediction: dict, source_state: dict, magnitude) -> dict:
     """E040: scale predicted center displacement and log-proportion change by `magnitude`.
 
+    `magnitude` is a scalar or (E054) one value per group.
     magnitude == 1 returns the prediction untouched (bitwise default behaviour).
     Dispersion is not scaled. Proportions are renormalised after scaling.
     """
-    if magnitude == 1.0:
+    if np.isscalar(magnitude) and magnitude == 1.0:
         return prediction
+    magnitude = np.asarray(magnitude, dtype=np.float64)
     floor = np.float64(1e-8)
     log_source = np.log(np.maximum(source_state["proportion"].astype(np.float64), floor))
     log_pred = np.log(np.maximum(prediction["proportion"].astype(np.float64), floor))
@@ -116,6 +118,8 @@ def scale_prediction(prediction: dict, source_state: dict, magnitude: float) -> 
     scaled = dict(prediction)
     scaled["proportion"] = proportion.astype(np.float32)
     scaled["latent_mean"] = (source_state["latent_mean"] + magnitude * (
+        prediction["latent_mean"] - source_state["latent_mean"]) if magnitude.ndim == 0 else
+        source_state["latent_mean"] + magnitude[:, None] * (
         prediction["latent_mean"] - source_state["latent_mean"])).astype(np.float32)
     return scaled
 
@@ -150,6 +154,8 @@ def main() -> None:
                         default=["group_delta", "small", "medium"])
     parser.add_argument("--magnitude-gamma", type=float, default=1.0,
                         help="E040: scale of predicted displacement/log-proportion change (1 = unchanged)")
+    parser.add_argument("--group-gamma-json", type=Path, default=None,
+                        help="E054: json with key 'group_gamma' (one value per group); overrides --magnitude-gamma")
     parser.add_argument("--prediction-npz", type=Path, default=None,
                         help="E043: use this predicted state (proportion/latent_mean/latent_dispersion) for 'small' instead of a checkpoint")
     parser.add_argument("--dump-prediction", type=Path, default=None,
@@ -248,6 +254,11 @@ def main() -> None:
     predictions = {"group_delta": group_delta_prediction} if "group_delta" in args.models else {}
     checkpoints = {}
     ids = torch.arange(args.groups, device=device)[None]
+    magnitude = args.magnitude_gamma
+    if args.group_gamma_json is not None:
+        magnitude = np.asarray(json.loads(args.group_gamma_json.read_text())["group_gamma"], dtype=np.float64)
+        if magnitude.shape != (args.groups,):
+            raise ValueError("group_gamma must have one value per group")
     for name, checkpoint_path in (("small", args.small_checkpoint), ("medium", args.medium_checkpoint)):
         if name not in args.models:
             continue
@@ -267,7 +278,7 @@ def main() -> None:
             raw = model(torch.tensor(input_features[None], device=device), ids)
         predictions[name] = scale_prediction(
             {key: value[0].cpu().numpy().astype(np.float32) for key, value in raw.items()},
-            input_state, args.magnitude_gamma)
+            input_state, magnitude)
         checkpoints[name] = {"epoch": int(saved["epoch"]), "validation_loss": float(saved["validation_loss"])}
 
     if args.dump_prediction is not None and "small" in predictions:

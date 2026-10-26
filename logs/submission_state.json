@@ -1,0 +1,85 @@
+{
+ "e052_d32_h4_l2_seed51": {
+  "submission_id": "6a71ba6e53724274a0dcad018abe4a59",
+  "status": "scored",
+  "headline": 51.4142
+ },
+ "e052_d32_h4_l1_seed51": {
+  "skipped": true
+ },
+ "e053_m1_shift_seed43": {
+  "submission_id": "76f5808e17e0497ab65e1853e58d9b4b",
+  "status": "scored",
+  "headline": 55.6221
+ },
+ "e040_seed43_g1.25_beta0.01": {
+  "submission_id": "2495a0c185cc4980bf5a9c87eaccc6b0",
+  "status": "scored",
+  "headline": 56.8065
+ },
+ "e040_seed43_g1_beta0": {
+  "submission_id": "40dd96b60ee74521842cc375315d0c6c",
+  "status": "scored",
+  "headline": 55.5896
+ },
+ "e043_seed53_g1_beta0.01": {
+  "submission_id": "cc86c05ea5274713bf479716f480de12",
+  "status": "scored",
+  "headline": 54.0126
+ },
+ "e052_d32_h4_l1_seed51_forced": {
+  "submission_id": "94c853d3cf1144df8957b9b72423888c",
+  "status": "scored",
+  "headline": 52.9571
+ },
+ "e054_seed43_groupgamma_lb1.25_beta0.01": {
+  "submission_id": "e4a65f3f30f8417385de10642d08d8c3",
+  "status": "scored",
+  "headline": 56.0249
+ },
+ "e055_seed43_continuity_lb1.25_beta0.01": {
+  "submission_id": "aad026b6dcb04f809f67f701cf4aab27",
+  "status": "scored",
+  "headline": 56.7889
+ },
+ "e057_seed43_inv054_lb1.25_beta0.01": {
+  "submission_id": "0d34356d0e094a279ee2f6ea355df3b9",
+  "status": "scored",
+  "headline": 56.9657
+ },
+ "e040_seed43_g1.5_beta0.01": {
+  "submission_id": "c216cb9f5f1242008a701325fcbd5cdd",
+  "status": "scored",
+  "headline": 57.0748
+ },
+ "e040_seed43_g2_beta0.01": {
+  "submission_id": "b9b67b32207541ffb579d6cfc6bcb13f",
+  "status": "scored",
+  "headline": 57.2982
+ },
+ "e040_seed43_g2.5_beta0.01": {
+  "submission_id": "cc1c630f384f487d81009102d468f603",
+  "status": "scored",
+  "headline": 56.1462
+ },
+ "e040_e052_d32_h4_l1_seed51_g2_beta0.01": {
+  "submission_id": "4627221d53d34420b4a027f44a76cde4",
+  "status": "scored",
+  "headline": 53.2158
+ },
+ "e059_seed53_g2_beta0.01": {
+  "submission_id": "0ebaf0a2b3374a079bd35fb95bc88b2c",
+  "status": "scored",
+  "headline": 56.5337
+ },
+ "e060_seed43_inv054_lb2_beta0.01": {
+  "submission_id": "aa492fd6ecc84532a4a4a1484f18e191",
+  "status": "scored",
+  "headline": 58.2302
+ },
+ "e058_medium_seed43_g2_beta0.01": {
+  "submission_id": "8d3a21953f424714b5ce23abf89cc1cf",
+  "status": "scored",
+  "headline": 47.0293
+ }
+}

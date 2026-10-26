@@ -1552,6 +1552,14 @@ Leituras:
 
 - **LB e040_seed43_g1_beta0** (2026-10-21T00:39:21+00:00, submissão `40dd96b60ee74521842cc375315d0c6c`): status `scored`; total **55.5896** (DE 49.6714, direção 57.7981, MMD 60.3368, variograma 53.106); rank 134/367; referência 56.81 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
 
+- **LB e040_seed43_g1.5_beta0.01** (2026-10-22T00:52:28+00:00, submissão `c216cb9f5f1242008a701325fcbd5cdd`): status `scored`; total **57.0748** (DE 50.6735, direção 57.739, MMD 64.9384, variograma 52.451); rank 132/369; referência 56.81 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
+- **LB e040_seed43_g2_beta0.01** (2026-10-22T00:54:25+00:00, submissão `b9b67b32207541ffb579d6cfc6bcb13f`): status `scored`; total **57.2982** (DE 50.447, direção 57.3409, MMD 65.6026, variograma 53.3523); rank 126/369; referência 56.81 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
+- **LB e040_seed43_g2.5_beta0.01** (2026-10-22T00:59:08+00:00, submissão `cc1c630f384f487d81009102d468f603`): status `scored`; total **56.1462** (DE 51.1327, direção 56.6421, MMD 63.5477, variograma 50.6911); rank 126/369; referência 57.3 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
+- **LB e040_e052_d32_h4_l1_seed51_g2_beta0.01** (2026-10-22T01:01:47+00:00, submissão `4627221d53d34420b4a027f44a76cde4`): status `scored`; total **53.2158** (DE 46.0275, direção 53.7666, MMD 61.1393, variograma 49.6274); rank 126/369; referência 57.3 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
 ### E043 — Ensemble de 24 seeds de checkpoint e seleção por val loss (base E036)
 
 **Hipóteses (pré-registradas em `outputs/population_transformer/E043/config.json`, antes dos arquivos finais).** H1: a val loss do treino ordena os checkpoints no leaderboard (escolher a menor entre muitas seeds). H2: a média dos estados E10.5 previstos de muitos checkpoints dá score robusto, ao menos igual ao de uma seed típica.
@@ -1968,6 +1976,8 @@ As duas variantes d32 têm val loss mediana ~25% menor que o small e 9/10 seeds 
 
 - **LB e052_d32_h4_l2_seed51** (2026-10-21T00:04:54+00:00, submissão `6a71ba6e53724274a0dcad018abe4a59`): status `scored`; total **51.4142** (DE 44.7523, direção 54.0979, MMD 55.8458, variograma 49.7396); rank 152/367; referência 55.21 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
 
+- **LB e052_d32_h4_l1_seed51_forced** (2026-10-21T12:42:43+00:00, submissão `94c853d3cf1144df8957b9b72423888c`): status `scored`; total **52.9571** (DE 45.2911, direção 56.4639, MMD 57.8148, variograma 50.8694); rank 136/368; referência 56.81 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
 ### E053 — Marginais por gene previstas e mapeamento de quantis (base seed43 β=0,01)
 
 (Numeração: E052 foi usado por outro agente em paralelo, `run_e052_small_architectures.py`.)
@@ -1997,3 +2007,103 @@ As duas variantes d32 têm val loss mediana ~25% menor que o small e 9/10 seeds 
 
 - **LB e053_m1_shift_seed43** (2026-10-21T00:19:45+00:00, submissão `76f5808e17e0497ab65e1853e58d9b4b`): status `scored`; total **55.6221** (DE 48.2912, direção 60.0791, MMD 60.5251, variograma 51.8598); rank 146/367; referência 55.21 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
 
+
+### E054 — Diagnóstico de γ por grupo (análise local, sem geração)
+
+**Hipótese:** o erro de magnitude do Transformer varia por grupo K-means de forma consistente entre checkpoints, justificando γ_k por grupo em vez de γ global.
+
+**Código/estado:** árvore de trabalho sobre `fefd041`. Script `src/scripts/diagnose_e054_group_gamma.py` (representação idêntica a E036/E040/E043, seed 42; 24 checkpoints small seeds 42–65 com encoder/K-means compartilhados). Comando: `uv run --no-sync python -m src.scripts.diagnose_e054_group_gamma` (pico 3,6 GB RSS). Saída `outputs/population_transformer/E054/{diagnostics,config}.json`.
+
+**Método:** por grupo k, γ_k* = ⟨Δpred_k, Δtrue_k⟩/‖Δpred_k‖² nos centros latentes (Δ = centro − centro fonte; fonte = pool E8.5 2.048, alvo = 512 células E9.5 held-out, sem pareamento). Grupos válidos: ≥10 células na fonte e no alvo (20/32). Bootstrap de 200 sobre células alvo; ganho honesto por 50 split-halves (ajusta γ numa metade, mede resíduo na outra) para γ global, γ_k e γ_k com shrinkage λ∈{1,4,16}. Lado E10.5 (sem alvo): razão ‖Δpred(E9.5→E10.5)‖/‖Δtrue(E8.5→E9.5 treino)‖.
+
+**Resultados (medianas sobre 24 checkpoints):**
+- γ global local ótimo ≈ 0,33–0,43 (seeds 53/43/42); γ_k* < 1 em todos os grupos e checkpoints (mediana 0,15–0,69).
+- Spearman de γ_k* entre checkpoints 0,71 (IQR 0,65–0,77): o perfil relativo entre grupos é estável.
+- Redução do resíduo held-out frente a γ=1: global 0,531; por grupo 0,549; shrunk λ=1 0,549; λ=4 0,542; λ=16 0,535. Por grupo vence o global em 98–100% dos splits, mas o ganho é ≈+1,8 p.p.
+- IC95% de γ_k exclui o γ global em 9/20 grupos (mediana).
+- Spearman γ_k* × razão de deslocamento E10.5: −0,71 (grupos em que o modelo extrapola mais são os que localmente ele exagera).
+
+**Conclusão:** o nível absoluto local (γ≈0,4) contradiz o leaderboard (γ 0,5 < 1 < 1,25 em E040); o local mede o ajuste E8.5→E9.5 (E046), não a extrapolação, logo não serve para fixar o nível. O perfil relativo por grupo é consistente mas o ganho local sobre o global é pequeno.
+
+**Decisão proposta (não executada):** γ_k = γ_LB · r_k, com r_k = γ_k*/γ_global* (mediana entre checkpoints, shrinkage λ=1, normalizado para média ponderada 1) e γ_LB escolhido pelo leaderboard (1,25, melhor conhecido). Testar no checkpoint seed43 β=0,01 com uma submissão; depende de autorização do responsável.
+
+**Candidata E10.5 (2026-10-21, autorizada pelo responsável).** Flag default-preservante `--group-gamma-json` em `run_e031_selective_activation.py` (`scale_prediction` aceita um γ por grupo); teste novo em `tests/test_e040_gamma.py` (4 passam). Perfil `outputs/population_transformer/E054/group_gamma_lb1.25.json`: mediana dos γ_k* dos 24 checkpoints, shrinkage λ=1 (n_k = células alvo/10) para o γ global local mediano 0,376, r_k = γ_k/γ_global, normalizado para média ponderada 1 nos 20 grupos válidos, r_k=1 nos 12 restantes; γ_k = 1,25·r_k ∈ [0,66; 2,03]. Comando: `uv run --no-sync python -m src.scripts.run_e031_selective_activation --output-dir outputs/population_transformer/E054/seed43_groupgamma_lb1.25_beta0.01 --small-checkpoint outputs/population_transformer/E040/train_modelseed43/small_checkpoint.pt --models small --zero-change-scales 0.01 --group-gamma-json outputs/population_transformer/E054/group_gamma_lb1.25.json --latent-dim 32 --groups 32 --seed 42 --threads 4 --device auto --final-e10 --n-cells 1500 --final-source-pool-cells 5000`. Arquivo `e10_5_small_zero_0.01_1500.h5ad`, SHA-256 `863cfe37…52a09c9`, 1500×32285 float32, finitos, ≥0, zeros 0,733; |Δpseudobulk| médio frente a `E040/seed43_g1.25_beta0.01` (LB 56,81) 0,0075. **Critério pré-registrado:** total LB > 56,81 (γ global 1,25 no mesmo checkpoint/β). Aguardando LB.
+
+- **LB e054_seed43_groupgamma_lb1.25_beta0.01** (2026-10-21T12:59:33+00:00, submissão `e4a65f3f30f8417385de10642d08d8c3`): status `scored`; total **56.0249** (DE 49.891, direção 56.9606, MMD 62.9841, variograma 52.084); rank 136/368; referência 56.81 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
+**Leitura do LB (2026-10-21):** 56,02 vs 56,81 do γ global 1,25 no mesmo checkpoint/β — critério NÃO atendido; pior nos quatro componentes (DE 49,9/50,0; direção 57,0/58,4; MMD 63,0/63,7; variograma 52,1/53,1). **CONCLUÍDO_NEGATIVO:** o perfil relativo de γ por grupo estimado em E8.5→E9.5 não transfere para E10.5; o local volta a falhar como seletor (E046). Mantém-se γ global 1,25 (56,81). Não variar λ/nível deste perfil sem nova hipótese.
+
+### E055 — γ por grupo pela continuidade da trajetória (base seed43 β=0,01)
+
+**Hipótese:** grupos cuja extrapolação prevista E9.5→E10.5 continua a direção observada em E8.5→E9.5 seguem um programa persistente e merecem γ maior; grupos que viram merecem γ menor. Perfil sem alvo e sem score local (lição do E054).
+
+**Regra pré-registrada (antes de calcular):** c_k = cos(u_k, v_k), u_k = deslocamento previsto pelo seed43 a partir do pool E9.5 5.000, v_k = deslocamento observado entre os centros de treino E8.5/E9.5; c_k = 0 se o grupo tem <10 células em algum dos três estados. r_k = 1 + 0,5·c_k, média ponderada 1 pelas proporções do pool E9.5; γ_k = 1,25·r_k. Gate: não submeter se Spearman(r_k, r_k E054) > 0,5. Critério: LB > 56,81.
+
+**Código/comandos:** `src/scripts/diagnose_e055_continuity_gamma.py` (`uv run --no-sync python -m src.scripts.diagnose_e055_continuity_gamma`); geração com `run_e031_selective_activation` igual ao E054 trocando `--group-gamma-json outputs/population_transformer/E055/group_gamma_lb1.25.json` e `--output-dir outputs/population_transformer/E055/seed43_continuity_lb1.25_beta0.01`. Saídas em `outputs/population_transformer/E055/`.
+
+**Resultados do perfil:** 26/32 grupos válidos; c_k do seed43 entre 0,51 e 0,79 nos válidos (todos positivos: a extrapolação segue a direção observada); estabilidade de c_k entre os 24 checkpoints Spearman mediano 0,49; Spearman com o r_k do E054 0,41 (gate aprovado); γ_k ∈ [0,97; 1,37]. Na prática o perfil dá ≈1,3 aos grupos válidos e 0,97 aos 6 grupos pequenos. Arquivo E10.5 SHA-256 `1bebf137269dc3f0fdde26d9f3b51e3456b4748ec7389766de2064398aed41ba`, 1500×32285 float32, finito, ≥0.
+
+- **LB e055_seed43_continuity_lb1.25_beta0.01** (2026-10-21T13:08:02+00:00, submissão `aad026b6dcb04f809f67f701cf4aab27`): status `scored`; total **56.7889** (DE 49.5608, direção 58.7391, MMD 64.1837, variograma 52.2939); rank 136/368; referência 56.81 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
+**LB (2026-10-21, submissão `aad026b6…`):** total **56,79** vs 56,81 (γ global 1,25): critério NÃO atendido, empate dentro do ruído do avaliador (≈0,04). Componentes vs referência: DE 49,56/50,00; direção 58,74/58,37; MMD 64,18/63,66; variograma 52,29/53,07. Diferente do E054 (pior em tudo): continuidade sobe direção e MMD, perde DE e variograma. **CONCLUÍDO_NEUTRO.** Nota: o perfil é quase "γ≈1,3 nos grupos válidos e 0,97 nos pequenos", logo confunde continuidade com atenuar grupos raros. A anotação automática falhou (sem linha E055 no STATUS) e foi feita à mão.
+
+### E056 — γ por grupo pela concordância entre checkpoints (tática 1; não submetido)
+
+**Hipótese:** grupos em que os 24 checkpoints (seeds 42–65, encoder/K-means compartilhados) concordam no deslocamento E9.5→E10.5 têm sinal e merecem γ maior; os discordantes são ruído de treino e devem ser atenuados (shrinkage tipo James–Stein).
+
+**Regra pré-registrada:** SNR_k = ‖média_s D_sk‖² / Σ_dim var_s D_sk; r_k = SNR_k/(SNR_k+λ), λ = mediana do SNR nos grupos válidos (≥10 células em E8.5/E9.5 treino e no pool); média ponderada 1 (proporções do pool E9.5) só nos válidos; inválidos r_k = 1; γ_k = 1,25·r_k no seed43 β=0,01. Gate: Spearman(r_k, r_k E055) ≤ 0,5. Critério: LB > 56,81.
+
+**Código/comando:** `src/scripts/diagnose_e056_agreement_gamma.py` (`uv run --no-sync python -m src.scripts.diagnose_e056_agreement_gamma`), que também gera o perfil do E057. Saídas em `outputs/population_transformer/E056/`.
+
+**Resultado:** λ = 1,02; Spearman SNR × tamanho do grupo −0,17 (não é efeito de tamanho); Spearman com o r_k do E055 0,53 (**gate reprovado**) e com o r_k do E054 0,83. **NÃO SUBMETIDO:** o perfil por concordância praticamente reproduz o perfil local do E054 (56,02, negativo). Leitura: os grupos que o modelo exagera localmente são os de menor concordância entre seeds.
+
+### E057 — Perfil E054 invertido (tática 3, checagem de sinal post hoc)
+
+**Hipótese (post hoc, definida após o LB do E054):** se o perfil local do E054 tem sinal real, mas invertido para a extrapolação, então r_k = 1/r_k(E054) supera o γ global. Escolha posterior ao resultado, portanto exposta a ajuste ao leaderboard; registrada como checagem de sinal e não como seleção.
+
+**Regra:** r_k = 1/r_k(E054), média ponderada 1 nos 20 grupos válidos do E054 (pesos = células alvo do E054), demais r_k = 1; γ_k = 1,25·r_k ∈ [0,71; 2,17]; seed43 β=0,01. Pela correlação 0,83 entre E054 e E056, equivale aproximadamente a amplificar os grupos de baixa concordância entre seeds. Critério: LB > 56,81.
+
+**Comando:** geração como no E054 com `--group-gamma-json outputs/population_transformer/E057/group_gamma_lb1.25.json --output-dir outputs/population_transformer/E057/seed43_inv054_lb1.25_beta0.01`. Arquivo SHA-256 `8bc1312e1daa2129b4a2630b4d701b2bcb751c42d7bd8aa7dc6b9cfa12e6c149`, 1500×32285 float32, finito, ≥0, zeros 0,730.
+
+- **LB e057_seed43_inv054_lb1.25_beta0.01** (2026-10-22T00:48:48+00:00, submissão `0d34356d0e094a279ee2f6ea355df3b9`): status `scored`; total **56.9657** (DE 50.2225, direção 59.0994, MMD 63.7004, variograma 52.6256); rank 132/369; referência 56.81 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
+**Leitura do LB E057:** 56,97 vs 56,81 (+0,16, acima do ruído ≈0,04 do avaliador); DE 50,22/50,00; direção 59,10/58,37; MMD 63,70/63,66; variograma 52,63/53,07. **Novo melhor total, mas post hoc e pequeno.** Somado ao E054 (perfil direto 56,02), o sinal é consistente: amplificar os grupos que o modelo exagera localmente e que têm pouca concordância entre seeds ajuda, e atenuá-los prejudica. Hipótese para testar com regra nova pré-registrada: o local mede sobreajuste de E8.5→E9.5 e esses grupos são justamente os que mudam mais em E10.5. Variograma cai em E055 e E057: custo comum de γ>1,25 em parte dos grupos.
+
+**Leitura γ global alto (2026-10-21, seed43 β=0,01, pedido do responsável):** γ 1,25 → 1,5 → 2: 56,81 → 57,07 → **57,30** (novo melhor). MMD sobe de forma monotônica (63,7 → 64,9 → 65,6); direção cai (58,4 → 57,7 → 57,3); DE ≈50; variograma 53,1/52,5/53,4. O melhor γ está na borda da grade, e a regra do E040 manda estender (2,5; 3). O ganho de E057 (+0,16, perfil com média ponderada 1,25) é menor que o de só subir o nível global, logo a vantagem do γ por grupo continua não demonstrada.
+
+**Extensão da grade γ (2026-10-21, pedido do responsável):** seed43 β=0,01 γ=2,5 → 56,15 (DE 51,13; direção 56,64; MMD 63,55; variograma 50,69), pior que γ=2 (57,30): curva 1,25/1,5/2/2,5 = 56,81/57,07/57,30/56,15, pico em 2 (γ=3 não testado). Modelo menor E052 d32_h4_l1 seed51 com γ=2 → 53,22 (46,03/53,77/61,14/49,63) vs 52,96 em γ=1: γ alto ajuda pouco nesse checkpoint e ele segue bem abaixo do seed43. Arquivos em `outputs/population_transformer/E040/seed43_g2.5_beta0.01/` e `E040/e052_d32_h4_l1_seed51_g2_beta0.01/`. Melhor segue seed43 β=0,01 γ=2 (57,30).
+
+### E058 — Transformer medium na representação do seed43, γ=2 (pré-registrado 2026-10-21)
+
+**Hipótese:** um Transformer maior (medium) na mesma representação PCA32/K32 seed42 extrapola melhor que o small com o melhor γ. Os medium existentes (E029/E033) usam outra representação (E033 com `_ex`) e não são compatíveis. **Desenho:** `run_e029_grouped_official --models medium --model-seed S --latent-dim 32 --groups 32 --seed 42 --threads 4` para S∈{42,43,53}, escolha pela menor val loss (H1 do E043), geração β=0,01 γ=2, 1.500 células. Critério: LB > 57,30.
+
+- **LB e058_medium_seed43_g2_beta0.01** (2026-10-22T01:11:43+00:00, submissão `8d3a21953f424714b5ce23abf89cc1cf`): status `scored`; total **47.0293** (DE 41.0914, direção 48.856, MMD 50.6367, variograma 46.7572); rank 116/369; referência 57.3 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
+### E059 — γ=2 no segundo melhor checkpoint (seed53)
+
+**Hipótese:** o ganho de γ=2 (seed43: 55,21 → 57,30) é geral entre checkpoints e não sorte do seed43; importante para E12.5. **Desenho:** checkpoint `E043/train_modelseed53` (LB 54,01 em γ=1 β=0,01), β=0,01, γ=2. Critério de generalização: ganho ≥ +1,0 sobre 54,01; de melhor: > 57,30.
+
+- **LB e059_seed53_g2_beta0.01** (2026-10-22T01:07:02+00:00, submissão `0ebaf0a2b3374a079bd35fb95bc88b2c`): status `scored`; total **56.5337** (DE 47.6791, direção 56.2589, MMD 63.9206, variograma 56.8652); rank 126/369; referência 57.3 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
+### E060 — Perfil por grupo E057 no nível γ=2
+
+**Hipótese:** o perfil E057 (1/r_k do E054, +0,16 em nível 1,25) acrescenta ganho em cima do melhor nível global. **Desenho:** γ_k = 2·r_k(E057) ∈ [1,13; 3,47], seed43 β=0,01; perfil `outputs/population_transformer/E060/group_gamma_lb2.json`. Critério: > 57,30 (γ=2 global).
+
+- **LB e060_seed43_inv054_lb2_beta0.01** (2026-10-22T01:08:52+00:00, submissão `aa492fd6ecc84532a4a4a1484f18e191`): status `scored`; total **58.2302** (DE 50.9021, direção 58.6389, MMD 66.3801, variograma 54.6544); rank 116/369; referência 57.3 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
+
+**Resultados E058–E060 (2026-10-21):**
+- **E058 medium:** val loss seeds 42/43/53 = 0,0152/0,0104/0,0124 (épocas 145/119/130, early stop), muito pior que o small (0,0049). Escolhido seed43 → LB **47,03** (41,09/48,86/50,64/46,76). NEGATIVO: o medium não aprende bem com 1.024 células por estágio; o small segue preferível.
+- **E059 seed53 γ=2:** LB **56,53** (47,68/56,26/63,92/56,87) vs 54,01 em γ=1 (+2,52). Generalização de γ=2 CONFIRMADA em um segundo checkpoint (o seed43 ganhou +2,09); o seed53 tem o maior variograma até agora (56,87).
+- **E060 perfil E057 × 2:** LB **58,23 (novo melhor)** (50,90/58,64/66,38/54,65) vs 57,30 de γ=2 global (+0,93, ganho em todos os componentes). O perfil por grupo (amplificar grupos que o modelo exagera localmente e com baixa concordância entre seeds) acrescenta sobre o nível global, e mais em nível 2 que em 1,25 (+0,16). Ressalva: o perfil nasceu post hoc (E057); E060 é a primeira confirmação, pré-registrada, de que o perfil transfere para outro nível.
+
+### Registro de comunicação V005 — Slides de continuação E052–E060
+
+**Data:** 2026-10-26. **Objetivo:** apresentação de continuação pedida pelo responsável, no padrão de `presentations/virtual_embryo_E32/`, cobrindo apenas: como o Nyström + PCA é aplicado e por quê; testes de arquitetura (E052/E058, só LB, sem val loss); γ global (E040/E059) e a falha do score local em escolhê-lo (E054/E046); γ por grupo (E055, E057 + E060). Comunicação, sem novo ID experimental e sem avanço de marco.
+
+**Configuração/fontes:** LB copiado de `docs/EXPERIMENTS.md` (linhas anotadas por `submit_queue.py`); perfil γ do E060 lido de `outputs/population_transformer/E060/group_gamma_lb2.json`; parâmetros contados instanciando `GroupTransitionTransformer` (small 77.505; medium 550.977; d32·2 22.401; d32·1 13.857). Nenhum treino, scorer, inferência ou leitura de `.h5ad`. Sem uso de Ollama/opencode.
+
+**Comandos:** `uv run --no-sync python presentations/virtual_embryo_E60/build.py`; `node presentations/virtual_embryo_E60/render.mjs` com Playwright/Chromium e libnss3/libnspr4/libasound instalados no scratchpad da sessão (fora do repositório).
+
+**Artefatos/validação:** `presentations/virtual_embryo_E60/` — HTML autossuficiente, PDF de 12 páginas, roteiro por slide, `data/leaderboard.csv`, `data/perfil_gama_E060.csv`, `fontes.json` (SHA-256), capturas e `validation.json` (navegação ok; 0 violações de layout nos 12 slides). Inspeção visual corrigiu marcadores de seta ocultos (IDs duplicados), transbordamento do slide 6, legendas sobrepostas e "γ" em caixa alta. **Revisão 2026-10-26 (pedido do responsável):** paleta só verde/vermelho (azul só para células), rodapé sem fontes, arquiteturas descritas por camadas/largura/parâmetros em tabela (sem "small/medium/d32"), "leaderboard" em vez de "LB", "seed" em vez de "checkpoint", slide do E055 redesenhado (grupo que segue reto × grupo que faz curva); 0 violações de layout.
+
+**Limitações:** desenhos do Nyström e de γ são esquemáticos; perfis E054/E055/E057 não estão mais em `outputs/` (E057 representado via E060 = mesmo r_k × 2); nunca houve comparação direta Nyström + PCA × PCA linear no LB.

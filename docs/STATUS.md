@@ -8,7 +8,7 @@
 
 **Última atualização:** 2026-10-20
 
-**E040 (2026-10-15):** LB parcial: seed43 = **54,38 (novo melhor)**, γ1,25 = 51,30, γ1 = 51,04, γ0,5 = 49,74; checkpoint domina γ; hipótese pré-registrada: val loss ordena o LB (seed44/45 devem ficar < 51). Arquivos — 7 arquivos E10.5 em `outputs/population_transformer/E040/` (γ∈{0,5; 0,75; 1,25; 1,5} no checkpoint E036 e seeds de modelo 43/44/45 em γ=1); γ=1 reproduz E036 bit a bit; detalhes e manifesto em `docs/EXPERIMENTS.md`. LB e040_seed43_g1.25_beta0.01: 56.8065. LB e040_seed43_g1_beta0: 55.5896.
+**E040 (2026-10-15):** LB parcial: seed43 = **54,38 (novo melhor)**, γ1,25 = 51,30, γ1 = 51,04, γ0,5 = 49,74; checkpoint domina γ; hipótese pré-registrada: val loss ordena o LB (seed44/45 devem ficar < 51). Arquivos — 7 arquivos E10.5 em `outputs/population_transformer/E040/` (γ∈{0,5; 0,75; 1,25; 1,5} no checkpoint E036 e seeds de modelo 43/44/45 em γ=1); γ=1 reproduz E036 bit a bit; detalhes e manifesto em `docs/EXPERIMENTS.md`. LB e040_seed43_g1.25_beta0.01: 56.8065. LB e040_seed43_g1_beta0: 55.5896. LB e040_seed43_g1.5_beta0.01: 57.0748. LB e040_seed43_g2_beta0.01: 57.2982. LB e040_seed43_g2.5_beta0.01: 56.1462. LB e040_e052_d32_h4_l1_seed51_g2_beta0.01: 53.2158.
 
 **E044 (2026-10-19):** treino com reamostragem + zero-init + validação em 10 subamostras (24 seeds). Pré-registrado (250/25): critérios NÃO atendidos (sd da val 2,7e-4 vs 1,6e-4 antigo; dispersão de centros 0,13 vs 0,53 e mediana 0,00187 ok); suplemento post hoc 500/100 atende os três critérios mas não convergiu. Nova métrica não reproduz a ordem do LB nas seeds antigas (Spearman 0,90→0,20). Arquivos N1 seed48, N2 seed63 (+ S1 seed55, S2 seed52) em `outputs/population_transformer/E044/files/`, aguardando leaderboard; ver `docs/EXPERIMENTS.md`. **LB:** seed55_500 47,1; seed52_500 48,0; seed48 45,0 — NEGATIVO: melhor ajuste E8.5→E9.5 piora E10.5; regra 'menor val loss' do E043 invalidada; melhor segue seed43 (54,38). LB E043 seed53 β=0,01 γ=1: 54,01.
 
@@ -20,13 +20,29 @@
 
 **Teste β no seed43 (2026-10-20, sem nova versão):** β=0,01 nas ativações em zeros, demais configurações iguais ao seed43_g1 → **LB 55,21 (novo melhor)**, 49,7/57,8/60,3/51,2 (variograma +4,6 vs 54,38). Arquivo `outputs/population_transformer/E040/seed43_g1_beta0.01/e10_5_small_zero_0.01_1500.h5ad`. β=0 e β=0,001 gerados (`E040/seed43_g1_beta0/`), não submetidos; o local prevê β=0 pior. Com checkpoint fixo, o local acertou o sinal dos componentes nas mudanças de β (n=2). Ver "Teste adicional de β" no E040 em `docs/EXPERIMENTS.md`.
 
-**E052 (2026-10-20, aguardando LB):** Transformers menores que o small no pipeline do 55,21 (β=0,01, γ=1), 10 seeds cada. Val loss mediana: small 0,0069; 32/4/2 0,0053; 32/4/1 0,0052; 64/4/1 0,0069; 16/2/1 0,0078. Modelos d32 não convergem em 250 épocas. Sanidade 64/4/2 reproduz o 55,21 bit a bit. 4 arquivos E10.5 (menor val loss por arquitetura) em `outputs/population_transformer/E052/final/`. Ver E052 em `docs/EXPERIMENTS.md`. LB e052_d32_h4_l2_seed51: 51.4142.
+**E052 (2026-10-20, aguardando LB):** Transformers menores que o small no pipeline do 55,21 (β=0,01, γ=1), 10 seeds cada. Val loss mediana: small 0,0069; 32/4/2 0,0053; 32/4/1 0,0052; 64/4/1 0,0069; 16/2/1 0,0078. Modelos d32 não convergem em 250 épocas. Sanidade 64/4/2 reproduz o 55,21 bit a bit. 4 arquivos E10.5 (menor val loss por arquitetura) em `outputs/population_transformer/E052/final/`. Ver E052 em `docs/EXPERIMENTS.md`. LB e052_d32_h4_l2_seed51: 51.4142. LB e052_d32_h4_l1_seed51_forced: 52.9571.
 
 **E049 (2026-10-20, CONCLUÍDO_NEGATIVO local):** geração em três classes por entrada (512 / zeros fora / expressos fora) com regressão por correlação nos expressos fora dos 512. Localmente (checkpoint seed43, β=0,01 fixos) copiar a âncora ou usar a regressão piora variograma (0,000975 → 0,001049/0,001038), direção (−14%) e MMD; zerar os zeros fora dos 512 piora mais. R² da regressão mediano 0,066. Gate falhou; E10.5 não gerado; melhor segue seed43 β=0,01 (55,21). Ver E049 em `docs/EXPERIMENTS.md`.
 
 **E050 (2026-10-20, análise, NEGATIVO):** correlação gene fora dos 512 × 512 é estável entre E8.5 e E9.5 (mediana 0,57, igual a duas amostras de E9.5) e é estrutura entre grupos. A predição A0 preserva quase tanto quanto células reais sem mudança (0,399 vs copy_last 0,416, mesmo n); a lista de 'quebradas' é sobretudo ruído de amostra. Ajuste manual por correlação não justificado.
 
 **E051 (2026-10-20, análise):** o erro de variograma local é de marginais por gene. Trocar as marginais da predição pelas do alvo, mantendo o posto das células, leva o VS de 0,000975 a 0,000061; o piso de duas amostras reais é 0,000349. O ganho de β=0,01 é compensação de sub-dispersão por ativações minúsculas, não zeros corretos. Próxima alavanca: prever marginais por gene para E10.5 (mapeamento de quantis).
+
+**E058–E060 (2026-10-21):** últimas 3 submissões: medium γ2 (E058), seed53 γ2 (E059), perfil E057 em nível 2 (E060).
+
+**E059 (2026-10-21):** seed53 γ=2 β=0,01 → 56,53 (+2,52 sobre γ=1): ganho de γ=2 generaliza. LB e059_seed53_g2_beta0.01: 56.5337.
+
+**E060 (2026-10-21):** perfil E057 × 2 (γ_k = 2·r_k), seed43 β=0,01 → **58,23 (NOVO MELHOR)**, ganho em todos os componentes. Arquivo `outputs/population_transformer/E060/seed43_inv054_lb2_beta0.01/e10_5_small_zero_0.01_1500.h5ad`. LB e060_seed43_inv054_lb2_beta0.01: 58.2302.
+
+**E058 (2026-10-21):** medium (seed43, val 0,0104) γ=2 → 47,03: NEGATIVO. LB e058_medium_seed43_g2_beta0.01: 47.0293.
+
+**γ global seed43 β=0,01 (2026-10-21):** 1,5 = 57,07; **2 = 57,30 (novo melhor)**; γ=2,5 = 56,15 (pico em 2); d32_h4_l1 seed51 γ=2 = 53,22. Melhor: seed43 γ=2 (57,30).
+
+**E057 (2026-10-21, post hoc):** perfil E054 invertido (1/r_k), seed43 β=0,01 → **LB 56,97 (novo melhor, +0,16 sobre 56,81)**; post hoc, confirmar com regra pré-registrada. **E056 (2026-10-21):** γ por concordância entre checkpoints NÃO submetido: gate reprovado (Spearman 0,53 com E055, 0,83 com E054). Ver E056/E057. LB e057_seed43_inv054_lb1.25_beta0.01: 56.9657.
+
+**E055 (2026-10-21, NEUTRO):** γ por grupo pela continuidade da trajetória (cos previsto E9.5→E10.5 × observado E8.5→E9.5), seed43 β=0,01. LB 56,79 vs 56,81 (empate; direção/MMD sobem, DE/variograma caem). Ver E055. Pendente: tática 1 (concordância entre checkpoints) em `docs/NEXT_STEPS.md`.
+
+**E054 (2026-10-21, análise):** γ por grupo. γ_k* local estável entre 24 checkpoints (Spearman 0,71), mas nível absoluto local ≈0,4 contradiz o LB e o ganho held-out sobre γ global é +1,8 p.p. Candidata γ_k = 1,25·r_k (seed43, β=0,01) gerada em `outputs/population_transformer/E054/seed43_groupgamma_lb1.25_beta0.01/`; critério LB > 56,81 NÃO atendido (56,02, pior nos 4 componentes); NEGATIVO, melhor segue γ1,25 seed43 β=0,01 (56,81). Ver E054. LB e054_seed43_groupgamma_lb1.25_beta0.01: 56.0249.
 
 **E053 (2026-10-20, local, NEGATIVO no gate):** mapeamento por quantis das marginais por gene (composição por grupo + mudança média dividida entre fração expressa e nível, α≈0,8 calibrado em E8.5→E9.5). Variograma piora em todos os braços (A0 0,000975; M0 0,001045; M1 0,001215); M1 eleva DE (0,371→0,452) e direção (0,382→0,450), mas piora MMD e energia. Sem E10.5 gerado. Numeração: E052 é de outro agente. **Responsável decidiu submeter M1 (sondagem).** Fila de submissões pendentes (M1, E052, γ=1,25 no seed43, β=0) com comandos em `docs/NEXT_STEPS.md`. LB e053_m1_shift_seed43: 55.6221.
 

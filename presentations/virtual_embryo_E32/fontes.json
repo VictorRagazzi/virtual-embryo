@@ -1,0 +1,178 @@
+{
+  "seed": 42,
+  "training_executed": false,
+  "file_sha256": {
+    "outputs/population_transformer/E032/final_small_beta0.2_seed42_n1500/config.json": "4ead30036a0ea241fa5839fd52bb4a88c5bf62b677ddfb93a49870e19ebb3b14",
+    "outputs/population_transformer/E032/seed42_k32_n512/config.json": "483a22d7d8c4766e67955ca4fbfb7b01917fc832194b17353737fd3110733eeb",
+    "outputs/population_transformer/E032/seed42_k32_n512/metrics.json": "797cbb317710166e5d02d7c2e4c47a41ce779dcb35f2f0a714231ad523163e15",
+    "outputs/population_transformer/E032/final_small_beta0.2_seed42_n1500/metrics.json": "b28046cedbfb74378086c8b9326c00dc16258ded471637ee529b86388152e038",
+    "outputs/population_transformer/E029/seed42_k32_n512/metrics.json": "fa08519fb7cac5edf39bfe4e186f0de9529a7e41f8528157179daad432590dc1",
+    "outputs/population_transformer/E029/seed42_k32_n512/config.json": "315bc7391f9692f2045a636a3a683f574a3a1ce1a0c60106555e1883bc74dd6f",
+    "docs/M0_AUDIT.json": "27f729f2cbe59b865c3d16e8ac20d0e3d237066f1cd8dd7041809c9fa214f840",
+    "outputs/population_transformer/E032/seed42_k32_n512/veckit_group_delta_decoder.json": "390198f05c27437dc383a4a6d99922652898a864fabbafb998473afed1621c91",
+    "outputs/population_transformer/E032/seed42_k32_n512/veckit_group_delta_zero_0.1.json": "b76dbb96d48cf2f52a7474668ac27763a1a79cdcafd14922c23e77fa51dbe72a",
+    "outputs/population_transformer/E032/seed42_k32_n512/veckit_group_delta_zero_0.2.json": "5b9aeed2e8a1b0dac35cf6975941a3091aa06ed70debd9d283d7a23cb9b3b4db",
+    "outputs/population_transformer/E032/seed42_k32_n512/veckit_small_decoder.json": "d5d3b8db3230bbcb4911bcf2605f0c5b90e5acd82afd640f2b5bbfb7aed16ef9",
+    "outputs/population_transformer/E032/seed42_k32_n512/veckit_small_zero_0.1.json": "031da1f285d092d3d8e87f0cfd7f72743081392c3ce0df378b420799cb7ece31",
+    "outputs/population_transformer/E032/seed42_k32_n512/veckit_small_zero_0.2.json": "4605f03b29b92fab1d8c2e67c2fcc3aefde563921142e9b4ecfdfde025f131f1",
+    "outputs/population_transformer/E032/seed42_k32_n512/veckit_medium_decoder.json": "53a5e4e2f92c6de8ce52f277caaeee1b6f485fce4b45f657a56a5559c50f8fce",
+    "outputs/population_transformer/E032/seed42_k32_n512/veckit_medium_zero_0.1.json": "778b001d945eb08a6c2f20010199a41b7da72fbc66a823379a051547941ca5d1",
+    "outputs/population_transformer/E032/seed42_k32_n512/veckit_medium_zero_0.2.json": "a9b922ed9c33c31833a26322aa3105194268671219bb459d1fb59658952b83a5",
+    "outputs/population_transformer/E033/pca16_k16_seed42_n512/config.json": "92fc74d1a794e789dc53f00a108884e210b1c187ff250d1ac53221efdd225679",
+    "outputs/population_transformer/E033/pca16_k16_seed42_n512/metrics.json": "d49200257d2712b6e3270f76d9d8e74d5bedd3bcb81c7c97a7c5389d4ca9690e",
+    "outputs/population_transformer/E033/pca16_k16_seed42_n512/veckit_small.json": "c2c5485c5a657422cc00189da37d2bda89f494a8aeeb61578835ef024e5e0508",
+    "outputs/population_transformer/E033/pca16_k16_seed42_n512/veckit_medium.json": "df3448cdcea1a235aec475597a4ddfbcde8d56ca4748df3c897fbb9e8888ea34",
+    "outputs/population_transformer/E033/pca16_k16_seed42_n512/veckit_group_delta.json": "412f0e8f435092d898a2c34a77bb2c672c5e12cba87c3d98028ea8e7fade60a5",
+    "outputs/population_transformer/E033/pca16_k32_seed42_n512/config.json": "5ed823efffe971829e30ca8f0a5298491bbb987cabb20d35784c555170757194",
+    "outputs/population_transformer/E033/pca16_k32_seed42_n512/metrics.json": "646752077e7a056fc89f7a1caab3eef0741ab239029dab1f3f1de321a180fb33",
+    "outputs/population_transformer/E033/pca16_k32_seed42_n512/veckit_small.json": "6bf1ebc08a7439894d03b9911bdc626b250051d2ec60b7e8ac24fda626f679d8",
+    "outputs/population_transformer/E033/pca16_k32_seed42_n512/veckit_medium.json": "0956f91f34c17e4b492d196c81b7ef761a2d728e25b3b0faee9f935811f8057c",
+    "outputs/population_transformer/E033/pca16_k32_seed42_n512/veckit_group_delta.json": "07001d79adf507b6687e6343baa670acad2ea07647bb0ebbded57b41cdb13c65",
+    "outputs/population_transformer/E033/pca16_k64_seed42_n512/config.json": "155bd0748fd0b051a730c3bee8fa0ec960a8a6a8e8400ab0b31a61eab99cbdfc",
+    "outputs/population_transformer/E033/pca16_k64_seed42_n512/metrics.json": "57271674f81d63a1889ae3aee6c8bc37de15f520215454b9590136d9499c5f99",
+    "outputs/population_transformer/E033/pca16_k64_seed42_n512/veckit_small.json": "6807ef1837d4a68ceb253fbf3f1cc3e6795ee869325019c29615b5e96e16ce90",
+    "outputs/population_transformer/E033/pca16_k64_seed42_n512/veckit_medium.json": "3687d951641cdf4d6a619dd73a03b976190657ece23e7d550ea125cbcc72e1fa",
+    "outputs/population_transformer/E033/pca16_k64_seed42_n512/veckit_group_delta.json": "8c798471acc1ca90f68daf1d2f9c816406b2428151ec1fe421a6d9c5353cf93a",
+    "outputs/population_transformer/E033/pca32_k16_seed42_n512/config.json": "d62ebcbe614acb8238f52bb738cceb2111d4e3c3050eccc2072681e12aa77cb8",
+    "outputs/population_transformer/E033/pca32_k16_seed42_n512/metrics.json": "7721ef3c3df6bee30cea6f109c50ef1a5f308e7ea37a21e51e96fa1c86b48e44",
+    "outputs/population_transformer/E033/pca32_k16_seed42_n512/veckit_small.json": "a1730f5ff2d248a6df2cd361363969ded79776744f8bf92b7712e96a091da95f",
+    "outputs/population_transformer/E033/pca32_k16_seed42_n512/veckit_medium.json": "628915339ecab5366d3feae4d83e5bcfdfdaa05eab20fd14ac99d700cfb3be4f",
+    "outputs/population_transformer/E033/pca32_k16_seed42_n512/veckit_group_delta.json": "939493c6cad2e579c0a51eb2e7c2f696c3b17350dba937946c9dd1fb581046fb",
+    "outputs/population_transformer/E033/pca32_k32_seed42_n512/config.json": "ffc73c90b05cf48798e6992b20da14df5508b62d666982d3c4a70dae53cbe0aa",
+    "outputs/population_transformer/E033/pca32_k32_seed42_n512/metrics.json": "4cf25cc361b12dcb1cb0bc524200207862b7f50baa4176fdaaae58ac1fc12802",
+    "outputs/population_transformer/E033/pca32_k32_seed42_n512/veckit_small.json": "04e7d3686385eb497d6851cafc9e1e4b22b3f08f0a896fa773f84821975deb8c",
+    "outputs/population_transformer/E033/pca32_k32_seed42_n512/veckit_medium.json": "6b815c8b9a1955c702652c4929d8768e23f1ced92b6932a0cc1af987304b6535",
+    "outputs/population_transformer/E033/pca32_k32_seed42_n512/veckit_group_delta.json": "faf7a5af66591fbb859770c0c71673683718f4266225a1fc8d42b0f827341bf7",
+    "outputs/population_transformer/E033/pca32_k64_seed42_n512/config.json": "47e2836c229e36bb642f9af53b1fb7f8a92acef3b433d724f8ee9501e10bffa3",
+    "outputs/population_transformer/E033/pca32_k64_seed42_n512/metrics.json": "6129bd544288a7bc28c70e80d24df6cb453ecbbb0fd3f589f0eacacfbb988068",
+    "outputs/population_transformer/E033/pca32_k64_seed42_n512/veckit_small.json": "1778cc5d60c471e9dd0493f115e863a90ce73b612824e094b2d434b70e85e529",
+    "outputs/population_transformer/E033/pca32_k64_seed42_n512/veckit_medium.json": "d7d2b9ee24481af941bb3c51c8dfb98f20e930bedb5f39784a44f66ce6d01e54",
+    "outputs/population_transformer/E033/pca32_k64_seed42_n512/veckit_group_delta.json": "011bc91180aba46efbd4840ac4d82c346948feb7fb2bb8ce4ed7c50c5a0712f2",
+    "outputs/population_transformer/E033/pca64_k16_seed42_n512/config.json": "e6f615dc23be4ef4c4e71a606c89c6c1da205e470eb00a715433a4eb4b8a3ade",
+    "outputs/population_transformer/E033/pca64_k16_seed42_n512/metrics.json": "2431f96b459ed3d1e0d2d9cd7b673aee6fd39cdb47bcef4d1392682f59e9fc06",
+    "outputs/population_transformer/E033/pca64_k16_seed42_n512/veckit_small.json": "d06e4c7e3945e8e809a710312c2c2c3e30c0d4375004c85b8cf6a4f5d0807bab",
+    "outputs/population_transformer/E033/pca64_k16_seed42_n512/veckit_medium.json": "9633165f925567e7010813a3f954d2c836f7f19ddb975525b56483753e57dd42",
+    "outputs/population_transformer/E033/pca64_k16_seed42_n512/veckit_group_delta.json": "47017916a1c9c79583982e15d123737329d40c73e186f0d62e44348e71f4f007",
+    "outputs/population_transformer/E033/pca64_k32_seed42_n512/config.json": "c56c44ef14ed0cc6afab779adc41f31da3b10977764cc2cd5edcff71b7c830de",
+    "outputs/population_transformer/E033/pca64_k32_seed42_n512/metrics.json": "1a4f1644e8c689de2150a4f0511ded37478597fabd3875ac1d54f637b8004991",
+    "outputs/population_transformer/E033/pca64_k32_seed42_n512/veckit_small.json": "55ae78bb8e8c9c8a478ece31846ed1ca789de08ff211fc913826d2029a6d6f5c",
+    "outputs/population_transformer/E033/pca64_k32_seed42_n512/veckit_medium.json": "545e75a98fc4f9d5f676ec34a627e5efdd086d2a50eefee6a45d46258af4596d",
+    "outputs/population_transformer/E033/pca64_k32_seed42_n512/veckit_group_delta.json": "ef6401aba385fa1351ae1bcdf5dbd1527b0e18cdff73352d52115d3a5bb2eeca",
+    "outputs/population_transformer/E033/pca64_k64_seed42_n512/config.json": "29a790c6545bd834cfaeadd65562b30435f61244479265c5400c1807077ab585",
+    "outputs/population_transformer/E033/pca64_k64_seed42_n512/metrics.json": "a574fbba4c7917c98f6ece01ad018bd075d2ae6e40bbe120ad810f4a35fac61a",
+    "outputs/population_transformer/E033/pca64_k64_seed42_n512/veckit_small.json": "518374cbf9eda1494df05b94770d3cbd8783a9b322d13009d718975ae09cdd60",
+    "outputs/population_transformer/E033/pca64_k64_seed42_n512/veckit_medium.json": "d178ce8c2f7004ff60c76d8ecbb4833cf611a6e830f7adaa4aa20be233ddf0d0",
+    "outputs/population_transformer/E033/pca64_k64_seed42_n512/veckit_group_delta.json": "89914e3fceed424d0877beaf7bb944063ef216134a235541e80ab7318d15e1b3",
+    "outputs/population_transformer/E034/pca32_k16_seed42_n512/config.json": "4e46f64a0d241d5ab1c00632b16b717a87ce6cb3c7968c572180bdc734201195",
+    "outputs/population_transformer/E034/pca32_k16_seed42_n512/metrics.json": "62c96331bb056d1bbfa37b8198d5b91ddbbedb92c44692501180144bda05d2b0",
+    "outputs/population_transformer/E034/pca32_k16_seed42_n512/veckit_small.json": "aa6e184ee326826fe70b9a94a7daa65d1b982f5ca4fa7ea2dc6be1905004c212",
+    "outputs/population_transformer/E034/pca32_k16_seed42_n512/veckit_medium.json": "b3ad8824e0d5cf83a4a852c7d9b079df24077997227876c3fc253ffc058edab0",
+    "outputs/population_transformer/E034/pca32_k16_seed42_n512/veckit_group_delta.json": "5264da6c2b50a1d0696a1ccbefe0f4e943bd016f45b1f8b018d3c324986a655b",
+    "outputs/population_transformer/E034/pca32_k32_seed42_n512/config.json": "1123eabe48cb94a03556523ec4aadfb47566fca85643b6ddfb4a34b255b0cf16",
+    "outputs/population_transformer/E034/pca32_k32_seed42_n512/metrics.json": "0b824cb37d12c25e541dbb994cda8b6303c029c414d0527fc11499f8422db582",
+    "outputs/population_transformer/E034/pca32_k32_seed42_n512/veckit_small.json": "5faf7f43e0cecb15e7c64b0b3d5845f03d83b861779e5229712a567b6ffb985a",
+    "outputs/population_transformer/E034/pca32_k32_seed42_n512/veckit_medium.json": "7580fa218ba4cf20f434f4cd8ec33e7c0b543e24bbf0bd5b2fa0d5e13cfcb7fd",
+    "outputs/population_transformer/E034/pca32_k32_seed42_n512/veckit_group_delta.json": "5b9aeed2e8a1b0dac35cf6975941a3091aa06ed70debd9d283d7a23cb9b3b4db",
+    "outputs/population_transformer/E029/seed42_k32_n512/small_history.json": "aca3d2e9c9b578a6adc7ba3bfc9c78232daec1b885c47d20ad155d3561d3ebe2",
+    "outputs/population_transformer/E029/seed42_k32_n512/medium_history.json": "c7a178286124113de8fe457edd5a8106407a26745bb56a23ab7990c26bbb7e0b",
+    "outputs/population_transformer/E029/seed42_k32_n512/large_history.json": "aec074dd289add397a01a4d0eb0be83ce4723b6892dd17b6ac71b4edc6bc10e7",
+    "docs/SPEC.md": "5aa14813c71c132d2d058e68d015d788afb238746494a389f6144064bda13a89",
+    "docs/ARCHITECTURE.md": "5f2006389fc94ea2a5d454e1e38766a3a9c96f2cf413822bd564aa4f2bf2c513",
+    "docs/PLAN.md": "7e2b5b51db3cdec9d811438f0b5dbbe96bc5b1b2e5121ea7b1997d9a324607ae",
+    "docs/DATA_POLICY.md": "fcc2a6ac3890c62e8b2ff48a7db5443e4a8350cd8dd21a9ae1e7daf7ee755613",
+    "docs/STATUS.md": "f165c03ed37dceb6b45f627afe6cf5c0ae8d56c16a90b73b4f2edb5f79f3aa3b",
+    "docs/EXPERIMENTS.md": "c159827fb2c3b6d12f11dadd03a865fe39749f453a247a8b165bce0b5b6ab65e",
+    "docs/apresentacao_virtual_embryo_E028_E034.html": "2d5aea308b03b591c02a33c084a4b8dd30a5de40578ffb3e6db2bd3e45119989",
+    "src/approaches/population_transformer/nonlinear_pca.py": "77e43e354bd560325e07f020868f440dd28abe3e8f760848f2dc91a5b4ec0fc0",
+    "src/approaches/population_transformer/temporal.py": "b0af16573f43f6961af8b82abb4abc1c51bdb5244922b64fb60d406963d98e51",
+    "src/scripts/run_e028_official_only.py": "73ecd2e3d43aeb16996ad218f760f7c817fd9c3a003f32147ce4dc0f2b80a74b",
+    "src/scripts/run_e029_grouped_official.py": "e08c5fb9f05b5111c624e6aed214c2aab3e3a2ab6dea7a3de403555ccc33f0a9",
+    "src/scripts/run_e031_selective_activation.py": "e36ac8332299554f7658792d48472ef0ba7a5e1f90cb3a9b087f582d57b801f3",
+    "src/scripts/run_e033_ex_grid.py": "e8e3461a72005d9edca79a5994c6751d2bf81d401fb3ab68344d9664d56c7caa"
+  },
+  "numeric_provenance": {
+    "local": "arquivos veckit E32/E33/E34",
+    "zeros": "contagem exata de arquivos derivados existentes",
+    "decoder_raw_zero_percent": "EXPERIMENTS.md registro V003; sem novo ajuste",
+    "site": "scores informados em docs; sem exportação original",
+    "illustrations": "matriz, nuvens e exemplos numéricos são didáticos"
+  },
+  "slide_sources": [
+    {
+      "slide": 1,
+      "title": "Virtual Embryo: previsão temporal<br>de expressão gênica",
+      "source": "Fontes: SPEC; E32 config final; scores informados"
+    },
+    {
+      "slide": 2,
+      "title": "Cada linha é uma célula; cada coluna, um gene",
+      "source": "Fonte: docs/M0_AUDIT.json · desenho ilustrativo"
+    },
+    {
+      "slide": 3,
+      "title": "O E32 transforma células em resumos populacionais",
+      "source": "Fontes: nonlinear_pca.py; run_e029_grouped_official.py; run_e031_selective_activation.py"
+    },
+    {
+      "slide": 4,
+      "title": "Comprimir preserva padrões, mas perde informação",
+      "source": "Fontes: E32 config; ApproximateKernelPCA · exemplo ilustrativo"
+    },
+    {
+      "slide": 5,
+      "title": "Os grupos compartilham um mesmo mapa latente",
+      "source": "Fonte: E29/E32 implementação e config · visualização 2D esquemática"
+    },
+    {
+      "slide": 6,
+      "title": "Uma ficha por grupo resume a população",
+      "source": "Fontes: group_state; generate; E29/E32 K32"
+    },
+    {
+      "slide": 7,
+      "title": "Small foi a rede escolhida para a candidata E32",
+      "source": "Fontes: E29 metrics/config/history; E32 checkpoints; ARCHITECTURES"
+    },
+    {
+      "slide": 8,
+      "title": "O E32 aprende mudanças nos centros dos grupos",
+      "source": "Fontes: temporal.py; GroupTransitionTransformer; baseline E29"
+    },
+    {
+      "slide": 9,
+      "title": "O resíduo recupera detalhes da referência",
+      "source": "Fontes: decode_variants; EXPERIMENTS V003 · auditoria registrada"
+    },
+    {
+      "slide": 10,
+      "title": "β = 0,20 reduz a intensidade da nova ativação",
+      "source": "Fontes: config final E32; decode_zero_weighted_change; group_support"
+    },
+    {
+      "slide": 11,
+      "title": "O E32 recuperou parte da esparsidade perdida",
+      "source": "Fontes: arquivos locais E29 reference/target e E32 small · contagem exata"
+    },
+    {
+      "slide": 12,
+      "title": "E33 e E34 refizeram representação e treinamento",
+      "source": "Fontes: configs e veckit E33/E34 · n/d = artefato não disponível"
+    },
+    {
+      "slide": 13,
+      "title": "O E32 recuperou variograma e manteve o MMD",
+      "source": "Fontes: E32 veckit_small_decoder/zero_0.2 e group_delta_zero_0.2"
+    },
+    {
+      "slide": 14,
+      "title": "O E32 teve o melhor total informado desta sequência",
+      "source": "Fontes: EXPERIMENTS E29–E32; apresentação histórica E33/E34; E32 metrics final"
+    },
+    {
+      "slide": 15,
+      "title": "A melhor versão observada equilibrou mudança e suporte",
+      "source": "Fontes: E32 config/metrics e registros E29–E34 · síntese dos resultados"
+    }
+  ],
+  "communication_record": "V004 appended after scientific-source audit; original source hashes identify the audit state"
+}

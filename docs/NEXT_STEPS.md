@@ -130,3 +130,7 @@ Referência: small seed43 β=0,01 = 55,21 (49,7/57,8/60,3/51,2); local 0,371/0,3
 - E049 A1/A2/A3 e E053 M0/M1f: gates locais negativos; M1 representa a família.
 - E052 d64_h4_l1_seed43 e d16_h2_l1_seed50: 64/4/1 empata com o small na val loss; 16/2/1 subajusta (val loss pior em todas as seeds). Decisão do responsável em 2026-10-20.
 - E038 large β=0,1 (`E038/final_large_beta0.1_seed42_n1500/`): pipeline antigo (β=0,1, representação E037), sem LB registrado; perguntar ao responsável se foi submetido antes de qualquer ação.
+
+## Pendente: γ por grupo pela concordância entre checkpoints (tática 1, registrada em 2026-10-21)
+
+Após E054 (perfil local, negativo) e E055 (continuidade, neutro). Ideia: usar os 24 checkpoints de encoder/K-means compartilhados (seeds 42–65) e, por grupo, a razão sinal/ruído do deslocamento E9.5→E10.5 previsto: SNR_k = ‖média dos deltas‖² / variância entre seeds. Grupos com seeds concordantes recebem γ maior; discordantes são atenuados (shrinkage tipo James–Stein), p.ex. γ_k = γ_LB·r_k com r_k ∝ SNR_k/(SNR_k+λ) e média ponderada 1. Pré-registrar λ e a forma antes de calcular; gate: correlação baixa com perfis E054/E055 e separação de grupos raros (E055 confundiu continuidade com tamanho do grupo). Critério: LB > 56,81. Uma submissão.
