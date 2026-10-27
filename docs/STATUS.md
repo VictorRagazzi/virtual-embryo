@@ -32,6 +32,12 @@
 
 **E059 (2026-10-21):** seed53 γ=2 β=0,01 → 56,53 (+2,52 sobre γ=1): ganho de γ=2 generaliza. LB e059_seed53_g2_beta0.01: 56.5337.
 
+**E063 (2026-10-27):** LB T1:val reproduzido localmente com o E10.5 liberado (`data/E105.h5ad`): subamostra 10% por estágio + `split_half` do alvo (1.249 células), seed 0; reproduz as 6 âncoras oficiais e as 3 submissões em disco (E060 58,2302; E061 52,5650; E062 50,8304) nos 4 componentes. Scripts: `src/scripts/score_e105_local.py` (`--full` = arquivos completos) e `src/scripts/score_local.py` (master, `c5ff390`). Substitui o proxy E46; cuidado com sobreajuste ao alvo fixo; E10.5 só para avaliação local. Ver E063 em `docs/EXPERIMENTS.md`.
+
+**E062 (2026-10-26):** PCA linear seed43 γ=1 β=0,01 sem perfil → **50,83** vs Nyström nas mesmas condições 55,21: **−4,38, NEGATIVO**. Efeito isolado do encoder ≈ −4,4 dos −5,67 do E061; Nyström mantido. LB e062_linearpca_seed43_g1_beta0.01: 50.8304.
+
+**E061 (2026-10-26):** E060 refeito com PCA linear sem Nyström (24 checkpoints, perfil E057×2, seed43 β=0,01) → **52,57: NEGATIVO** (−5,67 vs 58,23, perda em todos os componentes). Nyström mantido; melhor segue E060. LB e061_linearpca_seed43_inv054_lb2_beta0.01: 52.565.
+
 **E060 (2026-10-21):** perfil E057 × 2 (γ_k = 2·r_k), seed43 β=0,01 → **58,23 (NOVO MELHOR)**, ganho em todos os componentes. Arquivo `outputs/population_transformer/E060/seed43_inv054_lb2_beta0.01/e10_5_small_zero_0.01_1500.h5ad`. LB e060_seed43_inv054_lb2_beta0.01: 58.2302.
 
 **E058 (2026-10-21):** medium (seed43, val 0,0104) γ=2 → 47,03: NEGATIVO. LB e058_medium_seed43_g2_beta0.01: 47.0293.
