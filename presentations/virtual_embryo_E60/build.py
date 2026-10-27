@@ -56,6 +56,8 @@ lb = {  # name: (total, DE, direção, MMD, variograma)
     'E055 continuidade ×1,25': (56.7889, 49.5608, 58.7391, 64.1837, 52.2939),
     'E057 invertido ×1,25': (56.9657, 50.2225, 59.0994, 63.7004, 52.6256),
     'E060 invertido ×2': (58.2302, 50.9021, 58.6389, 66.3801, 54.6544),
+    'E062 só PCA γ1': (50.83, 45.11, 54.18, 52.77, 50.88),
+    'E061 só PCA γ2 por grupo': (52.57, 45.56, 54.19, 56.67, 53.12),
 }
 csvout('leaderboard.csv', [{'submissao': k, 'total': v[0], **{c: ('' if x is None else x) for c, x in zip(COMP, v[1:])}}
                            for k, v in lb.items()])
@@ -217,7 +219,7 @@ for (p0, p1, p2, fin, c, title, sub) in [
 svg_cont += '</svg>'
 
 # ---------------------------------------------------------------- slides
-TOTAL = 13; slides = []; G = '<i class="g">γ</i>'
+TOTAL = 14; slides = []; G = '<i class="g">γ</i>'
 def slide(sec, title, body):
     n = len(slides) + 1
     slides.append(f'<section class="slide" id="s{n}"><header><span>{sec.replace("γ", G)}</span><b>VIRTUAL EMBRYO</b></header>'
@@ -226,7 +228,7 @@ def slide(sec, title, body):
 slide('00 / Desde a última apresentação', 'Desde a última apresentação: +7,7 pontos',
       f'<div class="two cover"><div><div class="plot">{fig_progress}</div>'
       '<p class="caption">Leaderboard: nota de 50 a 100 que a competição dá às células que prevemos para E10.5 (dia que não temos). Maior é melhor; 50 = copiar E9.5 (piso por construção).</p></div><div class="cards">'
-      '<article><div class="tag">01</div><h3>Como o PCA é feito</h3><p>por que reduzir em duas etapas</p></article>'
+      '<article><div class="tag">01</div><h3>Como o PCA é feito</h3><p>por que duas etapas, e o que se perde sem os marcos</p></article>'
       '<article><div class="tag">02</div><h3>Tamanho do Transformer</h3><p>testamos redes menores e maior: nada mudou</p></article>'
       '<article class="tint"><div class="tag">03</div><h3>Magnitude γ</h3><p>de 55,2 para 58,2: tema principal</p></article></div></div>')
 
@@ -248,7 +250,20 @@ slide('01 / Representação', 'Por que duas etapas, e não só um PCA?',
       f'<article class="tint"><div class="icon">{icon_ny}</div><h3>Marcos + PCA ✓</h3>'
       '<p>Aproxima o não linear comparando só com 256 marcos; o PCA guarda os 32 eixos que mais variam.</p></article></div>'
       '<div class="callout">Por que 32? Grade de 16/32/64 dimensões × 16/32/64 grupos: 32 × 32 foi o melhor equilíbrio no teste interno.</div>'
-      '<p class="caption">Limitação: os dados reais não foram comparados com PCA comum na competição; a vantagem das curvas é uma suposição.</p>')
+      '<p class="caption">Testado depois: só PCA perde 4 a 6 pontos no leaderboard (próximo slide).</p>')
+
+def nota(v): return br(v)
+pairs = [('γ = 1 para todos', 'E062', lb['E062 só PCA γ1'], lb['seed43 γ1']),
+         ('γ = 2 + perfil por grupo', 'E061', lb['E061 só PCA γ2 por grupo'], lb['E060 invertido ×2'])]
+def pcard(title, eid, pca, ny):
+    d = pca[0] - ny[0]
+    return (f'<article><h3>{title}</h3><div class="result vs2"><div><div class="big teal">{br(ny[0])}</div><p>marcos + PCA</p></div>'
+            f'<div class="vs">→</div><div><div class="big orange">{br(pca[0])}</div><p>só PCA ({eid})</p></div>'
+            f'<div class="delta">−{br(abs(d), 1)}</div></div>'
+            f'<p class="comp">MMD {br(ny[3], 1)} → {br(pca[3], 1)} (−{br(ny[3]-pca[3], 1)})</p></article>')
+slide('01 / Representação', 'Sem os marcos, o leaderboard cai 4 a 6 pontos',
+      '<div class="cards two2">' + ''.join(pcard(*p) for p in pairs) + '</div>'
+      '<div class="callout">Caiu nas quatro notas (DE, direção, MMD e variograma), sobretudo no MMD: −7,5 e −9,7. No E061, toda a cadeia foi refeita no PCA comum (24 modelos retreinados, perfil γ recalculado). Seed 43, β = 0,01.</div>')
 
 archs = [  # name, layers, width, params, γ=1, γ=2, current?
     ('Atual', 2, 64, 77505, 55.21, 57.30, True),
@@ -326,7 +341,8 @@ slide('03 / γ por grupo', 'A ideia 2 melhora o total e as quatro notas',
       '<article><h3>Ressalva</h3><p>Mesmo modelo treinado nas duas colunas (ruído ≈ 0,04). Mas a inversão surgiu depois do resultado ruim, e só foi testada na seed 43.</p></article></div></div>')
 
 slide('04 / Conclusão', 'O que fica desta rodada',
-      '<div class="cards"><article class="tint"><div class="tag">sólido</div><h3>γ maior que 1</h3><p>O modelo prevê mudança de menos. γ = 2 ganhou +2,1 e +2,5 em duas seeds.</p></article>'
+      '<div class="cards concl"><article class="tint"><div class="tag">sólido</div><h3>γ maior que 1</h3><p>O modelo prevê mudança de menos. γ = 2 ganhou +2,1 e +2,5 em duas seeds.</p></article>'
+      '<article><div class="tag">sólido</div><h3>Marcos + PCA</h3><p>Sem o Nyström (só PCA): −4 a −6 pontos.</p></article>'
       '<article><div class="tag">sólido</div><h3>Arquitetura atual</h3><p>Redes menores e maior perderam 2 a 8 pontos.</p></article>'
       '<article><div class="tag">em aberto</div><h3>γ por grupo</h3><p>+0,93, mas ideia surgida depois do resultado e uma seed só.</p></article></div>'
       '<div class="callout">Limitação geral: γ foi escolhido pela nota do leaderboard (E10.5); a avaliação final é em outro dia.<br>Próximo passo: repetir o γ por grupo na seed 53. Se não repetir, fica o γ = 2 para todos.</div>')
@@ -346,19 +362,21 @@ extra_css = (
     '.arch td,.arch th{padding:11px 14px;white-space:nowrap}.arch th{font-size:18px}.arch td{font-size:22px}.arch .cur{background:#eaf4f2}'
     '.arch .good{color:var(--teal);font-weight:700}.arch .bad{color:var(--orange)}.na{color:#9aa9b5}'
     f'.pbar{{display:inline-block;height:12px;border-radius:3px;background:{grey};margin-right:10px;vertical-align:middle}}'
-    '#s5 .caption{margin:10px 0 0}#s5 .callout{margin:14px 0 0;font-size:22px}'
+    '#s6 .caption{margin:10px 0 0}#s6 .callout{margin:14px 0 0;font-size:22px}'
     '.two .cards{margin:8px 0}.equation{text-align:center}.gtable{margin:0 0 6px}.gtable td,.gtable th{text-align:center;padding:12px 10px;font-size:26px}'
     '.gtable th{font-size:22px}.gtable .best{background:#eaf4f2;color:var(--teal);font-weight:700}.gamma{grid-template-columns:1.25fr 1fr}'
-    '.gamma svg{height:270px}#s7 .caption{margin:4px 0 0;font-size:16px}.confirm .pair{display:flex;gap:16px;text-align:center}.confirm .pair>div{flex:1}.confirm p{margin:6px 0;font-size:22px}'
-    '.timeline svg{height:205px}#s8 .two{gap:22px}#s8 .callout{margin:6px 0 0}'
+    '.gamma svg{height:270px}#s8 .caption{margin:4px 0 0;font-size:16px}.confirm .pair{display:flex;gap:16px;text-align:center}.confirm .pair>div{flex:1}.confirm p{margin:6px 0;font-size:22px}'
+    '.timeline svg{height:205px}#s9 .two{gap:22px}#s9 .callout{margin:6px 0 0}'
     '.cont{grid-template-columns:1fr 1fr;align-items:start}.cont .equation{font-size:24px;padding:14px;margin:0 0 10px}'
     '.mult td,.mult th{padding:7px 12px;font-size:19px}.mult th{font-size:16px}.mult .good{color:var(--teal);font-weight:700}.mult .bad{color:var(--orange);font-weight:700}'
     '.result{display:flex;align-items:center;gap:26px;margin:12px 0 0}.result p{margin:2px 0;font-size:18px;color:#526474}'
-    '.big.grey{color:#9aa9b5}.vs{color:#9aa9b5;font-size:24px}.big{font-size:56px}#s9 .caption{margin:8px 0 0}'
+    '.big.grey{color:#9aa9b5}.vs{color:#9aa9b5;font-size:24px}.big{font-size:56px}#s10 .caption{margin:8px 0 0}'
     '.steps{margin:4px 0 12px}.steps>div{font-size:19px;padding:12px 8px;min-height:0}.steps b{font-size:21px}'
-    '.steps small{font-size:17px}.steps .hl{background:#eaf4f2;border-color:#c6dcda}.steps .hlr{background:#f7ecec;border-color:#e2c3c3}.steps .dim{opacity:.5}.profile svg{height:215px}#s10 .caption,#s11 .caption{margin:6px 0 0;font-size:17px}'
+    '.steps small{font-size:17px}.steps .hl{background:#eaf4f2;border-color:#c6dcda}.steps .hlr{background:#f7ecec;border-color:#e2c3c3}.steps .dim{opacity:.5}.profile svg{height:215px}#s11 .caption,#s12 .caption{margin:6px 0 0;font-size:17px}'
     '.e060{grid-template-columns:1.3fr 1fr}.e060 svg{height:300px}.e060 .cards article{padding:18px 22px}.e060 .big{font-size:60px}.grey{color:#9aa9b5}'
-    'i.g{font-style:normal;text-transform:none}#s6 .cards article{padding:12px 20px}#s6 .equation{margin:0 0 6px;padding:14px}#s6 .caption{margin:6px 0;font-size:17px}#s6 .cards{margin:6px 0}#s6 h3{margin:0 0 4px}')
+    '.two2+.callout{font-size:21px;margin:0;padding:14px 22px}.two2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 18px}.two2 article{padding:16px 28px;display:grid;grid-template-columns:260px 1fr;align-items:center;column-gap:24px}.two2 .vs2,.two2 .comp{grid-column:2}.two2 h3{grid-row:1/3;font-size:26px}.two2 h3{margin:0}.vs2{margin:6px 0 0;gap:16px;justify-content:flex-start}.vs2 .big{font-size:64px}.delta{color:var(--orange);font-weight:800;font-size:44px}.orange.big{color:var(--orange)}.comp{margin:4px 0 0;font-size:19px;color:#526474}'
+    '.concl{display:grid;grid-template-columns:1fr 1fr;gap:16px}.concl article{padding:14px 20px}.concl h3{margin:4px 0}.concl p{font-size:19px;margin:4px 0}'
+    'i.g{font-style:normal;text-transform:none}#s7 .cards article{padding:12px 20px}#s7 .equation{margin:0 0 6px;padding:14px}#s7 .caption{margin:6px 0;font-size:17px}#s7 .cards{margin:6px 0}#s7 h3{margin:0 0 4px}')
 html = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>Virtual Embryo — continuação</title><style>{base_css}{extra_css}</style></head><body><main>' + ''.join(slides) + '</main>' + script + '</body></html>')
 (OUT/'apresentacao.html').write_text(html)

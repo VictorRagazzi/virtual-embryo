@@ -47,6 +47,30 @@ class ApproximateKernelPCA:
         return np.maximum(design @ self.decoder_, 0).astype(np.float32)
 
 
+class LinearPCAEncoder(ApproximateKernelPCA):
+    """E061: plain linear PCA on the normalized input (no Nyström/RBF); decoder shared with the base class."""
+
+    def __init__(self, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int):
+        self.pca = PCA(n_components=n_components, random_state=seed)
+        self.ridge = float(ridge)
+        self.decoder_: np.ndarray | None = None
+
+    def fit_embedding(self, expression: np.ndarray) -> "LinearPCAEncoder":
+        self.pca.fit(np.asarray(expression, dtype=np.float32))
+        return self
+
+    def transform(self, expression: np.ndarray) -> np.ndarray:
+        return self.pca.transform(np.asarray(expression, dtype=np.float32)).astype(np.float32)
+
+
+def build_encoder(kind: str, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int) -> ApproximateKernelPCA:
+    if kind == "nystrom":
+        return ApproximateKernelPCA(n_landmarks, n_components, gamma, ridge, seed)
+    if kind == "linear":
+        return LinearPCAEncoder(n_landmarks, n_components, gamma, ridge, seed)
+    raise ValueError(f"unknown encoder kind: {kind!r}")
+
+
 def decode_variants(model: ApproximateKernelPCA, predicted: np.ndarray, source_latent: np.ndarray,
                     source_expression: np.ndarray) -> dict[str, np.ndarray]:
     """Decode directly, add an empirical PCA residual, or copy the nearest cell."""

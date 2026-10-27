@@ -15,7 +15,7 @@ from src.approaches.population_transformer.anchored import weighted_population_w
 from src.approaches.population_transformer.gene_space_loss import (
     gene_direction_loss, group_pseudobulk_delta, group_weights)
 from src.approaches.population_transformer.nonlinear_pca import (
-    ApproximateKernelPCA, GroupTransitionTransformer, decode_three_class, decode_variants, decode_zero_weighted_change)
+    GroupTransitionTransformer, build_encoder, decode_three_class, decode_variants, decode_zero_weighted_change)
 from src.m0_contract import validate_task1_output
 from src.scripts.run_e028_official_only import ARCHITECTURES, read_partition, seed_all
 from src.scripts.run_m3_known_population import expression_metrics
@@ -154,6 +154,7 @@ def main() -> None:
     p.add_argument("--gene-direction-weight", type=float, default=0.0,
                    help="E045: weight of 1-cos between decoded center deltas and real group pseudobulk deltas "
                         "in the 32,285-gene space (0 = original state_loss, bit-identical)")
+    p.add_argument("--encoder", choices=["nystrom", "linear"], default="nystrom", help="E061: input encoder (nystrom = Nystrom-RBF+PCA, unchanged default; linear = plain PCA)")
     args = p.parse_args(); args.output_dir.mkdir(parents=True, exist_ok=True); seed_all(args.seed, args.threads)
     if "_ex" in args.e85.name or "_ex" in args.e95.name: raise ValueError("E029 forbids _ex sources")
     device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else args.device if args.device != "auto" else "cpu")
@@ -164,7 +165,7 @@ def main() -> None:
     selected_genes = np.sort(np.argpartition(variance, -args.input_genes)[-args.input_genes:])
     mean = stacked[:, selected_genes].mean(0); scale = stacked[:, selected_genes].std(0) + 1e-4
     normalize = lambda x: ((x[:, selected_genes] - mean) / scale).astype(np.float32)
-    encoder = ApproximateKernelPCA(args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed)
+    encoder = build_encoder(args.encoder, args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed)
     encoder.fit_embedding(np.concatenate([normalize(e85[0][0]), normalize(e95[0][0])]))
     latent = [[encoder.transform(normalize(part[0])) for part in stage] for stage in (e85, e95)]
     encoder.fit_decoder([latent[0][0], latent[1][0]], [e85[0][0], e95[0][0]])

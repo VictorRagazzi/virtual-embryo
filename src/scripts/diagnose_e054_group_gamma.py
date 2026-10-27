@@ -23,7 +23,7 @@ import torch
 from scipy.stats import spearmanr
 from sklearn.cluster import MiniBatchKMeans
 
-from src.approaches.population_transformer.nonlinear_pca import ApproximateKernelPCA, GroupTransitionTransformer
+from src.approaches.population_transformer.nonlinear_pca import GroupTransitionTransformer, build_encoder
 from src.scripts.run_e028_official_only import ARCHITECTURES, read_partition, seed_all
 from src.scripts.run_e029_grouped_official import group_state
 
@@ -80,6 +80,10 @@ def main() -> None:
                         help="lambda in gamma_k = (n_k gamma_k* + lambda gamma_g)/(n_k + lambda), n_k in target cells / 10")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--checkpoints-dir", type=Path, default=None,
+                        help="E061: use <dir>/train_modelseed{S}/small_checkpoint.pt instead of default_checkpoints()")
+    parser.add_argument("--checkpoint-seeds", nargs="+", type=int, default=list(range(42, 66)))
+    parser.add_argument("--encoder", choices=["nystrom", "linear"], default="nystrom", help="E061: input encoder (nystrom = Nystrom-RBF+PCA, unchanged default; linear = plain PCA)")
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     seed_all(args.seed, args.threads)
@@ -94,7 +98,7 @@ def main() -> None:
     mean = stacked[:, selected].mean(0)
     scale = stacked[:, selected].std(0) + 1e-4
     normalize = lambda values: ((values[:, selected] - mean) / scale).astype(np.float32)
-    encoder = ApproximateKernelPCA(args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed)
+    encoder = build_encoder(args.encoder, args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed)
     encoder.fit_embedding(np.concatenate([normalize(e85[0][0]), normalize(e95[0][0])]))
     latent85 = [encoder.transform(normalize(part[0])) for part in e85]
     latent95 = [encoder.transform(normalize(part[0])) for part in e95]
@@ -115,7 +119,13 @@ def main() -> None:
     weights = np.where(valid, target_counts / target_counts.sum(), 0.0)
     d_true = full_centers - local_state["latent_mean"]
 
-    checkpoints = default_checkpoints()
+    if args.checkpoints_dir is not None:
+        checkpoints = [(seed, args.checkpoints_dir / f"train_modelseed{seed}/small_checkpoint.pt") for seed in args.checkpoint_seeds]
+        checkpoints = [(seed, path) for seed, path in checkpoints if path.exists()]
+        if not checkpoints:
+            raise FileNotFoundError(f"no small_checkpoint.pt found under {args.checkpoints_dir} for seeds {args.checkpoint_seeds}")
+    else:
+        checkpoints = default_checkpoints()
     ids = torch.arange(args.groups)[None]
     per_ckpt = {}
     for seed, path in checkpoints:

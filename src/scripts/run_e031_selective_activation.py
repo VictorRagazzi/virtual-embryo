@@ -17,7 +17,7 @@ from src.approaches.population_transformer.gene_correlation_decoder import (
     correlation_preservation, fit_correlation_slopes_full)
 from src.approaches.population_transformer.marginal_mapping import (
     calibrate_split_alpha, map_marginals, predict_group_marginals)
-from src.approaches.population_transformer.nonlinear_pca import ApproximateKernelPCA, GroupTransitionTransformer
+from src.approaches.population_transformer.nonlinear_pca import GroupTransitionTransformer, build_encoder
 from src.m0_contract import validate_task1_output
 from src.scripts.run_e028_official_only import ARCHITECTURES, read_partition, seed_all
 from src.scripts.run_e029_generate import group_expression_delta, normalize_log1p_cp10k
@@ -179,6 +179,7 @@ def main() -> None:
                         help="E046: seed of cell sampling/decoding only (data split, encoder, K-means keep --seed); default = --seed")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    parser.add_argument("--encoder", choices=["nystrom", "linear"], default="nystrom", help="E061: input encoder (nystrom = Nystrom-RBF+PCA, unchanged default; linear = plain PCA)")
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     seed_all(args.seed, args.threads)
@@ -201,7 +202,7 @@ def main() -> None:
     mean = stacked[:, selected].mean(0)
     scale = stacked[:, selected].std(0) + 1e-4
     normalize = lambda values: ((values[:, selected] - mean) / scale).astype(np.float32)
-    encoder = ApproximateKernelPCA(args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed)
+    encoder = build_encoder(args.encoder, args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed)
     encoder.fit_embedding(np.concatenate([normalize(e85[0][0]), normalize(e95[0][0])]))
     latent85 = [encoder.transform(normalize(part[0])) for part in e85]
     latent95 = [encoder.transform(normalize(part[0])) for part in e95]

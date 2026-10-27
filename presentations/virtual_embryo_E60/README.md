@@ -1,12 +1,12 @@
 # Virtual Embryo — apresentação E60
 
-13 slides, 16:9, pt-BR. Continuação da apresentação `virtual_embryo_E32`: mesmo padrão visual, com paleta pedida pelo responsável (só verde e vermelho; azul apenas para células) e rodapé sem fontes (fontes ficam em `fontes.json` e no roteiro) (o CSS base e a navegação são copiados do HTML do E32 pelo `build.py`). Cobre apenas: como o Nyström + PCA é aplicado e por quê, testes de arquitetura (E052/E058, só LB), γ global (E040/E059) e a falha do score local em escolher γ (E054/E046), e γ por grupo (E055, E057 + E060).
+14 slides, 16:9, pt-BR. Continuação da apresentação `virtual_embryo_E32`: mesmo padrão visual, com paleta pedida pelo responsável (só verde e vermelho; azul apenas para células) e rodapé sem fontes (fontes ficam em `fontes.json` e no roteiro) (o CSS base e a navegação são copiados do HTML do E32 pelo `build.py`). Cobre apenas: como o Nyström + PCA é aplicado e por quê, o que se perde sem os marcos (só PCA: E061/E062, −4 a −6 pontos no LB), testes de arquitetura (E052/E058, só LB), γ global (E040/E059) e a falha do score local em escolher γ (E054/E046), e γ por grupo (E055, E057 + E060).
 
 ## Arquivos
 
 - `apresentacao.html`: autossuficiente, offline; setas/espaço navegam, P imprime, F tela cheia.
-- `apresentacao.pdf`: 13 páginas 16:9.
-- `roteiro.md`: notas do apresentador por slide (explicação detalhada do PCA no slide 3–4).
+- `apresentacao.pdf`: 14 páginas 16:9.
+- `roteiro.md`: notas do apresentador por slide (explicação detalhada do PCA no slide 3–5).
 - `data/leaderboard.csv`: totais e componentes de LB usados; `data/perfil_gama.csv`: γ por grupo do passo 2 (aplicar direto, reconstruído como c / r do perfil invertido, c ajustado à faixa registrada 0,66–2,03) e do passo 4 (invertido, média 2).
 - `fontes.json`: hashes SHA-256 das fontes lidas.
 - `preview/`: capturas de todos os slides (tela e impressão); `validation.json`: navegação e limites do layout.

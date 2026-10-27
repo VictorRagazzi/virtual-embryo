@@ -1,7 +1,7 @@
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 import fs from 'node:fs';
 import path from 'node:path';
-const slides=13;
+const slides=14;
 const dir=path.dirname(new URL(import.meta.url).pathname);
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});

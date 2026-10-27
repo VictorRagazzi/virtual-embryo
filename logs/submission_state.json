@@ -81,5 +81,15 @@
   "submission_id": "8d3a21953f424714b5ce23abf89cc1cf",
   "status": "scored",
   "headline": 47.0293
+ },
+ "e061_linearpca_seed43_inv054_lb2_beta0.01": {
+  "submission_id": "71ded07fe63a4576bbec8da09cc3d386",
+  "status": "scored",
+  "headline": 52.565
+ },
+ "e062_linearpca_seed43_g1_beta0.01": {
+  "submission_id": "28a45a3a753542d5bc2f3c30121a105c",
+  "status": "scored",
+  "headline": 50.8304
  }
 }
