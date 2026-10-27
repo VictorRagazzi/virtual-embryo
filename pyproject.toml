@@ -23,6 +23,7 @@ dependencies = [
     "scgpt==0.2.4",
     "veckit>=0.1.2",
     "huggingface-hub>=0.36.2",
+    "h5py>=3.10",
 ]
 
 [project.optional-dependencies]
