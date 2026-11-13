@@ -15,7 +15,7 @@ from src.approaches.population_transformer.anchored import weighted_population_w
 from src.approaches.population_transformer.gene_space_loss import (
     gene_direction_loss, group_pseudobulk_delta, group_weights)
 from src.approaches.population_transformer.nonlinear_pca import (
-    GroupTransitionTransformer, build_encoder, decode_three_class, decode_variants, decode_zero_weighted_change)
+    ENCODER_KINDS, GroupTransitionTransformer, build_encoder, decode_three_class, decode_variants, decode_zero_weighted_change)
 from src.m0_contract import validate_task1_output
 from src.scripts.run_e028_official_only import ARCHITECTURES, read_partition, seed_all
 from src.scripts.run_m3_known_population import expression_metrics
@@ -108,8 +108,11 @@ def generate(prediction, source_state, source_latent, source_expression, source_
 
 
 def generate_zero_weighted(prediction, source_state, source_latent, source_expression, source_labels,
-                           encoder, n_cells, seed, group_support, betas, three_class=None, return_anchor_zero=False):
-    """Generate E029 latents and shrink decoder changes only at anchor zeros."""
+                           encoder, n_cells, seed, group_support, betas, three_class=None, return_anchor_zero=False,
+                           change_gate=None, group_hook=None, self_anchor=False):
+    """Generate E029 latents and shrink decoder changes only at anchor zeros.
+
+    E084: `change_gate` is forwarded to `decode_zero_weighted_change` (default path only; None = unchanged)."""
     supported = prediction["proportion"].copy()
     supported[np.bincount(source_labels, minlength=len(supported)) == 0] = 0
     supported /= supported.sum()
@@ -125,7 +128,9 @@ def generate_zero_weighted(prediction, source_state, source_latent, source_expre
     if three_class is None:  # default path: unchanged
         matrices = {float(beta): decode_zero_weighted_change(
             encoder, latent.astype(np.float32), source_latent[selected], source_expression[selected],
-            groups, group_support, float(beta),
+            groups, group_support, float(beta), **({} if change_gate is None else {"change_gate": change_gate}),
+            **({} if group_hook is None else {"group_hook": group_hook}),
+            **({"self_anchor": True} if self_anchor else {}),
         ) for beta in betas}
     else:  # E049: dict with selected, W, nonhvg_zero_mode, nonhvg_expressed_mode
         matrices = {float(beta): decode_three_class(
@@ -154,7 +159,13 @@ def main() -> None:
     p.add_argument("--gene-direction-weight", type=float, default=0.0,
                    help="E045: weight of 1-cos between decoded center deltas and real group pseudobulk deltas "
                         "in the 32,285-gene space (0 = original state_loss, bit-identical)")
-    p.add_argument("--encoder", choices=["nystrom", "linear"], default="nystrom", help="E061: input encoder (nystrom = Nystrom-RBF+PCA, unchanged default; linear = plain PCA)")
+    p.add_argument("--encoder", choices=ENCODER_KINDS, default="nystrom", help="input encoder (nystrom = Nystrom-RBF+PCA, unchanged default; linear = plain PCA; others: see ENCODER_KINDS)")
+    p.add_argument("--ae-hidden", type=int, default=256, help="autoencoder encoder: hidden width")
+    p.add_argument("--ae-epochs", type=int, default=200, help="autoencoder encoder: epochs")
+    p.add_argument("--ae-layers", type=int, default=1, help="autoencoder encoder: hidden layers (encoder and decoder)")
+    p.add_argument("--ae-noise", type=float, default=0.0, help="autoencoder encoder: input Gaussian noise std (denoising)")
+    p.add_argument("--ae-lr", type=float, default=1e-3, help="autoencoder encoder: Adam learning rate")
+    p.add_argument("--ae-dropout", type=float, default=0.0, help="autoencoder encoder: dropout after each GELU in encoder")
     args = p.parse_args(); args.output_dir.mkdir(parents=True, exist_ok=True); seed_all(args.seed, args.threads)
     if "_ex" in args.e85.name or "_ex" in args.e95.name: raise ValueError("E029 forbids _ex sources")
     device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else args.device if args.device != "auto" else "cpu")
@@ -165,7 +176,7 @@ def main() -> None:
     selected_genes = np.sort(np.argpartition(variance, -args.input_genes)[-args.input_genes:])
     mean = stacked[:, selected_genes].mean(0); scale = stacked[:, selected_genes].std(0) + 1e-4
     normalize = lambda x: ((x[:, selected_genes] - mean) / scale).astype(np.float32)
-    encoder = build_encoder(args.encoder, args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed)
+    encoder = build_encoder(args.encoder, args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed, **(dict(hidden=args.ae_hidden, epochs=args.ae_epochs, layers=args.ae_layers, noise=args.ae_noise, lr=args.ae_lr, dropout=args.ae_dropout) if args.encoder == "autoencoder" else {}))
     encoder.fit_embedding(np.concatenate([normalize(e85[0][0]), normalize(e95[0][0])]))
     latent = [[encoder.transform(normalize(part[0])) for part in stage] for stage in (e85, e95)]
     encoder.fit_decoder([latent[0][0], latent[1][0]], [e85[0][0], e95[0][0]])

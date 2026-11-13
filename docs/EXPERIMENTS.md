@@ -6,6 +6,7 @@
 2. Declare hipótese e critério de decisão antes de observar resultados.
 3. Registre inclusive resultados negativos.
 4. Nunca sobrescreva resultados anteriores; acrescente uma nova entrada.
+5. As entradas E001–E063 foram movidas em 2026-11-11 para `docs/archive/EXPERIMENTS_E001-E063.md` (arquivo morto, texto literal); este arquivo mantém o índice de todos os IDs e as entradas de E064 em diante.
 
 ## Índice
 
@@ -62,2081 +63,1326 @@
 | E053 | 2026-10-20 | M5/M7 | Mapear por quantis (posto preservado) as marginais por gene da saída A0 para uma marginal prevista — mistura das distribuições reais por grupo com as proporções do Transformer (M0) e deslocada pela mudança média decodificada dividida entre fração expressa e nível por regra calibrada em E8.5→E9.5 (M1) — reduz o variograma sem perder DE/direção | checkpoint seed43 E040, γ=1, β=0,01, seed 42; local E8.5→E9.5, 512 células | local: variograma A0 0,000975; M0 0,001045; M1 0,001215; M1f 0,001288; DE 0,371/0,161/0,452/0,452; direção 0,382/0,399/0,450/0,455; MMD 0,0213/0,0225/0,0274/0,0274 | nenhum braço passa o gate (variograma pior em todos); M1 tem o maior DE/direção locais já vistos, com MMD/energia/variograma piores | CONCLUÍDO_NEGATIVO (gate) |
 | E063 | 2026-10-27 | Validação (score) | Com o E10.5 liberado pela organização é possível reproduzir localmente o LB T1:val | seed 0; `src/scripts/score_e105_local.py`; subamostra 10% por estágio + `split_half` do alvo (receita do servidor) | Reproduz as 6 âncoras oficiais e as 3 submissões em disco (E060 58,2302; E061 52,5650; E062 50,8304) | Substitui o proxy E8.5→E9.5 (E046); cuidado com sobreajuste ao alvo de 1.249 células | CONCLUÍDO |
 
+### Índice completo por ID (E001–E097)
+
+Um ID por linha. E001–E063 estão no arquivo morto; E064 em diante estão neste arquivo. A tabela acima (anterior à reorganização de 2026-11-11) foi preservada e traz hipótese, configuração e resultado de parte dos IDs.
+
+- **E001** — Auditoria, contrato e baselines M0 — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E002** — Proveniência do checkpoint scGPT heart — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E003** — K=100 equilibra detalhe e estabilidade (planejado, nunca executado) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E004** — Centros + resíduos empíricos preservam diversidade (planejado, nunca executado) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E005** — Triagem de candidato oficial scGPT — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E006** — Autorização de uso exploratório do M001 — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E007** — Round-trip linear congelado — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E008** — Decoder não linear com perda de variância — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E009** — Decoder linear com perda de variância moderada — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E010** — Maior cobertura de genes de entrada — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E011** — Perda de covariância populacional normalizada — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E012** — Projeção vazada em referência E9.5 — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E013** — Correção por resíduo-oráculo da validação — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E014** — Embeddings e tokens populacionais M2 — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E015** — Gerador conhecido por centros e resíduos — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E016** — Transferência de resíduos de expressão E8.5→E9.5 — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E017** — Baselines temporais em tokens — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E018** — Transformer temporal mínimo — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E019** — Predição E10.5 exploratória ponta a ponta — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E020** — Transformer v2 com DE/ranking e RFF-MMD — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E021** — Transformer residual com geração ancorada — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E022** — Loss DE assinada em múltiplos cortes — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E023** — Base híbrida temporal/DE — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E024** — Correção simples por tendência gênica recente — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E025** — Tendência somente em genes de maior mudança — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E026** — Reduzir a competição das saídas auxiliares — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E027** — Kernel PCA aproximada e entrada celular crua — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E028** — Apenas dados oficiais e escala do Transformer — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E029** — Transição oficial pareada por grupos compartilhados — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E030** — Decodificação esparsa ancorada em expressão — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E031** — Ativação seletiva de zeros por prevalência — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E032** — Shrinkage da mudança do decoder somente em zeros — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E033** — Treino multi-transição `_ex` e grade PCA × K — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E034** — Grade PCA × K official-only — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E035** — Repetição controlada de E034 usando a base E032 — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E036** — Candidatas beta0,10 e beta0,30 com base E035 PCA32/K32 congelada — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E037** — Entrada de conjuntos celulares por grupo com saída em resumos — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E038** — Saída de conjuntos celulares por deltas latentes — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E039** — Validade preditiva do pseudo-teste local frente ao leaderboard — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E040** — Magnitude γ e ruído entre checkpoints (base E036) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E041** — Auditoria do dataset externo D012 (GSE150817, Feulner et al. 2024) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E042** — Interpolação com deslocamento D012 (E14.5): teste local E8.5→E9.5 e candidatas E10.5 — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E043** — Ensemble de 24 seeds de checkpoint e seleção por val loss (base E036) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E044** — Treino com reamostragem, zero-init e validação multi-subamostra (base E036) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E045** — Loss de direção no espaço gênico (base E036/E043) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E046** — Calibração do score local (escala do LB e ruído) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E047** — ID reservado (penalidade de magnitude + pesos balanceados, ver `docs/archive/NEXT_STEPS_ate_2026-11-10.md`); sem entrada própria no registro
+- **E048** — Viabilidade do backtest de extrapolação na série `_ex` — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E049** — Geração em três classes por entrada e regressão por correlação (base seed43 β=0,01) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E050** — Análise da correlação gene–gene entre estágios e na predição (sem alterar o gerador) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E051** — Decomposição do erro de variograma (análise, sem alterar o gerador) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E052** — Arquiteturas menores que o small (base seed43 β=0,01) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E053** — Marginais por gene previstas e mapeamento de quantis (base seed43 β=0,01) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E054** — Diagnóstico de γ por grupo (análise local, sem geração) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E055** — γ por grupo pela continuidade da trajetória (base seed43 β=0,01) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E056** — γ por grupo pela concordância entre checkpoints (tática 1; não submetido) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E057** — Perfil E054 invertido (tática 3, checagem de sinal post hoc) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E058** — Transformer medium na representação do seed43, γ=2 (pré-registrado 2026-10-21) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E059** — γ=2 no segundo melhor checkpoint (seed53) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E060** — Perfil por grupo E057 no nível γ=2 — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E061** — E060 com PCA linear (sem Nyström) — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E062** — Efeito isolado do encoder: PCA linear × Nyström em γ=1 — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E063** — Score local E10.5 idêntico ao leaderboard — detalhe em `docs/archive/EXPERIMENTS_E001-E063.md`
+- **E064** — Revisita de configurações não submetidas com o score local (2026-11-01)
+- **E065** — ID usado só por script de análise de movimento por grupo; sem entrada própria no registro
+- **E066** — Grid genes de entrada × componentes do PCA (2026-11-09, pré-registro)
+- **E067** — Outros métodos de redução de dimensionalidade (2026-11-09, pré-registro)
+- **E068** — γ e β em checkpoints salvos (só inferência; E068/E068b/E068c) (dentro da entrada agrupada "E068–E074")
+- **E069** — Grid do autoencoder (512 genes, γ2, β0) (dentro da entrada agrupada "E068–E074")
+- **E070** — Novas seeds Nyström (44–51), γ {2; 2,5; 3} (dentro da entrada agrupada "E068–E074")
+- **E071** — γ {2,5; 3; 3,5} nos 10 melhores AE do E069 (dentro da entrada agrupada "E068–E074")
+- **E072** — Hold-out fora do corte dos finalistas (dentro da entrada agrupada "E068–E074")
+- **E073** — Seeds para AE latent 48 (hidden 256/512, 200 épocas), γ {2,5; 3; 3,5} (dentro da entrada agrupada "E068–E074")
+- **E074** — Fase B em torno de ae_p48_h256_e200 (seeds 42/43/53[/44], γ3) (dentro da entrada agrupada "E068–E074")
+- **E075** — Estratégia 1: treino com E8.5→E9.5 e E9.5→E10.5 e rollout autorregressivo até E12.5 (2026-11-10)
+- **E076** — γ por passo num rollout de 2 passos com verdade conhecida (2026-11-10, só inferência)
+- **E077** — E12.5 com γ 3/2, 3/1 e 2/2 a partir do checkpoint do E075 + comparação visual (2026-11-10, só inferência)
+- **E078** — Correções da inflação de globinas: A (clip por gene) e B (γ=1 em grupos eritroides) (2026-11-10, só inferência)
+- **E079** — γ separado em centros/proporções (γ_center × γ_prop) e teto de proporção por grupo (2026-11-10, só inferência)
+- **E080** — γ_center=1 com γ_prop=1,5 no rollout E12.5 (2026-11-10, só inferência)
+- **E081** — Proxy de 2 passos no regime de produção em 11 seeds de modelo (2026-11-10, só inferência)
+- **E082** — Ensemble de seeds de modelo na bancada do E081 (2026-11-10, só inferência)
+- **E083** — Origem da inflação de sangue e de outras linhagens no rollout E12.5 (2026-11-10, só inferência)
+- **E084** — Gate de linhagem na mudança decodificada: proxy E10.5 e produção E12.5 (2026-11-10, só inferência)
+- **E085** — Gate de linhagem parcial (fator 0,25 / 0,5 fora da linhagem) (2026-11-10, só inferência)
+- **E086** — Tipos celulares oficiais nas previsões e filtro de dissecção do E12.5 (2026-11-10, só inferência)
+- **E087** — Ensaio de dissecção: 3 γ × 4 filtros × 4 gabaritos E10.5 (2026-11-11, só inferência)
+- **E088** — Diagnóstico do variograma no proxy E10.5 (2026-11-11, só inferência)
+- **E089** — Filtro de valores pequenos (x < t → 0) na previsão de passo único 64,94 (2026-11-11, só inferência)
+- **E090** — Arredondar a previsão para contagens inteiras (2026-11-11, só inferência)
+- **E091** — Diagnóstico do variograma após o corte 0,3 (passo único 64,94) (2026-11-11, só inferência)
+- **E092** — γ por grupo × gene (top 20% por grupo) no proxy de 2 passos (2026-11-11, só inferência)
+- **E093** — Top 10% vs 20%, ligar subconjunto dos top, γ1,75 e β>0 (2026-11-11, só inferência)
+- **E094** — Classificador kNN retreinado com todas as células (2026-11-11)
+- **E096** — Dinâmicas simples (sem Transformer) no proxy E10.5 de passo único (2026-11-11)
+- **E097** — Diagnóstico da queda de ribossomais na candidata E12.5 (2026-11-11)
+
 ## Template detalhado
 
-### E001 — Auditoria, contrato e baselines M0
+O texto do modelo de entrada original não tinha conteúdo próprio; as entradas de E064 em diante, abaixo, servem de modelo (hipótese, desenho pré-registrado, comandos, métricas, conclusão e decisão).
 
-**Data:** 2026-09-23
+## E064 — Revisita de configurações não submetidas com o score local (2026-11-01)
 
-**Marco:** M0
+**Hipótese:** o limite de submissões deixou de fora configurações melhores que o E060 (58,23), agora mensuráveis com `score_e105_local` (E063).
 
-**Responsável/agente:** Codex
+**Estado do código:** branch `togs`, base `75fece2`, com `docs/` não commitado. Scripts em `outputs/population_transformer/E064/` (`run_batch1..4.sh`, `lib.sh`, `holdout_score.py`, `greedy_pool.py`), que é git-ignored. Comandos completos e `rc` em `manifest.jsonl`.
 
-**Hipótese:** Os dados oficiais podem ser lidos sem alteração, têm o mesmo painel ordenado de genes e os baselines de formato/`copy_last` são executáveis de forma reprodutível no ambiente atual.
+**Dados e seeds:** treino e geração só com fontes permitidas (E8.5, E9.5); E10.5 só no scorer. `--seed 42` na geração, `--model-seed` 42–55, 1.500 células, perfil = `group_gamma_lb2.json`.
 
-**Critério de decisão definido antes da execução:** salvar auditoria versionável, confirmar automaticamente 32.285 genes na mesma ordem, gerar e validar `copy_last`, e obter ao menos uma saída numérica do `veckit` sem exceder a memória por densificação.
+**Resultados (LB local; nada disso é score oficial; de/dir/mmd/vario):**
 
-**Código:** `5be5ecb` como revisão inicial; mudanças M0 não commitadas durante a execução. Estado inicial do Git limpo.
-
-**Dados:** D001 e D002. E8.5 SHA-256 `8eab2d0ccaa89f92861b09816b76b6a731b8ed6b5995e4af196d9ed8ff76e504`; E9.5 SHA-256 `0296e0043842f944a663f3c11ac1542d1bbee733c1cd657bd56f75af65958361`. Nenhum dado externo, download, API ou Ollama foi usado.
-
-**Configuração:**
-
-```yaml
-seed: 42
-audit:
-  x_scan_block_values: 5000000
-  dense_matrix: false
-copy_last:
-  source: data/E95.h5ad
-  target_cells: null
-dummy:
-  reference: data/E95.h5ad
-  n_cells: 2500
-pca_delta_centroid:
-  cells_per_stage: 128
-  n_components: 30
-  skip_llm: true
-veckit:
-  task: T1
-  pseudo_target: stratified E9.5 sample, 128 cells
-  pseudo_reference: stratified E8.5 sample, 128 cells
-```
-
-**Comandos:**
-
-```bash
-uv run python src/scripts/audit_m0.py --seed 42
-uv run python src/scripts/get_dummy.py --reference data/E95.h5ad --output /tmp/ve-m0/dummy.h5ad --n-cells 2500 --seed 42
-uv run python src/scripts/copy_last.py --input data/E95.h5ad --output /tmp/ve-m0/copy_last.h5ad --seed 42
-uv run python src/scripts/predict_e10_5_PCA.py --e85 data/E85.h5ad --e95 data/E95.h5ad --out /tmp/ve-m0/pca_e105_sample128.h5ad --max-cells-per-stage 128 --n-comps 30 --target-cells 1000 --skip-llm --seed 42
-uv run python src/scripts/subsample.py --input-h5ad data/E85.h5ad --output-h5ad /tmp/ve-m0/e85_target128.h5ad --n-cells 128 --seed 42 --min-per-group 1
-uv run python src/scripts/subsample.py --input-h5ad data/E95.h5ad --output-h5ad /tmp/ve-m0/e95_target128.h5ad --n-cells 128 --seed 42 --min-per-group 1
-uv run veckit --task T1 --input /tmp/ve-m0/copy_last_target128.h5ad --target /tmp/ve-m0/e95_target128.h5ad --reference /tmp/ve-m0/e85_target128.h5ad --seed 42
-uv run veckit --task T1 --input /tmp/ve-m0/pca_e105_sample128.h5ad --target /tmp/ve-m0/e95_target128.h5ad --reference /tmp/ve-m0/e85_target128.h5ad --seed 42
-uv run pytest tests/test_m0_contract.py -q
-```
-
-**Métricas:**
-
-| Métrica | `copy_last` (identidade do pseudoalvo) | PCA + delta (amostra 128) | Observação |
-|---|---:|---:|---|
-| `de_score` | 0.5882 | 0.5294 | pseudoalvo E9.5, não score de E10.5 |
-| `de_direction` | 1.0000 | 0.4960 | identidade é controle de funcionamento, não previsão futura |
-| `energy_distance` | -0.97966 | 1.08412 | estimador amostral pode ser negativo |
-| `mmd_u` | -0.00956 | 0.05147 | estimador não enviesado pode ser negativo |
-| `variogram` | 0.000000 | 0.004970 | |
-| `pb_rel_err` | 0.0000 | 0.1177 | |
-| `variance_ratio` | 1.0000 | 0.7240 | |
-| `composition_JSD` | 0.0000 | 0.0324 | probe treinada no pseudoalvo rotulado |
-| `pseudobulk_pearson` | 1.0000 | 0.9920 | |
-
-**Artefatos:**
-
-- relatório: `docs/M0_AUDIT.md` e `docs/M0_AUDIT.json`;
-- temporários não versionados: `/tmp/ve-m0/*.h5ad`, `/tmp/ve-m0/*.json`;
-- nenhum checkpoint, predição pesada ou dado bruto adicionado ao Git.
-
-**Resultado:** E8.5 é CSC `float32` 16.787 × 32.285 (12,067% de valores efetivamente não zero); E9.5 é CSC `float32` 17.057 × 32.285 (12,221%). Ambos são finitos e não negativos, e os genes têm digest ordenado idêntico `807549e15be019899fa83cbab864bec87ad278f60c272e39819c7302cc2285b8`. Não há metadado suficiente para confirmar a normalização. O checkpoint scGPT local tem embedding 512, mas foi bloqueado por proveniência.
-
-**Limitações:** `veckit` densifica todas as entradas; somente E8.5 + E9.5 completos já exigiriam 8,14 GiB em `float64`, antes de cópias e da predição. Por isso a pseudoavaliação usa 128 células. A PCA também usa 128 células por estágio e sua saída de 128 células fica abaixo do mínimo de submissão; ela é diagnóstico de execução, não candidata a submissão. A suíte completa ainda falha na coleta porque módulos históricos referenciados por `tests/test_mouse_geneformer.py` e `tests/test_subset_heart.py` não estão na árvore.
-
-**Decisão:** manter os utilitários M0; não usar o checkpoint atual em submissão; não interpretar as métricas de E9.5 como desempenho em E10.5.
-
-**Próximo experimento:** após autorização de M1, registrar e auditar um checkpoint scGPT de proveniência verificável antes de extrair embeddings; então medir o round-trip com um decoder mínimo, sem iniciar agrupamento ou Transformer.
-
-### E002 — Proveniência do checkpoint scGPT heart
-
-**Data:** 2026-09-23
-
-**Marco:** M1
-
-**Responsável/agente:** Codex
-
-**Hipótese:** O hash do checkpoint local permite identificar sua fonte e determinar se seus dados de treinamento excluem a janela proibida.
-
-**Critério de decisão definido antes da execução:** liberar somente se a identidade, licença e corpus/intervalo de estágios permitirem excluir E10.5–E13.5; caso contrário registrar `BLOQUEADO_POR_PROVENIENCIA` e não extrair embeddings nem treinar decoder.
-
-**Código:** árvore M0 não commitada; apenas inspeção de metadados, Git e fonte pública. Nenhum peso ou dado foi baixado.
-
-**Dados:** M001. Checkpoint local SHA-256 `23b4c43f403a4069e3acaa2a11c9a7be971b14e3c363739a6c4d24651c3feee7`.
-
-**Configuração:**
-
-```yaml
-seed: 42
-network:
-  read_only_metadata_search: true
-  downloads: false
-training: false
-embedding_extraction: false
-```
-
-**Comandos:**
-
-```bash
-sha256sum models/scGPT_heart/best_model.pt
-git log --all -- models/scGPT_heart src/approaches/llm/T1/fine_tuning
-# Busca somente de metadados públicos pelo SHA/configuração; sem download.
-```
-
-**Métricas:**
-
-| Verificação | Resultado | Decisão |
+| Configuração | Total | Componentes |
 |---|---|---|
-| Hash local = objeto LFS publicado | sim | fonte exata identificada |
-| Arquitetura | 12 camadas, 8 cabeças, embedding 512 | dimensão conhecida |
-| Licença declarada pelo card | MIT | declarada, não basta para liberar |
-| Corpus e estágios que geraram o checkpoint | não auditáveis | bloqueio mantido |
-| Extração, treino ou download | 0 | dentro da política |
+| Mistura 750 s43 β=0 + 750 s53 β=0,0003, perfil E060 | **60,72** | ver reamostragem |
+| s43 perfil E060 β=0 | 58,79 | 50,90/58,57/66,42/57,50 |
+| s43 perfil E060 β=0,001 | 58,64 | 50,90/58,63/66,42/56,64 |
+| s43 perfil E060 β=0,01 (E060) | 58,23 | 50,90/58,64/66,38/54,65 |
+| s43 γ=2 β=0,001 | 57,68 | 50,45/57,32/65,64/55,26 |
+| s43 perfil nível 2,25 / 2,5 / 1,75 / 1,5 / 3,0, β=0,001 | 57,56 / 57,56 / 57,50 / 57,44 / 56,50 | |
+| s53 perfil β=0 | 56,85 | |
+| s47 / s51 / s46 perfil β=0 | 56,29 / 54,75 / 54,25 | |
+| Grid P×K, seed 42, γ=2 β=0: p64k16 / p64k32 / p32k16 | 55,13 / 53,34 / 51,34 | outros ≤ 48,83 |
+| Melhor E049 (A3) / E053 (M1f) / E045 (s53) | 53,40 / 55,21 / 53,60 | |
+| Melhor arquitetura E052 (d32l1 s49) | 52,92 | |
+| medium s42 / s53, γ=2 | 50,65 / 48,45 | |
 
-**Artefatos:**
+Seeds isoladas com perfil e β=0 variam de 49,79 a 58,79: a seed pesa mais que qualquer outro parâmetro testado aqui.
 
-- `docs/M1_PROVENANCE.md`;
-- atualização de M001 em `docs/DATA_POLICY.md`;
-- nenhum artefato pesado novo.
+**Confirmação fora do corte do LB** (3 lotes de 3.000 células de E10.5 fora do alvo de 1.249; escala LB, âncoras iguais): E060 = 56,72/57,96/58,21; s43 β=0 = 57,29/58,54/58,79; s53 = 55,91/57,45/57,95; mistura = 59,36/60,85/61,35. O ganho da mistura sobre o E060 (+2,6 a +3,1) se mantém.
 
-**Resultado:** O hash coincide com o objeto LFS de `perturblab/scgpt-heart`, que declara MIT e reupload de pesos originalmente obtidos de `bowang-lab/scGPT`. O `args.json` local/remoto cita `cellxgene/.../heart/all_counts`, mas não lista datasets, organismos, estágios, filtros ou exclusão de E10.5–E13.5. Essa ausência impede uso oficial segundo a política.
+**Seleção gulosa de misturas:** s43+s53 venceu; o terceiro membro (s46, 60,58) piorou o total e a busca parou. Trocar a semente de subamostragem das células da mistura dá 60,75 / 60,29 / 59,81, então o 60,72 tem ruído de cerca de ±0,5 e tende ao lado otimista.
 
-**Limitações:** identidade de arquivo não prova corpus de pré-treino/fine-tuning. Nenhuma fonte local ou pública encontrada vincula o checkpoint a um manifesto temporal auditável.
+**Falhas:** 9 gerações do lote 1 falharam por argumento posicional a mais em `genx` (corrigido); 7 do grid falharam por checkpoint treinado com K=32 fixo (`$C` sobrescrevia P/K; retreinado com `trainx`). Sanidade: seed43 e seed42 reproduziram o LB.
 
-**Decisão:** `BLOQUEADO_POR_PROVENIENCIA`; não iniciar decoder, embeddings, agrupamento ou Transformer.
+**Limitações:** s43 e s53 e o perfil foram escolhidos no corte do LB (o hold-out vem da mesma população e não elimina esse viés); β e mistura seguem sem score oficial. Só s43 e s53 foram testadas em β diferente de 0 na mistura; o tier 3 (E038, E031, E030, E044 N2, E056) não rodou.
 
-**Próximo experimento:** aguardar um manifesto verificável do corpus ou indicação explícita de outro checkpoint previamente registrado e auditável.
+**Lote 5:** p64k16 γ=2 β=0, seeds 43/46/47/51/53 = 50,24 / 54,73 / 55,06 / 53,73 / 56,09 (média 53,97; seed 42 = 55,13). Repartição s43/s53, média ± desvio de 5 subamostragens (LB; fora do corte): 1000/500 = 60,25 ± 0,47; 58,89. 900/600 = 60,29 ± 0,34; 58,97. 750/750 = 60,30 ± 0,34; 59,06. 600/900 = 59,98 ± 0,24; 58,76. 500/1000 = 59,59 ± 0,28; 58,41. Estimativa honesta da mistura 50/50: 60,3, não 60,72.
 
-### E005 — Triagem de candidato oficial scGPT
+**Não executados** (rc -1 no manifest): E038 e E056 (saída fixa e checkpoints ausentes), E031 e E030 (receita não documentada), E044 N2 (artefatos apagados), E054/E055 (γ_k* não documentados).
 
-**Data:** 2026-09-23
+**Decisão:** candidato = `keep/pool_s43_s53_submit.h5ad` (SHA-256 `b558838d…`, 1.500 × 32.285), mantido sem score oficial porque a submissão está bloqueada; manter 750/750. p64k16 não substitui a base.
 
-**Marco:** M1
+## E066 — Grid genes de entrada × componentes do PCA (2026-11-09, pré-registro)
 
-**Responsável/agente:** Codex
+**Hipótese:** 512 genes e PCA 32D (herdados do E028) não são ótimos para E10.5; outra combinação de genes (variância alta em E8.5+E9.5) × dimensão latente do Nyström-PCA melhora o LB local.
 
-**Hipótese:** O checkpoint oficial `whole-human` pode evitar o problema de proveniência do artefato heart local.
+**Desenho (declarado antes dos resultados):** grade 4 × 8 = 32 configurações: `--input-genes` ∈ {256, 512, 1024, 2048} × `--latent-dim` ∈ {8, 16, 24, 32, 48, 64, 96, 128}. Fixos: Nyström-RBF com 256 landmarks, K=32, small, γ de magnitude 2 global, β=0, 1.500 células, `--seed 42` (dados). O γ do kernel escala como 0,002·512/G (largura comparável com G genes padronizados). O perfil γ por grupo do E060 não entra porque depende do K-means de 512/32. Cada configuração roda com 3 seeds de modelo (42, 43, 53), porque no E064 a seed sozinha moveu o score de 49,8 a 58,8.
 
-**Critério de decisão definido antes da execução:** registrar o candidato antes de qualquer download; permitir obtenção apenas se houver URL/versionamento/hash do objeto, licença aplicável e evidência suficiente para aplicar a exclusão temporal da competição.
+**Critério:** média do total (`score_e105_local`, escala LB) nas 3 seeds; desvio e mínimo também reportados. Referência interna: g512/p32. Sanidade: g512/p32 s43 β=0,001 deve dar 57,68 (E064 `j_s43_g2`). Uma configuração só substitui a base se a média superar a de g512/p32 por mais que o DP entre seeds.
 
-**Código:** inspeção de documentação pública oficial; sem alteração de pipeline, download, treino ou inferência.
+**Execução:** `outputs/population_transformer/E066/run_grid.sh` (lib = cópia do E064 com caminhos E066; manifesto `manifest.jsonl`); tabela `table.py` → `table.md`/`table.json`.
 
-**Dados:** M002, registrado nesta execução.
+## E067 — Outros métodos de redução de dimensionalidade (2026-11-09, pré-registro)
 
-**Configuração:**
+**Hipótese:** um encoder diferente do Nyström-RBF+PCA gera um espaço latente onde o Transformer de grupos extrapola melhor para E10.5. (E062 já mostrou PCA linear −4,4 contra Nyström.)
 
-```yaml
-source: bowang-lab/scGPT official Model Zoo
-candidate: whole-human
-network: metadata_only
-downloaded_weights: false
-seed: 42
-```
+**Desenho:** novos `--encoder`: `ica` (FastICA), `fa` (análise fatorial), `nystrom_laplacian` (kernel laplaciano), `isomap`, `umap`, `autoencoder` (MLP determinístico em CPU, latente padronizado), além de `nystrom` e `linear`. Todos usam o mesmo decoder ridge latente → 32.285 genes. Config fixa g512/p32, K=32, small, γ=2, β=0, seeds 42/43/53; critério igual ao do E066 (média de 3 seeds frente ao `nystrom` do E066). Código e testes: `nonlinear_pca.py`, `tests/test_encoders.py`.
 
-**Métricas:**
+### E066/E067 — Resultados (2026-11-09)
 
-| Verificação | Resultado |
-|---|---|
-| Fonte oficial encontrada | sim |
-| Descrição de corpus | 33 milhões de células humanas normais |
-| Checkpoint/version/hash específico | não selecionado/não registrado |
-| Estágios e manifesto de datasets | ausentes na descrição consultada |
-| Download/uso no pipeline | não |
+Execução: 96 + 21 rodadas, todas com rc 0; sanidade g512/p32 s43 β=0,001 = 57,6843 (igual ao E064). Tabelas completas em `outputs/population_transformer/E066/table.md`, `table_max.md` e `E067/table.md`, `table_max.md`. LB local, γ=2 global, β=0, sem perfil por grupo.
 
-**Resultado:** O Model Zoo oficial recomenda `whole-human` e o descreve como pré-treinado em 33 milhões de células humanas normais. A documentação da construção de corpus cita CellXGene Census e filtros por tecido/doença, mas não fornece um manifesto rastreável do objeto `whole-human` nem resolve como as regras temporais da competição se aplicam a esse corpus.
+**E066 (média de 3 seeds):** base g512/p32 = **55,85 ± 2,69** (52,79/57,84/56,93), a melhor média; seguem g256/p48 53,71 ± 4,65, g2048/p128 53,51 ± 0,55, g256/p32 53,41. Poucos componentes (8–16) pioram: 44–51. **Melhor rodada isolada:** g256/p48 s42 = **59,06** (51,0/57,2/66,1/60,8), +1,2 sobre a melhor base (g512/p32 s43 57,84), com ganho principal no variograma (+4,7); as outras seeds dessa configuração deram 50,71 e 51,35.
 
-**Limitações:** compatibilidade biológica humano→camundongo não foi avaliada; ausência de um hash do objeto impede reproduzir a fonte; a fonte não é liberada apenas por ser oficial.
+**E067 (g512/p32, média de 3 seeds):** fa 55,14 ± 0,86; nystrom_laplacian 53,92; autoencoder 53,69 ± 3,50; isomap 52,61; ica 52,19; linear 51,56; umap 51,13. Nenhum supera o Nyström-RBF (55,85). Melhor rodada isolada: autoencoder s43 = 57,60 (51,8/57,5/61,3/59,4); fa tem o menor desvio entre seeds (0,86).
 
-**Decisão:** M002 foi registrado como `PENDENTE`; não baixar ou usar pesos até completar a auditoria e decisão responsável.
+**Conclusão:** pelo critério pré-registrado (média), nenhuma configuração substitui g512/p32 Nyström-RBF. Pelo máximo, g256/p48 s42 (59,06) é a melhor rodada já vista sem perfil γ por grupo, mas 1 de 3 seeds; não validada fora do corte. **Decisão:** pendente do responsável (validar g256/p48 s42 fora do corte, β pequeno, mistura).
 
-**Próximo experimento:** obter somente metadados que fixem objeto/version/hash e o manifesto do corpus, ou receber uma fonte alternativa já aprovada.
+## E068–E074 — Exploração autônoma de encoders, γ e β (2026-11-09/10)
 
-### E006 — Autorização de uso exploratório do M001
+Mandato do responsável (2026-11-09): explorar livremente métodos de redução, nº de componentes, nº de genes, β e γ (magnitude global), **sem mudar a estratégia** (Transformer de grupos K=32 small, decoder ridge, 1.500 células; sem perfil γ por grupo, sem mistura). Meta: > 61 no LB local. Avaliação: `score_e105_local` (idêntico ao T1:val); finalistas também no hold-out fora do corte (E072). Código: mesmo estado do E066/E067 (não commitado) + flags `--ae-*` (hidden, epochs, layers, noise, lr, dropout) em run_e029/run_e031; `tests/test_encoders.py` (20 testes) passa. Saídas em `outputs/population_transformer/E0xx/` (scripts `run_*.sh`, `manifest.jsonl`, `scores/`, `logs/`). Dados: E8.5/E9.5 para treino (seed de dados 42), alvo E10.5 do LB. Curvas γ: `python3 outputs/population_transformer/gcurve.py E068 E068b ...`.
 
-**Data:** 2026-09-24
+### E068 / E068b / E068c — γ e β em checkpoints salvos (só inferência)
+- E068: γ ∈ {1,5; 2; 2,5; 3} × β ∈ {0; 0,001; 0,003} em 12 checkpoints (E066/E067). Sanidade: 59,06 e 57,84 reproduzidos. **β > 0 sempre piora** (−0,1 a −0,3). Modelos de 256 genes sobem com γ: g256_p48_s42 γ3 = **60,83** (γ2,5 60,70); g512/g2048 pioram com γ > 2.
+- E068b: γ ∈ {3,5; 4; 5} em 8 checkpoints: ótimo em γ≈3 (exceto AE: ae_s43 γ3,5 59,78); γ ≥ 4 piora tudo.
+- E068c: γ ∈ {2,5; 3; 3,5} em todos os 21 checkpoints g256 restantes: nenhum > 60,83; a seed domina (g256_p48: s42 60,8, s43/s53 ≈ 51–52).
 
-**Marco:** M1
+### E069 — Grid do autoencoder (512 genes, γ2, β0)
+latent {16,32,48,64} × hidden {128,256,512,1024} × epochs {200,400} × seeds {42,43,53} = 96 rodadas (rc 0; sanidade ae_p32_h256_e200 s43 = 57,60). Tabelas `E069/table.md`, `table_max.md`. Melhor média: **ae_p48_h256_e200 58,83 ± 3,70** (58,73/55,19/62,58), > Nyström g512/p32 (55,85). Melhores rodadas: ae_p48_h256_e200 s53 62,58; ae_p48_h512_e200 s42 61,37.
 
-**Responsável/agente:** Codex, autorização do responsável do projeto.
+### E070 — Novas seeds Nyström (44–51), γ {2; 2,5; 3}
+g256_p48, g256_p32, g256_p24, g512_p32: máximo 56,93 (g512_p32 s46 γ3). Confirma que g256_p48 s42 (60,83) foi seed favorável.
 
-**Hipótese:** O checkpoint M001 pode ser usado para o experimento acadêmico desde que o pipeline o marque como não submetível.
+### E071 — γ {2,5; 3; 3,5} nos 10 melhores AE do E069
+Sanidade γ2 = 61,37 reproduzido. ae_p48_h512_e200_s42 γ3 = **62,99**; ae_p48_h256_e200_s42 γ3 = 62,46. γ3 é o melhor na maioria; γ3,5 só ajuda ae_p64_h128_e400_s43 (60,84).
 
-**Critério de decisão definido antes da execução:** manter o bloqueio para submissão oficial e permitir somente extração, decoder e avaliação locais do M1.
-
-**Dados:** M001, com hash e fonte registrados; nenhum download adicional.
-
-**Resultado:** autorização explícita recebida em 2026-09-24. Situação atualizada para `USO_APENAS_EXPLORATORIO_NAO_SUBMISSAO`.
-
-**Decisão:** prosseguir com M1, preservando a proibição de uso oficial em configuração, documentação e artefatos.
-
-### E007 — Round-trip linear congelado
-
-**Data:** 2026-09-24
-
-**Marco:** M1
-
-**Hipótese:** Um decoder linear não negativo sobre embeddings scGPT congelados melhora reconstrução sobre repetir o perfil médio sem eliminar diversidade.
-
-**Critério:** MSE de validação menor que o perfil médio, saída de 32.285 genes finita/não negativa e variância/covariância populacionais reportadas sem colapso.
-
-**Configuração:** seed 42; 64 células por estágio; 102/26 treino/validação; 256 genes de entrada, `<cls>`, mapeamento exato/caixa alta; encoder 512 congelado; decoder linear + Softplus; 8 épocas; lote de embedding 8; lote de decoder 16; AdamW `1e-3`; 4 threads CPU.
-
-**Métricas:** MSE `0,061462` vs. média `0,064709`; pseudobulk Pearson `0,97737`; razão de variância `0,06750`; Spearman de variância `0,71896`; Pearson de covariância `0,88253`.
-
-**Resultado/decisão:** saída válida estruturalmente e MSE 5,0% melhor, mas diversidade colapsada. Rejeitar como decoder final; não iniciar M2.
-
-### E008 — Decoder não linear com perda de variância
-
-**Data:** 2026-09-24
-
-**Marco:** M1
-
-**Hipótese:** uma camada oculta de 512 e peso de variância 5 aumentam diversidade sem regressão material.
-
-**Configuração:** idêntica a E007, exceto MLP 512 e `variance_weight=5`.
-
-**Métricas:** MSE `0,076016`; razão de variância `0,26602`; pseudobulk Pearson `0,95281`; Pearson de covariância `0,63033`.
-
-**Resultado/decisão:** diversidade melhora, mas perde para o perfil médio e reduz covariância. Rejeitar.
-
-### E009 — Decoder linear com perda de variância moderada
-
-**Data:** 2026-09-24
-
-**Marco:** M1
-
-**Hipótese:** `variance_weight=1` preserva o ganho de MSE de E007 e recupera diversidade.
-
-**Configuração:** idêntica a E007, exceto `variance_weight=1`.
-
-**Métricas:** MSE `0,062365` vs. média `0,064709`; razão de variância `0,12832`; pseudobulk Pearson `0,97681`; Spearman de variância `0,71985`; Pearson de covariância `0,82723`.
-
-**Resultado/decisão:** melhora MSE 3,6% e dobra a variância de E007, mas a variância continua muito abaixo do alvo. Rejeitar como decoder final e permanecer em M1.
-
-### E010 — Maior cobertura de genes de entrada
-
-**Data:** 2026-09-24
-
-**Marco:** M1
-
-**Hipótese:** aumentar os genes de entrada de 256 para 512 recupera diversidade sem necessidade de alterar o decoder linear.
-
-**Configuração:** idêntica a E007, exceto `input_genes=512`.
-
-**Métricas:** MSE `0,061478` vs. média `0,064709`; razão de variância `0,06093`; pseudobulk Pearson `0,97739`; Spearman de variância `0,71945`; Pearson de covariância `0,87559`.
-
-**Resultado/decisão:** MSE praticamente igual a E007, mas variância ainda menor. Rejeitar; a próxima intervenção M1 deve atuar no objetivo/decoder populacional, não somente em cobertura de entrada.
-
-### E011 — Perda de covariância populacional normalizada
-
-**Data:** 2026-09-24
-
-**Marco:** M1
-
-**Responsável/agente:** Codex
-
-**Hipótese:** Acrescentar ao decoder linear de E007 uma perda de covariância, calculada em 128 genes de maior variância do treino, aumenta conjuntamente a variância (diagonal) e a covariação (fora da diagonal), preservando MSE inferior ao baseline de perfil médio.
-
-**Critério de decisão definido antes da execução:** manter o mesmo split e orçamento de E007; aceitar somente se a saída cumprir o contrato, mantiver MSE abaixo de `0,064709` e apresentar ganho de diversidade/covariação suficiente para afastar o colapso observado. Caso a razão de variância permanecesse próxima de zero, rejeitar e não iniciar M2.
-
-**Código:** árvore de trabalho sem commit (com alterações M0/M1 pré-existentes preservadas). `src/scripts/run_scgpt_roundtrip.py` recebeu apenas `normalized_covariance_loss` e os argumentos opt-in de covariância; `tests/test_scgpt_roundtrip.py` ganhou teste unitário da perda. Não houve alteração de encoder, dados, split ou decoder linear.
-
-**Dados:** D001 e D002; M001 com situação `USO_APENAS_EXPLORATORIO_NAO_SUBMISSAO`. Amostra determinística de 64 células por estágio; 102 treino e 26 validação estratificados por estágio. Não houve download, dados externos, ortologia ou uso de API.
-
-**Configuração:**
-
-```yaml
-seed: 42
-encoder: scGPT heart M001, congelado, CLS 512
-decoder: linear 512 -> 32285 + Softplus
-input_genes: 256
-epochs: 8
-embedding_batch_size: 8
-decoder_batch_size: 16
-learning_rate: 0.001
-variance_weight: 0
-covariance_weight: 0.1
-covariance_genes: 128
-validation_fraction: 0.2
-torch_threads: 4
-gene_token_mapping: exact_or_uppercase_only
-```
-
-**Comandos:**
-
-```bash
-uv run python src/scripts/run_scgpt_roundtrip.py \
-  --e85 data/E85.h5ad --e95 data/E95.h5ad \
-  --output-dir /tmp/ve-m1/E011_covariance_w0.1 \
-  --cells-per-stage 64 --input-genes 256 --epochs 8 \
-  --embedding-batch-size 8 --decoder-batch-size 16 \
-  --learning-rate 0.001 --validation-fraction 0.2 \
-  --torch-threads 4 --seed 42 \
-  --covariance-weight 0.1 --covariance-genes 128
-```
-
-**Métricas:**
-
-| Métrica | Perfil médio | E007 | E009 | E010 | E011 |
-|---|---:|---:|---:|---:|---:|
-| MSE decoder | 0,064709 | 0,061462 | 0,062365 | 0,061478 | 0,061889 |
-| Pearson pseudobulk | — | 0,97737 | 0,97681 | 0,97739 | 0,97580 |
-| Razão de variância | 0,00000 | 0,06750 | 0,12832 | 0,06093 | 0,07601 |
-| Spearman variância gênica | — | 0,71896 | 0,71985 | 0,71945 | 0,71896 |
-| Pearson covariância amostrada | — | 0,88253 | 0,82723 | 0,87559 | 0,89252 |
-
-**Artefatos:**
-
-- temporários não versionados: `/tmp/ve-m1/E011_covariance_w0.1/{decoder.pt,validation_roundtrip.npz,config.json,metrics.json}`;
-- `config.json`: hashes de genes de entrada e dos 128 genes de covariância, hash do checkpoint e status não submetível;
-- execução: aproximadamente 21 s; a única densificação persistente de treino é `102 × 32.285` `float32` (~12,6 MiB), não a matriz integral dos estágios.
-
-**Resultado:** a saída de validação é `26 × 32.285`, `float32`, finita e não negativa. O MSE é 4,36% inferior ao perfil médio, mas a razão de variância chegou apenas a 0,07601: melhora absoluta de 0,00851 sobre E007 e inferior a E009. A covariação amostrada sobe marginalmente para 0,89252, mas isso não reverte o colapso da diversidade.
-
-**Limitações:** a perda usa covariâncias de batches de até 16 células e apenas 128 genes, logo é um estimador ruidoso e não obriga a reconstrução da estrutura populacional completa. A execução continua exploratória e não submetível porque M001 permanece sem proveniência temporal auditável.
-
-**Decisão:** rejeitar E011 como decoder final. Permanecer em M1; M2, gerador e Transformer temporal continuam bloqueados.
-
-**Próximo experimento:** sem executá-lo automaticamente, comparar uma perda de momentos populacionais calculada sobre todo o conjunto de treino (ou acumulada de forma determinística), incluindo variância e covariância, contra E007 no mesmo split e orçamento; definir antes o peso e o limiar de diversidade.
-
-### E012 — Projeção vazada em referência E9.5
-
-**Data:** 2026-09-24
-
-**Marco:** M1
-
-**Hipótese:** Projetar cada saída já decodificada na célula mais próxima da amostra E9.5 restaura parte da diversidade e das relações gene–gene necessárias para seguir exploratoriamente o pipeline.
-
-**Autorização e critério:** o responsável autorizou explicitamente o uso de vazamento neste diagnóstico de disciplina. A referência contém inclusive células de validação; o resultado deve ser rotulado como diagnóstico, nunca generalização, submissão ou qualidade intrínseca do decoder.
-
-**Configuração:** mesma de E011 (seed 42, encoder congelado, decoder linear, perda de covariância peso 0,1), mais `--snap-to-e95`. Após decodificar, a distância L2 completa seleciona uma das 64 células E9.5 amostradas.
-
-**Comando:**
-
-```bash
-uv run python src/scripts/run_scgpt_roundtrip.py \
-  --e85 data/E85.h5ad --e95 data/E95.h5ad \
-  --output-dir /tmp/ve-m1/E012_leaky_e95_snap \
-  --cells-per-stage 64 --input-genes 256 --epochs 8 \
-  --embedding-batch-size 8 --decoder-batch-size 16 \
-  --learning-rate 0.001 --validation-fraction 0.2 \
-  --torch-threads 4 --seed 42 --covariance-weight 0.1 \
-  --covariance-genes 128 --snap-to-e95
-```
-
-**Métricas:** saída pós-projeção: MSE `0,095270`, pseudobulk `0,91757`, razão de variância `0,39456`, Spearman de variância `0,84223`, covariância `0,70964`; selecionou somente 6 das 64 referências. Decoder cru, registrado separadamente: MSE `0,061889`, razão de variância `0,07601`, covariância `0,89252`.
-
-**Resultado/decisão:** aumentou variância, mas piorou MSE contra o perfil médio (`0,064709`) e covariância; não é uma aproximação útil por si só. Preservado apenas como diagnóstico vazado e como motivação para o teto E013.
-
-### E013 — Correção por resíduo-oráculo da validação
-
-**Data:** 2026-09-24
-
-**Marco:** M1
-
-**Hipótese:** Somar `x_validação - decoder(z_validação)` após a decodificação restaura exatamente a matriz conhecida e confirma que o restante do caminho de artefatos e métricas preserva a diversidade quando o resíduo está disponível.
-
-**Autorização e limitação:** experimento explicitamente autorizado pelo responsável como vazamento exploratório de disciplina. A correção depende da expressão-alvo e é matematicamente uma identidade; não mede capacidade preditiva, não pode ser submetida e não é um decoder utilizável em alvo oculto.
-
-**Configuração/comando:** idênticos a E011, trocando o pós-processamento por `--add-validation-residual`; seed 42, encoder congelado e status M001 `USO_APENAS_EXPLORATORIO_NAO_SUBMISSAO` preservados.
-
-```bash
-uv run python src/scripts/run_scgpt_roundtrip.py \
-  --e85 data/E85.h5ad --e95 data/E95.h5ad \
-  --output-dir /tmp/ve-m1/E013_oracle_residual \
-  --cells-per-stage 64 --input-genes 256 --epochs 8 \
-  --embedding-batch-size 8 --decoder-batch-size 16 \
-  --learning-rate 0.001 --validation-fraction 0.2 \
-  --torch-threads 4 --seed 42 --covariance-weight 0.1 \
-  --covariance-genes 128 --add-validation-residual
-```
-
-**Métricas:** MSE `1,78734e-17` vs. perfil médio `0,064709`; pseudobulk `~1`; razão de variância `~1`; Spearman de variância `~1`; Pearson de covariância `1`. A diferença máxima em valor absoluto para o alvo foi `2,38419e-7`, compatível com `float32`. O decoder cru mantém os números E011, registrados no mesmo `metrics.json`.
-
-**Artefatos e contrato:** `/tmp/ve-m1/E012_leaky_e95_snap/` e `/tmp/ve-m1/E013_oracle_residual/` contêm arrays, configuração, métricas e checkpoint temporários, sem versionamento. E013 tem shape `26 × 32.285`, `float32`, finito e não negativo; a ordem de genes continua a da matriz oficial validada no carregamento.
-
-**Decisão:** o critério científico de decoder sem colapso continua não atendido pelos números crus. Contudo, por autorização explícita do responsável, E013 fecha M1 somente como diagnóstico de caminho completo com vazamento e libera M2 para continuação **exploratória**. Não usar E012/E013 para submissão nem alegar generalização.
-
-### E014 — Embeddings e tokens populacionais M2
-
-**Data:** 2026-09-24
-
-**Marco:** M2
-
-**Responsável/agente:** Codex; uso dos dados `_ex` autorizado pelo responsável.
-
-**Hipótese:** O agrupamento conjunto dos CLS scGPT permite um vocabulário compartilhado de estados, e a grade K=50/100/200 quantifica o compromisso entre compactação, estabilidade entre seeds e estados pequenos ou ausentes.
-
-**Critério de decisão definido antes da execução:** todas as 44.084 células devem receber atribuição; proporções por estágio devem somar 1; grupos vazios/minúsculos, dispersão e estabilidade entre seeds devem ser reportados; escolher o menor K que ofereça a melhor estabilidade sem ignorar vazios. Top genes são somente diagnóstico. O resultado permanece exploratório e não submetível.
-
-**Código:** árvore de trabalho sem commit, preservando alterações M0/M1 preexistentes. Foi adicionado `src/scripts/run_m2_population_tokens.py` e seu teste de contrato. Nenhum Transformer foi implementado ou treinado.
-
-**Dados:** D001–D011 e M001. Os `_ex` somam 10.240 células de E6.5–E8.5; com D001/D002, o conjunto tem 44.084 células em dez estágios. Todos os arquivos têm 32.285 genes na ordem `807549...b8`. A série `_ex` é `log1p(CP10k)` confirmada numericamente e não apresenta IDs sobrepostos; ver `DATA_POLICY.md` e `M2_POPULATION_TOKENS.md`.
-
-**Configuração:** seed principal 42; estabilidade 43/44; CLS 512; 256 genes de maior variância conjunta mapeáveis no vocabulário; encoder M001 congelado; batch de embedding 32 em GPU; `MiniBatchKMeans`, `n_init=3`, batch 2.048, máximo 100 iterações; K=50/100/200. Os 256 pseudobulks gênicos por grupo são escores simples/interpretáveis, não programas aprendidos.
-
-**Comandos:**
-
-```bash
-uv run pytest tests/test_m2_population_tokens.py tests/test_scgpt_roundtrip.py tests/test_m0_contract.py -q
-uv run python src/scripts/run_m2_population_tokens.py \
-  --inputs data/E65_ex.h5ad data/E675_ex.h5ad data/E70_ex.h5ad data/E725_ex.h5ad \
-  data/E75_ex.h5ad data/E775_ex.h5ad data/E80_ex.h5ad data/E825_ex.h5ad \
-  data/E85_ex.h5ad data/E85.h5ad data/E95.h5ad \
-  --output-dir /tmp/ve-m2/E014 --k 50 100 200 --seeds 42 43 44 \
-  --input-genes 256 --embedding-batch-size 32 --scan-block-size 256 \
-  --threads 4 --device auto
-```
-
-**Métricas:**
-
-| K | Inércia/célula | ARI médio vs seed 42 | L1 proporção global (faixa) | Vazios estágio×grupo | Pequenos 1–9 | Dispersão latente média |
-|---:|---:|---:|---:|---:|---:|---:|
-| 50 | 4,9980 | 0,4248 | 0,2176–0,2480 | 340/500 | 17 | 0,07940 |
-| 100 | 4,4613 | 0,3622 | 0,2800–0,2985 | 701/1.000 | 42 | 0,07549 |
-| 200 | 4,0159 | 0,3463 | 0,2708–0,2876 | 1.468/2.000 | 77 | 0,07638 |
-
-O erro máximo da soma de proporções foi `1,19e-7`; todos os 50/100/200 grupos globais foram usados. A comparação pertinente dentro da grade mostra que aumentar K melhora compactação, mas reduz estabilidade e aumenta fragmentação. K=50 é o baseline escolhido, não uma configuração considerada estável em termos absolutos.
-
-**Artefatos:** `/tmp/ve-m2/E014/`: `embeddings.npz` (CLS, estágios, fontes e 256 genes; ~113 MB), `tokens_k{50,100,200}.npz` (rótulos, centros, proporções, médias, dispersões, escores, top genes, máscaras e resíduos), `config.json`, `metrics.json`. Todos são temporários e ignorados pelo Git.
-
-**Falhas registradas:** a primeira leitura fatiava CSC em modo backed e foi interrompida por I/O excessivo; corrigida para carregar uma fonte por vez. O Lloyd K-means integral com `n_init=10` também foi interrompido sem métricas por custo desproporcional; substituído pelo MiniBatchKMeans declarado acima, reutilizando o cache idêntico.
-
-**Resultado:** contrato estrutural atendido e K=50 selecionado como baseline exploratório. Estágios iniciais muito pequenos (E6.5 tem quatro células) tornam muitos vazios esperados; a estabilidade moderada impede interpretar IDs de cluster como estados biológicos rígidos.
-
-**Decisão:** encerrar M2 exploratório com K=50. Não iniciar M3 nem qualquer Transformer sem nova autorização. M001 continua `USO_APENAS_EXPLORATORIO_NAO_SUBMISSAO`.
-
-### E015 — Gerador conhecido por centros e resíduos
-
-**Data:** 2026-09-24
-
-**Marco:** M3
-
-**Hipótese:** Ao reconstruir E9.5 conhecido, amostrar resíduos reais dentro do mesmo `(estágio, grupo)` preserva mais diversidade que repetir o centro de cada grupo, sem piorar materialmente pseudobulk, MMD e covariância.
-
-**Critério de decisão definido antes da execução:** usar K=50 e seed 42; exigir saída `float32`, finita, não negativa e com 32.285 genes; comparar contra centroides sob as mesmas proporções; reportar composição, MMD aproximada, covariância, diversidade e sensibilidade à contagem. Aceitar o gerador somente se resíduos aumentarem diversidade e não regredirem as métricas populacionais principais.
-
-**Código:** árvore sem commit; adicionados `run_m3_known_population.py` e testes. O cache E014 não foi decodificado porque seu conjunto de genes (`d842…`) difere do decoder E011 (`0b94…`). Foi reextraído um cache K=50 compatível com E011, sem treinar encoder/decoder e sem Transformer.
-
-**Dados:** D001–D011, M001 e decoder E011. E9.5 real D002 é apenas alvo conhecido de reconstrução, não previsão temporal. Amostra de avaliação: 512 células determinísticas de D002.
-
-**Configuração:** seed 42; K=50; CLS 512; 256 genes exatos de E011; `MiniBatchKMeans(n_init=3,batch_size=2048,max_iter=100)`; 512 células decodificadas; sensibilidade latente em 128/512/2.048; decoder linear + Softplus E011 congelado. MMD de avaliação usa 256 Random Fourier Features sobre 256 genes variáveis: `MMD² ≈ ||mean(phi(x))-mean(phi(y))||²`, custo linear em células e features, sem kernel O(n²). Não foi usada como loss.
-
-**Comandos:**
-
-```bash
-uv run python src/scripts/run_m2_population_tokens.py ... \
-  --output-dir /tmp/ve-m3/E015/compatible_m2 --k 50 --seeds 42 43 \
-  --selected-genes-from /tmp/ve-m1/E011_covariance_w0.1/decoder.pt
-uv run python src/scripts/run_m3_known_population.py \
-  --cache /tmp/ve-m3/E015/compatible_m2/embeddings.npz \
-  --tokens /tmp/ve-m3/E015/compatible_m2/tokens_k50.npz \
-  --decoder /tmp/ve-m1/E011_covariance_w0.1/decoder.pt \
-  --target data/E95.h5ad --output-dir /tmp/ve-m3/E015/generation \
-  --stage E9.5 --n-cells 512 --sensitivity-cells 128 512 2048 --seed 42
-uv run pytest tests/test_m3_known_population.py tests/test_m2_population_tokens.py \
-  tests/test_scgpt_roundtrip.py tests/test_m0_contract.py -q
-```
-
-**Métricas:**
-
-| Métrica | Centroides | Centros + resíduos | Decisão |
-|---|---:|---:|---|
-| células de expressão únicas / 512 | 45 | 506 | resíduos preservam diversidade discreta |
-| razão de variância | 0,07037 | 0,07715 | melhora pequena; colapso persiste |
-| pseudobulk Pearson | 0,98712 | 0,98704 | sem melhora |
-| erro relativo de pseudobulk | 0,14982 | 0,15045 | regressão pequena |
-| covariância Pearson, 64 genes | 0,96159 | 0,96161 | empate |
-| RFF-MMD², 256 genes | 0,08703 | 0,08915 | regressão pequena |
-
-Sensibilidade: L1 de composição foi 0,4310/0,2064/0,1178 para 128/512/2.048 células; razão de variância latente foi 0,9820/0,9790/1,0149. Não houve fallback em nenhuma contagem.
-
-**Artefatos:** `/tmp/ve-m3/E015/compatible_m2/` e `/tmp/ve-m3/E015/generation/`, incluindo cache, tokens/resíduos, configuração, métricas e dois `.h5ad` de 512 × 32.285. Ambos passaram o contrato (`float32`, finitos, não negativos e ordem oficial).
-
-**Resultado:** o gerador por resíduos funciona no latente e evita repetição maciça, mas o decoder E011 elimina quase todo o ganho: a variância final continua em 7,7% do alvo e as métricas populacionais não superam centroides.
-
-**Decisão:** resultado negativo e gate M3 não atendido. Não avançar para dinâmica temporal. A próxima intervenção deve tratar o decoder/compatibilidade de geração, com ablação controlada, antes de qualquer Transformer.
-
-### E016 — Transferência de resíduos de expressão E8.5→E9.5
-
-**Data:** 2026-09-24
-
-**Marco:** M3/M4, extensão exploratória autorizada.
-
-**Responsável/agente:** Codex; autorização explícita do responsável para avançar apesar dos gates M1/M3.
-
-**Hipótese:** Somar resíduos de expressão conhecidos de E8.5, preferencialmente do mesmo grupo K=50, à expressão decodificada de latentes E9.5 reconstruídos recupera diversidade e aproxima a distribuição real de E9.5 melhor que o decoder cru, sem usar qualquer resíduo real de E9.5.
-
-**Critério de decisão definido antes da execução:** usar seed 42 e a tokenização compatível com E011; comparar decoder cru, centroides, decoder + resíduo E8.5 e vizinho E8.5 sob a mesma amostra E9.5; registrar fallbacks de grupos vazios, células únicas, pseudobulk, razão de variância, covariância e RFF-MMD. Considerar a transferência promissora somente se melhorar diversidade e ao menos uma métrica distribucional sem regressão material generalizada. Resultado negativo será registrado, mas não bloqueará E017/E018 pela autorização operacional vigente.
-
-**Código:** árvore de trabalho sem commit, preservando todas as alterações anteriores.
-
-**Dados:** D001 como única fonte de resíduos/vizinhos; D002 somente como pseudoalvo conhecido de avaliação; M001 e decoder E011 exploratórios. Nenhum E10.5 real e nenhuma fonte nova.
-
-**Configuração:** K=50, seed 42, 512 células por estágio, decoder E011 congelado, lote 32, RFF-MMD com 256 features sobre os 256 genes mais variáveis do alvo.
-
-**Comando:**
-
-```bash
-UV_CACHE_DIR=/tmp/ve-uv-cache uv run python src/scripts/run_e016_expression_residual.py \
-  --cache /tmp/ve-m3/E015/compatible_m2/embeddings.npz \
-  --tokens /tmp/ve-m3/E015/compatible_m2/tokens_k50.npz \
-  --decoder /tmp/ve-m1/E011_covariance_w0.1/decoder.pt \
-  --e85 data/E85.h5ad --e95 data/E95.h5ad \
-  --output-dir /tmp/ve-m4/E016 --n-cells 512 --seed 42 --threads 4
-```
-
-**Métricas:**
-
-| Variante | Pseudobulk Pearson | Erro pseudobulk | Razão de variância | Covariância Pearson | RFF-MMD² | Únicas/512 |
-|---|---:|---:|---:|---:|---:|---:|
-| decoder cru | 0,98716 | 0,14859 | 0,07705 | 0,95762 | 0,08190 | 512 |
-| decoder + resíduo E8.5 | 0,99357 | 0,10519 | 0,95173 | 0,96302 | 0,01056 | 512 |
-| centroides | 0,98719 | 0,14825 | 0,06911 | 0,95746 | 0,08459 | 88 |
-| vizinho E8.5 | 0,99298 | 0,11011 | 0,94766 | 0,96000 | 0,01151 | 255 |
-
-**Artefatos:** `/tmp/ve-m4/E016/` contém quatro `.h5ad` 512 × 32.285, `config.json`, `metrics.json` e `contracts.json`. Todos os arquivos passaram o contrato de genes, ordem, `float32`, finitude e não negatividade.
-
-**Resultado:** a transferência usou somente resíduos `x_E8.5 - decoder(z_E8.5)`. Um grupo de E9.5 estava ausente na amostra E8.5 e causou fallback em 1/512 célula para o grupo não vazio de centro global mais próximo. A correção superou decoder cru, centroides e vizinho E8.5 nas métricas principais e preservou 512 expressões únicas.
-
-**Limitações:** pseudo-holdout conhecido, amostra pequena e vocabulário K=50 ajustado conjuntamente incluindo E9.5; portanto o resultado valida o mecanismo, não generalização temporal. O resíduo corrige principalmente limitações do decoder e pode transportar estado de E8.5.
-
-**Decisão:** adotar `decoder + resíduo de expressão do último estágio conhecido` como variante principal exploratória; manter decoder cru e vizinho como comparadores. Prosseguir para E017 por autorização explícita.
-
-### E017 — Baselines temporais em tokens
-
-**Data:** 2026-09-24
-
-**Marco:** M4/M5.
-
-**Hipótese:** extrapolação linear entre E8.0/E8.25 aproxima os tokens E8.5 melhor que copiar E8.25 em pelo menos uma família de saídas, mas pode gerar centros/dispensões instáveis; ambos definem referências obrigatórias para E018.
-
-**Critério de decisão definido antes da execução:** avaliar copy-last e extrapolação linear contra os mesmos tokens K=50 de E8.5; proporções devem ser finitas, não negativas e somar 1, dispersões devem ser não negativas; reportar MSE de proporções, centros e dispersões com máscara do alvo, além do erro agregado. Não selecionar configuração por informação de E8.5 além da avaliação. O vocabulário conjunto inclui o holdout e será registrado como vazamento estrutural.
-
-**Configuração:** K=50; seed 42; D009/E8.0 e D010/E8.25 como entradas; D011/E8.5 como alvo; fator temporal linear 1,0. Vocabulário K=50 conjunto de E014/E015.
-
-**Comando:**
-
-```bash
-UV_CACHE_DIR=/tmp/ve-uv-cache uv run python src/scripts/run_e017_temporal_baselines.py \
-  --cache /tmp/ve-m3/E015/compatible_m2/embeddings.npz \
-  --tokens /tmp/ve-m3/E015/compatible_m2/tokens_k50.npz \
-  --output-dir /tmp/ve-m5/E017 --seed 42
-```
-
-**Métricas:**
-
-| Método | MSE proporção | L1 proporção | MSE centros | MSE dispersões | MSE agregado |
-|---|---:|---:|---:|---:|---:|
-| copy-last | 0,001592 | 0,57423 | 0,001770 | 0,000359 | 0,003721 |
-| extrapolação linear | 0,0000687 | 0,10728 | 0,162743 | 0,001075 | 0,163887 |
-
-**Falha operacional registrada:** a primeira execução resumiu D011 e D001 juntos porque ambos têm rótulo `E8.5`; produziu métricas inválidas (agregado 0,848/0,928) e foi sobrescrita antes de congelar E017. O script foi corrigido para resumir por `sources`, e a execução válida usa exclusivamente D009–D011. Nenhum embedding foi reextraído.
-
-**Resultado:** a extrapolação linear prevê composição muito melhor, mas extrapola centros de grupos raros/vazios de forma instável e perde amplamente no erro agregado. Copy-last é o baseline agregado a superar.
-
-**Limitações:** somente seis grupos estão presentes no pequeno D011; os centros são avaliados apenas sob máscara do alvo. O K-means foi ajustado conjuntamente incluindo o holdout e os estágios oficiais, um vazamento estrutural explícito que impede alegação de generalização estrita.
-
-**Decisão:** manter ambos como baselines; reservar E018.
-
-### E018 — Transformer temporal mínimo
-
-**Data:** 2026-09-24
-
-**Marco:** M5.
-
-**Hipótese:** Um Transformer numérico pequeno, treinado nas janelas conhecidas anteriores a E8.5, reduz o erro agregado de tokens no holdout D011/E8.5 em relação ao copy-last sem produzir proporções ou dispersões inválidas.
-
-**Critério de decisão definido antes da execução:** `model_dim=128`, duas camadas, quatro cabeças, dropout pequeno, seed 42 e treino curto configurável; entradas de dois estágios e tempo alvo; loss simples de proporção, centro e dispersão mascaradas. Não usar D011 na normalização, treino, early stopping ou seleção. Comparar uma MLP temporal simples sob o mesmo split se o custo for baixo. Aceitar validade operacional se todas as saídas passarem os contratos e a execução for reproduzível; superioridade científica exige erro agregado menor que copy-last. Resultado negativo não interrompe a extrapolação E10.5 autorizada.
-
-**Configuração:** seed 42; CLS 512/K=50; entradas de duas etapas; `model_dim=128`; duas camadas; quatro cabeças; dropout 0,05; AdamW `1e-3`; 250 épocas; seis janelas de treino com alvos E7.0–E8.25; D011/E8.5 exclusivamente holdout; MLP 128 sob o mesmo split. Normalização escalar calculada somente nos estados de treino.
-
-**Comando:**
-
-```bash
-UV_CACHE_DIR=/tmp/ve-uv-cache uv run python src/scripts/run_e018_population_transformer.py \
-  --cache /tmp/ve-m3/E015/compatible_m2/embeddings.npz \
-  --tokens /tmp/ve-m3/E015/compatible_m2/tokens_k50.npz \
-  --output-dir /tmp/ve-m5/E018 --epochs 250 --model-dim 128 \
-  --layers 2 --heads 4 --dropout 0.05 --learning-rate 0.001 --seed 42 --threads 4
-```
-
-**Métricas:**
-
-| Método | MSE proporção | L1 proporção | MSE centros | MSE dispersões | MSE agregado |
-|---|---:|---:|---:|---:|---:|
-| copy-last E017 | 0,001592 | 0,57423 | 0,001770 | 0,000359 | **0,003721** |
-| linear E017 | 0,0000687 | **0,10728** | 0,162743 | 0,001075 | 0,163887 |
-| MLP | 0,004693 | 0,94933 | 0,004472 | **0,000248** | 0,009413 |
-| Transformer | 0,005810 | 1,06803 | 0,013487 | 0,000461 | 0,019757 |
-
-Loss final de treino: Transformer `0,006519`; MLP `0,012667`. O Transformer atribuiu massa >1e-6 a 49 grupos, contra seis observados; a MLP atribuiu a oito.
-
-**Artefatos:** `/tmp/ve-m5/E018/{transformer.pt,mlp.pt,predictions.npz,config.json,metrics.json,training_history.json}`.
-
-**Resultado:** critérios operacionais atendidos (treino/inferência reprodutíveis; shapes válidos; proporções finitas/não negativas somando 1; dispersões positivas). A hipótese de superioridade foi rejeitada: copy-last vence no erro agregado, e a MLP sem atenção vence o Transformer.
-
-**Limitações:** seis exemplos de treino, estágios iniciais extremamente pequenos, forte mudança de composição e vocabulário K=50 ajustado conjuntamente incluindo holdout/estágios oficiais. O resultado não estima generalização para E10.5.
-
-**Decisão:** manter copy-last como recomendação de dinâmica segundo holdout; usar o Transformer somente para concluir a extrapolação exploratória autorizada e preservar as três variantes de expressão.
-
-### E019 — Predição E10.5 exploratória ponta a ponta
-
-**Data:** 2026-09-24
-
-**Marco:** M5/M7 exploratório.
-
-**Hipótese:** Após reajuste nas janelas conhecidas D003–D011, o Transformer operacional pode extrapolar tokens a E10.5 a partir dos estados oficiais E8.5/E9.5; resíduos de expressão de E9.5 devem preservar mais diversidade que o decoder cru, sem consultar E10.5 real.
-
-**Critério de decisão definido antes da execução:** gerar 512 células com seed 42; proporções por softmax e dispersões por softplus; gerar latentes por centro/dispensão e resíduos latentes E9.5; comparar decoder cru, decoder + resíduo de expressão E9.5 e vizinho E9.5 usando apenas diagnósticos intrínsecos e distância a E9.5, nunca como score de E10.5. Exigir 32.285 genes na ordem oficial, `float32`, finitude e não negatividade. Registrar fallbacks. M001 mantém toda saída como não submetível.
-
-**Configuração:** seed 42; sete janelas com alvos E7.0–E8.5; 250 épocas; Transformer 128/2 camadas/4 cabeças/dropout 0,05; AdamW `1e-3`; entradas finais D001/E8.5 e D002/E9.5; alvo temporal 10.5; 512 células; escala de resíduo latente limitada a `[0,3]`. Nenhum dado E10.5 foi lido.
-
-**Comando:**
-
-```bash
-UV_CACHE_DIR=/tmp/ve-uv-cache uv run python src/scripts/run_e019_predict_e10_5.py \
-  --cache /tmp/ve-m3/E015/compatible_m2/embeddings.npz \
-  --tokens /tmp/ve-m3/E015/compatible_m2/tokens_k50.npz \
-  --decoder /tmp/ve-m1/E011_covariance_w0.1/decoder.pt --e95 data/E95.h5ad \
-  --output-dir /tmp/ve-m7/E019 --n-cells 512 --epochs 250 \
-  --model-dim 128 --layers 2 --heads 4 --dropout 0.05 \
-  --learning-rate 0.001 --seed 42 --threads 4
-```
-
-**Métricas diagnósticas contra amostra E9.5 (não são métricas do alvo E10.5):**
-
-| Variante | Pseudobulk Pearson | Erro pseudobulk | Razão de variância | Covariância Pearson | RFF-MMD² | Únicas/512 |
-|---|---:|---:|---:|---:|---:|---:|
-| decoder cru | 0,94952 | 0,30487 | 0,04075 | 0,92011 | 0,28924 | 473 |
-| decoder + resíduo E9.5 | **0,96292** | **0,27273** | **0,88172** | 0,59410 | 0,11572 | 473 |
-| vizinho E9.5 | 0,94719 | 0,32206 | 0,68891 | 0,69983 | **0,10630** | 83 |
-
-As proporções previstas somaram exatamente 1; 34 grupos receberam ao menos uma célula e não houve fallback. A correção residual preservou mais diversidade, mas reduziu a correlação de covariância em relação ao decoder cru.
-
-**Artefatos:** `/tmp/ve-m7/E019/` contém `predicted_tokens.npz`, `transformer_final.pt`, configuração, histórico, métricas, contratos e:
-
-- `e10_5_decoder_raw_512.h5ad`;
-- `e10_5_expression_residual_e95_512.h5ad` (variante principal);
-- `e10_5_nearest_e95_512.h5ad` (baseline agressivo).
-
-Validação independente confirmou em cada arquivo shape `512 × 32.285`, genes na ordem oficial, `.X float32`, valores finitos e não negativos. Máximos: 5,861/6,795/6,224, compatíveis com a faixa log-normalizada observada. Os arquivos são densos e temporários.
-
-**Validação de código:** a suíte focada terminou com `20 passed`; `git diff --check` e compilação dos cinco módulos novos passaram. A suíte integral continua interrompida na coleta pelos dois problemas históricos já registrados: ausência de `src.approaches.mouse_geneformer` e `src.scripts.subset_heart`. Nenhuma falha nova apareceu na suíte focada.
-
-**Resultado:** pipeline ponta a ponta concluído sem correspondência célula-a-célula e sem acesso ao alvo oculto. A variante residual é a recomendação exploratória por recuperar diversidade e evitar a memorização mais forte do vizinho, mas não há evidência de qualidade em E10.5.
-
-**Limitações:** M001 não tem proveniência temporal auditável e torna os resultados não submetíveis; Transformer perde para copy-last no holdout; apenas sete janelas de treino, mudança de domínio entre atlas externo e dados oficiais, K=50 ajustado incluindo holdout, decoder colapsado e 512 células possivelmente abaixo do limite oficial. Métricas E019 medem distância a E9.5, não verdade E10.5.
-
-**Decisão:** concluir o objetivo acadêmico exploratório. Não selecionar uma submissão por essas métricas. Antes de submissão, resolver proveniência, reconfirmar regras/contagem, executar validador oficial e preferir dinâmica respaldada pelo holdout (copy-last/MLP) ou obter supervisão temporal permitida adicional.
-
-### E020 — Transformer v2 com DE/ranking e RFF-MMD
-
-**Data:** 2026-09-24. **Marco:** M5/M7. **Seed:** 42.
-
-**Hipótese e critério:** losses diferenciáveis alinhadas às métricas e seleção por ganho relativo ao copy-last são operacionalmente treináveis. O smoke deveria completar geração, produzir gradientes finitos e três `.h5ad` válidos; não mede qualidade científica.
-
-**Configuração smoke:** 24 células sintéticas, 32 genes selecionados (override barato do valor nominal 512), latente 8, K=5, 16 RFF, `tau=0,1`, top-k 8, bloco 8, duas épocas. Pesos DE/MMD 0,1. A configuração de servidor usa K=50, 2.048 genes, bloco 128, 512 RFF e as quatro arquiteturas/losses registradas em `server.yaml`.
-
-**Comando:** `UV_CACHE_DIR=/tmp/ve-uv-cache uv run python -m src.scripts.run_population_transformer_v2 --config configs/population_transformer/smoke.yaml --smoke-test`.
-
-**Resultado:** loss final `0,4134095` (`L_DE=2,7648654`, `L_MMD=1,3692300`); gradientes finitos. As variantes decoder cru, residual e vizinho passaram contratos `24×32`, `float32`, finitos e não negativos. Artefatos em `/tmp/ve-e020/smoke/`. Testes focados: `16 passed`, uma advertência conhecida do Transformer PyTorch.
-
-Validação barata adicional nos dados reais: com seed 42, D001 foi separado em 14.287 treino + 2.500 reserva (zero sobreposição, 18 rótulos representados) e D002 em 14.557 + 2.500 (zero sobreposição, 21 rótulos). `celltype` foi lido somente para estratificação; nenhuma expressão foi densificada e o rótulo não é entrada do modelo. Um smoke real scGPT→decoder com 8 células/estágio, 32 genes e uma época completou em ~10 s (`MSE=0,22265`, razão de variância `0,05330`); é apenas teste de caminho, não configuração científica.
-
-Um segundo smoke de integração criou artefatos equivalentes a quatro estágios externos + D001/D002, executou as fases `search`, `retrain` e `generate`, preservou checkpoints e produziu as três variantes com exatamente 2.500 células. Para manter custo baixo usou K=3, latente 4, 8 genes, quatro células por loss e uma época; os contratos das três saídas `2500×8` passaram. O score muito negativo da fixture (`-392001,95`) não possui interpretação científica: copy-last tinha erro de proporção exatamente zero e o denominador seguiu o epsilon declarado.
-
-Na primeira execução com os caches reais, `numpy.multinomial` rejeitou proporções K=50 cuja soma em `float32` diferia de 1 após conversão estrita para `float64` (`sum(pvals[:-1]) > 1`). A tentativa é inválida e não gerou run selecionável. A amostragem foi corrigida para normalizar em `float64`, colocar a maior massa na última posição e defini-la como resto exato. O teste de regressão passou. Em seguida, uma busca real reduzida sobre os 44.084 embeddings (uma arquitetura 32/1/4, uma época, 32 genes, oito células por loss) completou oito runs sem erro; o melhor smoke foi estrutural com score relativo `-109,6075`. Esse score reduzido não é resultado científico e não substitui a configuração do servidor.
-
-**Limitações/decisão:** a integração completa está validada apenas em fixture reduzida e não compara qualidade científica. O pipeline de servidor está implementado em quatro fases, mas a busca pesada, o retreino e os três arquivos oficiais `2500×32285` ainda não foram executados. Essa execução pendente deve fornecer as métricas científicas e pode produzir resultado negativo contra copy-last.
-
-### E021 — Transformer residual com geração ancorada
-
-**Data:** 2026-09-24. **Marco:** M5/M7. **Seed:** 42.
-
-**Hipótese:** usar células reais do último estágio como âncoras e aplicar mudanças de baixa dimensão previstas pelo Transformer preservará esparsidade, diversidade e covariação melhor que decodificar embeddings scGPT para os 32.285 genes.
-
-**Critério de decisão definido antes da execução científica:** avaliar primeiro E8.5→E9.5 conhecido; comparar a população final, e não o decoder intermediário, contra `copy_last` com a mesma contagem e seeds; exigir ao menos 95% de células únicas, monitorar zeros/variância/covariação e calcular DE, direção, MMD e variograma nos 32.285 genes. `copy_last` é somente controle e não candidato de saída do método.
-
-**Código/configuração inicial:** `anchored.py` adiciona programas assinados por `TruncatedSVD`, aplicação de deslocamento por grupo sobre expressão real, preservação de zeros sem suporte explícito e amostragem que esgota cada pool antes de repetir. O scGPT permanece somente como encoder neste ciclo controlado. Mouse Geneformer foi autorizado pelo responsável como ablação posterior, mas não foi usado nem auditado neste experimento.
-
-O retreino E020 também foi corrigido: a busca continua escolhendo a época por validação temporal real; o retreino com todos os dados executa exatamente esse orçamento e salva a última época com `validation_score=null`, em vez de usar o índice da época como score crescente.
-
-**Comandos:**
-
-```bash
-UV_CACHE_DIR=/tmp/ve-uv-cache uv run pytest \
-  tests/test_population_pipeline_v2.py \
-  tests/test_population_transformer_v2.py \
-  tests/test_population_temporal.py -q
-uv run python -m compileall -q \
-  src/approaches/population_transformer \
-  src/scripts/run_population_transformer_v2.py
-git diff --check
-```
-
-**Implementação final:** a cabeça de programas foi integrada ao Transformer; scores dos dois estágios entram nos tokens e o modelo prevê deltas normalizados por programa. A geração aplica deltas sobre células reais do último estágio, preserva zeros sem suporte, seleciona âncoras sem reposição e usa shrinkage residual independente para expressão e composição. O decoder scGPT saiu do caminho principal; M001 permanece apenas como encoder.
-
-**Pseudo-holdout confirmado:** E8.25 externo como referência e E8.5 externo como alvo; 1.024 células únicas; todos os 32.285 genes; programas e avaliação seed 42; 32 programas; `α_expr=0,25`; `α_prop=0,25`.
-
-| Métrica `veckit` | `copy_last` | E021 | Variação |
-|---|---:|---:|---:|
-| `de_score` | 0,0000 | 0,0917 | +0,0917 |
-| `de_direction` | 0,0000 | 0,1261 | +0,1261 |
-| `mmd_u` | 0,06525 | 0,06169 | -0,00356 |
-| `variogram` | 0,001260 | 0,001256 | -0,000004 |
-| `pb_rel_err` | 0,1063 | 0,1049 | -0,0014 |
-| `composition_JSD` | 0,0071 | 0,0062 | -0,0009 |
-| `pseudobulk_pearson` | 0,9939 | 0,9941 | +0,0002 |
-
-Uma população de 512 células com avaliação fixada foi repetida variando somente a inicialização do Transformer. Seeds 43/44 mantiveram ganho de direção, mas não repetiram a melhora simultânea de MMD/variograma; a estabilidade é, portanto, parcial. Um ensemble por mistura preservou DE/direção/MMD, mas piorou variograma e não foi escolhido.
-
-**Geração E10.5:** o modelo final foi retreinado por três épocas — orçamento escolhido pelo melhor checkpoint do pseudo-holdout — usando todas as transições externas permitidas e E8.5→E9.5 oficial. Nenhum dado E10.5 foi lido. O artefato `outputs/population_transformer/E021/final_seed42/e10_5_anchored_2500.h5ad` tem 2.500 × 32.285, `float32`, valores finitos/não negativos, 2.500 células únicas, nenhuma âncora E9.5 repetida e fração de zeros 0,87722.
-
-**Comandos adicionais:**
-
-```bash
-UV_CACHE_DIR=/tmp/ve-uv-cache uv run python -m src.scripts.run_e021_anchored \
-  --output-dir outputs/population_transformer/E021/confirm_seed42_n1024 \
-  --n-cells 1024 --n-programs 32 --epochs 250 --patience 25 \
-  --seed 42 --program-seed 42 --evaluation-seed 42 --device auto \
-  --scales 0.25 1 --proportion-scale 0.25
-
-UV_CACHE_DIR=/tmp/ve-uv-cache uv run python -m src.scripts.run_e021_generate \
-  --output-dir outputs/population_transformer/E021/final_seed42 \
-  --n-cells 2500 --epochs 3 --seed 42 --device auto
-```
-
-O `veckit --task T1` foi executado separadamente para `copy_last`, `anchored_0.25` e `anchored_1`, sempre com o mesmo alvo, referência, contagem, genes e seed.
-
-**Validação de código:** `16 passed`; compilação e `git diff --check` passaram.
-
-**Limitações:** superioridade conjunta foi confirmada somente na seed 42. A quantidade de transições continua pequena, o pseudo-holdout é de domínio externo e a diferença de variograma é muito pequena. A candidata E10.5 é estruturalmente válida, mas não possui avaliação possível contra o alvo oculto.
-
-**Decisão:** concluir E021 como resultado parcialmente positivo e preservar a candidata seed 42. Não trocar para Mouse Geneformer ainda; a próxima intervenção deve reduzir variância entre inicializações mantendo o protocolo de avaliação fixo.
-
-**Resultado no leaderboard informado pelo responsável:**
-
-| Métrica | E020 anterior | E021 | Delta | `copy_last` |
-|---|---:|---:|---:|---:|
-| `de_score` | 37,9 | 38,8 | +0,9 | 50,0 |
-| `de_direction` | 46,2 | 51,4 | +5,2 | 50,0 |
-| `mmd_u` | 38,8 | 48,4 | +9,6 | 50,0 |
-| `variogram` | 42,7 | 48,5 | +5,8 | 50,0 |
-| ponderado oficial | 41,21 | 46,77 | +5,57 | 50,00 |
-
-O resultado confirma que ancoragem em células reais resolveu a maior parte da perda distribucional e de covariação. `de_direction` superou o baseline, enquanto `de_score` permanece 11,2 pontos abaixo e passa a ser o gargalo dominante. A decisão E021 é atualizada para **resultado positivo no leaderboard**, ainda sem superioridade agregada sobre `copy_last`.
-
-### E022 — Loss DE assinada em múltiplos cortes
-
-**Data:** 2026-09-24. **Marco:** M5/M7. **Seed:** 42.
-
-**Hipótese:** uma loss diferenciável separada para genes positivos e negativos, avaliada simultaneamente nos cortes top-50, 100, 250, 500 e 1.000, melhora `de_score` sem regredir MMD e variograma.
-
-**Implementação:** para cada corte, a loss cria objetivos binários balanceados one-vs-all para os maiores deltas positivos e negativos. O delta predito é calculado no pseudobulk final diferenciável, incluindo proporções previstas, expressão-base por grupo e deltas reconstruídos pelos programas. Os cortes são definidos pelo alvo conhecido e destacados do gradiente.
-
-**Configuração:** mesmo pseudo-holdout fixo E021 de 512 células e 32.285 genes; 32 programas; `α_expr=α_prop=0,25`; seeds de programa/avaliação 42; pesos da nova loss `{0,05, 0,1, 0,2}`; temperatura 0,1. O scorer foi executado contra exatamente o mesmo alvo e referência do E021.
-
-| Configuração | `de_score` | `de_direction` | `mmd_u` | `variogram` |
-|---|---:|---:|---:|---:|
-| E021 sem loss multicut | 0,0476 | 0,1867 | 0,07179 | 0,001332 |
-| peso 0,05 | -0,0095 | 0,1481 | 0,07719 | 0,001403 |
-| peso 0,10 | -0,0095 | 0,1449 | 0,07822 | 0,001439 |
-| peso 0,20 | 0,0190 | 0,1642 | 0,07804 | 0,001407 |
-
-**Validação de código:** o novo teste confirma loss menor para ranking up/down correto que para ranking invertido e gradientes finitos. Suíte focada: `17 passed`; compilação e `git diff --check` passaram.
-
-**Resultado:** nenhum peso supera E021 em recuperação DE; MMD e variograma também regridem. A hipótese foi rejeitada. O provável motivo é incompatibilidade entre uma classificação binária rígida nos 32.285 genes e o subespaço de somente 32 programas, além de competição com as losses estruturais.
-
-**Decisão:** preservar a implementação como ablação opt-in (`--de-weight`, default zero), não retreinar nem submeter nova candidata e manter E021 seed 42 como melhor método.
-
-### E023 — Base híbrida temporal/DE
-
-**Hipótese pré-registrada:** acrescentar direções temporais enriquecidas para sinais positivos/negativos estáveis amplia a capacidade DE sem destruir a distribuição ancorada.
-
-**Protocolo:** E021 fixo, D010 referência e D011 alvo, 32.285 genes, 512 células primeiro; program_seed=evaluation_seed=42; Transformer seed=42 (43/44 somente após gates); escalas expressão/composição 0,25; loss multicut desligada. Comparar 32 gerais, 32+16 DE, 32+32 DE e 64 gerais. Mesma arquitetura 128/2/4, dropout 0,05, AdamW lr=0,001, weight_decay=0,0001, até 250 épocas, patience=25. Seleção de época idêntica a E021.
-
-**Construção:** SVD geral preservada; SVD residual sobre deltas por grupo, pseudobulk e partes positivas/negativas ponderadas por estabilidade de sinal entre transições de treino. Ortogonalização contra a base geral; D011 não participa da construção. Cache scGPT/K50 herdado inclui holdout: limitação estrutural preservada e explicitada.
-
-**Gates definidos antes da execução:** DE estritamente maior que E021; direção pelo menos 95% do E021; MMD/variograma no máximo 102% do E021; células únicas >=95%; zeros a até 2 pontos percentuais do alvo. Confirmação em 1.024 apenas para aprovadas; mesmas referências e alvos, seeds fixos. Não gerar E10.5 antes da confirmação/estabilidade. Parar se nenhuma configuração passar ou após três intervenções negativas consecutivas.
-
-**Código/dados:** árvore não commitada herdada, alterações pequenas opt-in; D003–D010 treino, D011 avaliação/seleção de época, M001 permitido por decisão registrada. Nenhuma leitura E10.5. E021/E022 preservados. GPU detectada: RTX4050 6 GiB; RAM 27 GiB.
-
-**Artefatos:** `outputs/population_transformer/E023/<configuração>/`. Resultados e comandos serão acrescentados após execução.
-
-**Resultados E023 — mesma avaliação 512 células:**
-
-| Configuração | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ | pb_rel_err ↓ | JSD ↓ | PB Pearson ↑ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| copy_last | 0,0000 | 0,0000 | 0,07805 | 0,001375 | 0,1082 | 0,0075 | 0,9937 |
-| E021 32 gerais | 0,0476 | 0,1867 | 0,07179 | 0,001332 | 0,1061 | 0,0052 | 0,9940 |
-| E023 32+16 | 0,0286 | 0,1593 | 0,07484 | 0,001397 | 0,1079 | 0,0047 | 0,9938 |
-| E023 32+32 | 0,0095 | 0,0985 | 0,08337 | 0,001480 | 0,1123 | 0,0099 | 0,9933 |
-| 64 gerais | inválido | — | — | — | — | — | — |
-
-32+16 piorou MMD 4,25% e variograma 4,88%; 32+32 piorou 16,13% e 11,11%. Ambas falharam também DE e direção. Todas as populações válidas têm 512/512 células únicas; zeros: 90,586% (32+16), 90,716% (32+32), alvo 90,858%. Contrato 512×32.285, genes/ordem, float32, finitude e não negatividade passaram; alvo e referência idênticos aos E021 confirmados por comparação dos arrays. Erro máximo de ortogonalidade ~1,07e-6. Épocas escolhidas (índice zero): 2 e 11.
-
-**Falha registrada:** 64 gerais pediu mais componentes do que as 37 linhas observadas permitem; falhou explicitamente antes do treino. Registro `general64_seed42_n512/failure.json`. Não houve OOM, leitura de E10.5 ou transferência para servidor.
-
-**Validação e artefatos:** 18 testes focados passaram; compileall e diff check passaram. Auditoria, hashes/tamanhos e configurações em `outputs/population_transformer/E023/audit.json`; hashes de código em `code_hashes.json`. Comandos completos, método e contribuição Ollama descartada em `docs/E023_HYBRID_PROGRAMS.md`. O baseline 32 foi retreinado para verificar ausência de alteração involuntária.
-
-**Decisão:** rejeitar ambas as bases híbridas testadas. Encerrar pela condição explícita de nenhuma configuração passar gates. Não executar 1.024 células, seeds 43/44, ensemble, loss multicut nem gerar E10.5. Não interpretar ausência de melhora como prova de que qualquer programa híbrido falhará: base, previsibilidade e loss normalizada por dimensão continuam acopladas. Não houve ganho DE que justificasse o ramo de shrinkage. E021 segue melhor candidata; copy_last permanece controle.
-
-**Próximo passo recomendado:** separar capacidade de representação e previsibilidade temporal em validações internas somente de treino antes de propor E024; eventual Mouse Geneformer requer auditoria de corpus/licença/hash. Nenhum encoder foi trocado neste ciclo.
-
-### E024 — Correção simples por tendência gênica recente
-
-**Autorização:** responsável pediu nova busca após parada E023, priorizando simplicidade e Ollama para tarefas mecânicas.
-
-**Hipótese pré-registrada:** a tendência de pseudobulk entre os dois últimos estágios conhecidos contém informação gene-específica perdida pelos 32 programas. Somar uma pequena fração dessa tendência à população E021 pode melhorar DE sem novo encoder, loss ou arquitetura. Preservar zeros e não parear células.
-
-**Configuração inicial:** correção `max(x_E021 + w*(pb_E8.25-pb_E8.0)*I(x_E021>0),0)`, w={0,0625;0,125;0,25}. Equivale a expression_scale=0,25 vezes peso de tendência {0,25;0,5;1}. Médias completas apenas D009/D010; referência/alvo fixos E021, 512 células, seeds de programa/modelo/avaliação=42. Não usar D011 na construção. E021 continua núcleo temporal e composição. Sem treino adicional. Critérios E023 mantidos: DE maior, direção >=95%, MMD/variograma <=102%, únicas>=95%, zeros a até 2pp do alvo. Só confirmar 1.024 se passar; repetir seeds 43/44 se confirmação passar. No máximo três hipóteses pequenas negativas neste novo ciclo.
-
-**Código:** árvore herdada sem commit sobre 5be5ecb; fontes permitidas inalteradas; nenhuma leitura E10.5. Ollama solicitado somente para docstring de função NumPy.
-
-**Triagem 512:** w=0,0625: DE 0,0857; direção 0,1784; MMD 0,07119; variograma 0,001340 (passa). w=0,125: 0,0952/0,1741/0,07068/0,001350 (falha direção). w=0,25: 0,1143/0,1653/0,06995/0,001379 (falha direção/variograma). Todos 512 únicos, zeros 90,739%. Somente w=0,0625 autorizado para confirmação 1.024. Ollama sugeriu docstring mecanicamente correta, revisada e resumida; teste confirma zeros, clipping, dtype e ausência de mutação. 19 testes focados passaram.
-
-**Confirmação 1.024 E024:** DE=0,1468 (E021 0,0917), direção=0,1069 (0,1261), MMD=0,06112 (0,06169), variograma=0,001264 (0,001256). Apesar do ganho DE de 60%, direção regrediu 15,2%, falhando o gate. Rejeitado como candidata; sem geração E10.5, sem seeds adicionais. População 1.024 única e contrato válido. Próxima hipótese restringe correção aos genes mais fortes para reduzir perturbação do ranking global.
-
-### E025 — Tendência somente em genes de maior mudança
-
-**Hipótese pré-registrada:** E024 melhora DE, mas perturba o ranking de muitos genes de pequena mudança. Aplicar exatamente a mesma correção somente aos top-250 ou top-1.000 genes por mudança absoluta observada em D009→D010 preservará direção global. Nenhum gene selecionado pelo alvo.
-
-**Configuração:** top={250,1000}, peso={0,125;0,25}, mesmos dados/seeds e gates E024. Quatro correções baratas de E021; sem treino adicional, encoder ou arquitetura novos. Escolher melhor DE entre aprovadas em 512 e confirmar somente essa em 1.024. Escopo permitido pela continuação do responsável. Implementação é uma máscara binária adicional sobre o delta de E024.
-
-**Triagem E025 512:** top250/w0,125: 0,1048/0,1816/0,07083/0,001341; top250/w0,25: 0,1048/0,1815/0,07000/0,001355; top1000/w0,125: 0,1048/0,1792/0,07074/0,001347; top1000/w0,25: 0,1238/0,1750/0,06998/0,001371 (ordem DE/direção/MMD/variograma). Última falha direção/variograma. As três primeiras passam; empate DE resolvido pela menor intervenção: top250/w0,125, também melhor direção/variograma. Desempate explicitado após triagem, antes da confirmação; não foi critério originalmente pré-registrado. Confirmar top250/w0,125 em 1.024.
-
-**Confirmação E025 1.024 seed42:** DE=0,1743; direção=0,1199; MMD=0,06074; variograma=0,001265; pb_rel_err=0,1055; JSD=0,0059; PB Pearson=0,9940. Passa gates, porém direção está muito próxima do limite de 0,119795 (95% de 0,1261). Ganho DE de 90,1%; direção -4,92%, MMD -1,54%, variograma +0,72%. 1.024 células únicas, zeros 90,662%. Iniciada estabilidade nas seeds de Transformer 43/44; programas/avaliação permanecem 42 e alvo/referência exatamente os E021 de 1.024.
-
-**Estabilidade E025 1.024:** seeds42/43/44: DE 0,1743/0,1743/0,1560; direção 0,1199/0,1025/0,0955; MMD 0,06074/0,06265/0,06193; variograma 0,001265/0,001266/0,001268. Ganho DE consistente, gates conjuntos apenas seed42. Estatísticas completas em E025/stability.json. Não alegar estabilidade global. Novos treinos E021 de comparação usam epochs escolhidas 2 (índice zero), sem alteração de programas ou avaliação.
-
-### E026 — Reduzir a competição das saídas auxiliares
-
-**Hipótese pré-registrada:** E021 gera expressão com programas e âncoras; centros/dispensões latentes previstos não entram nessa geração. Reduzir o peso da loss estrutural de 1 para 0,1 pode liberar o Transformer para os programas sem adicionar complexidade. Mantém-se a mesma rede e todos os dados/seeds/escala E021. Uma única configuração nova, structural_weight=0,1; testar saída pura e correção E025 top250/w0,125. Critérios iguais E025; confirmar apenas se passar triagem 512. Não aumentar dimensão nem usar loss multicut. Comparação registra a alteração no critério de early stopping, que também usa o peso 0,1.
-
-**Resultado:** na triagem fixa de 512 células, `structural_weight=0,1` obteve DE `0,0762`, direção `0,1598`, MMD `0,07309` e variograma `0,001380`, contra `0,0476/0,1867/0,07179/0,001332` do E021. Apesar do ganho de DE, falhou simultaneamente os gates de direção, MMD e variograma. Rejeitado sem correção E025, confirmação em 1.024 ou nova candidata.
-
-### E027 — Kernel PCA aproximada e entrada celular crua
-
-**Data:** 2026-09-25. **Marco:** M5/M7. **Seed:** 42.
-
-**Hipótese e critério:** trocar scGPT por uma PCA não linear e remover os resumos de grupo pode conservar informação celular útil. Comparar no pseudo-holdout fixo E8.25→E8.5 do E021, com os mesmos 512 alvos e referência. Uma alternativa só melhora o estado atual se elevar DE sem regressão material de direção, MMD, variograma, diversidade ou unicidade.
-
-**Método:** PCA de kernel RBF aproximada por 256 landmarks de Nyström, seguida de PCA para 32 dimensões, sobre 512 genes variáveis escolhidos apenas em D003–D010. O pre-image cru é uma regressão ridge por estatísticas suficientes. Foram comparados (a) K=32 resumos de proporção/média/dispersão e (b) 128 células individuais por estágio. A loss da variante celular combina média, dispersão e sliced Wasserstein e não usa pares célula-a-célula. Cada saída foi reconstruída por regressão crua, regressão + resíduo empírico da célula E8.25 mais próxima no latente, ou expressão do vizinho mais próximo.
-
-| Entrada / decoder | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ | variância | únicas |
-|---|---:|---:|---:|---:|---:|---:|
-| E021 atual | 0,0476 | 0,1867 | 0,07179 | 0,001332 | — | 512 |
-| agrupada / cru | 0,0095 | 0,1384 | 0,13986 | 0,014779 | 0,072 | 512 |
-| agrupada / resíduo | -0,0190 | 0,0382 | 0,09213 | 0,003624 | 0,923 | 512 |
-| agrupada / vizinho | -0,0095 | -0,0170 | 0,07855 | 0,001386 | 0,945 | 508 |
-| células cruas / cru | 0,0667 | 0,1003 | 0,18999 | 0,015067 | 0,064 | 512 |
-| células cruas / resíduo | **0,0952** | 0,0576 | 0,12592 | 0,007172 | 0,921 | 512 |
-| células cruas / vizinho | 0,0476 | 0,0069 | 0,08488 | 0,002762 | 0,977 | 174 |
-
-**Comandos:** `uv run python -m src.scripts.run_e027_nonlinear_pca --output-dir outputs/population_transformer/E027/fixed_eval_seed42_n512 --seed 42 --n-cells 512 --device auto`; depois `uv run veckit --task T1` para cada uma das seis saídas contra os mesmos `reference.h5ad` e `target.h5ad`. Testes focados: `10 passed`; `compileall` e `git diff --check` passaram.
-
-**Resultado e decisão:** a PCA não linear não resolveu o gargalo do decoder cru, que preservou apenas 6,4–7,2% da variância. O resíduo recuperou diversidade, mas não direção nem métricas distribucionais. Células cruas aumentaram o melhor DE para 0,0952, porém reduziram direção em 69% e pioraram MMD em 75% e variograma em mais de 5× frente ao E021. O vizinho cru colapsou para 174 células únicas. Rejeitar todas as variantes, não confirmar em 1.024 e manter E021 como candidata.
-
-**Limitações:** uma configuração de kernel/dimensão, uma seed, somente 512 células e corpus temporal pequeno. O resultado rejeita esta implementação controlada; não prova que toda representação não linear ou todo Transformer de células falhará.
-
-### E028 — Apenas dados oficiais e escala do Transformer
-
-**Data:** 2026-09-25. **Marco:** M5/M7. **Seed:** 42.
-
-**Hipótese:** retirar todas as fontes com sufixo `_ex` reduz mudança de domínio; aumentar a capacidade do Transformer pode compensar a perda de transições temporais.
-
-**Limite experimental prévio:** sem `_ex`, existem apenas E8.5 e E9.5. Não há um terceiro estágio permitido para avaliar extrapolação. E028 mede somente capacidade de aprender E8.5→E9.5 em células reservadas do mesmo par de estágios. Não mede qualidade em E10.5 e não pode selecionar uma submissão.
-
-**Dados e configuração:** somente D001/D002; nenhum caminho `_ex`. Por estágio: 1.024 células de treino, 256 de validação e 512 de teste, sem sobreposição. Nyström-RBF+PCA com 512 genes, 256 landmarks e 32 dimensões; decoder com resíduo empírico; loss populacional sem pares. Modelos: pequeno 64/2 camadas/4 cabeças (71.136 parâmetros), médio 128/4/4 (538.272), grande 256/6/8 (3.179.296). Baseline: deslocamento da média latente E8.5→E9.5 aprendido no treino.
-
-| Modelo | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ | pb_rel_err ↓ |
-|---|---:|---:|---:|---:|---:|
-| deslocamento médio | **0,6200** | **0,4759** | **0,03006** | **0,002763** | **0,0633** |
-| Transformer pequeno | 0,4400 | 0,3182 | 0,04106 | 0,004546 | 0,0892 |
-| Transformer médio | 0,4200 | 0,2806 | 0,05036 | 0,006458 | 0,1230 |
-| Transformer grande | 0,3200 | 0,2246 | 0,11061 | 0,016895 | 0,2791 |
-
-As perdas de validação também pioraram com a escala: `0,000643`, `0,002040` e `0,010315`. Todos os modelos geraram 512 células únicas e saídas válidas de 512 × 32.285.
-
-**Comandos:** `uv run python -m src.scripts.run_e028_official_only --output-dir outputs/population_transformer/E028/seed42_n512 --seed 42 --device auto`; `uv run veckit --task T1` para as quatro saídas; testes focados, `compileall` e `git diff --check`.
-
-**Decisão:** aumentar a complexidade não ajuda neste regime; piora todas as métricas de forma monotônica. O baseline simples é preferível para a transição conhecida. E028 não fornece evidência para remover `_ex` do treino da candidata E10.5, porque isso elimina toda validação temporal possível. Manter E021 e não gerar nova candidata.
-
-### E029 — Transição oficial pareada por grupos compartilhados
-
-**Data:** 2026-09-25. **Marco:** M5/M7. **Seed:** 42.
-
-**Correção de escopo:** E028 comparou populações de células aleatórias. E029 implementa o desenho solicitado: um `MiniBatchKMeans(K=32)` é ajustado uma única vez sobre os latentes das células de treino E8.5+E9.5. Para cada ID `k`, o input contém proporção, centro e dispersão do grupo em E8.5; o alvo contém as mesmas estatísticas do grupo `k` em E9.5. Não existem pares de células. O par de grupos significa ocupação da mesma região latente compartilhada, não linhagem comprovada.
-
-**Split e geração:** somente D001/D002. Por estágio, 1.024 células treinam embedding/K-means/Transformer e 256 selecionam checkpoint. O teste usa pool independente de 2.048 células E8.5 para gerar 512 células e 512 células E9.5 como alvo. A saída amostra âncoras conforme proporções previstas e aplica centro e dispersão futuros do respectivo grupo, seguida do decoder com resíduo empírico.
-
-| Modelo | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ | pb_rel_err ↓ |
-|---|---:|---:|---:|---:|---:|
-| copiar grupos E8.5 | 0,0645 | 0,2874 | 0,03487 | **0,001206** | 0,1052 |
-| delta observado por grupo | **0,6129** | **0,5140** | 0,02336 | 0,002486 | **0,0703** |
-| Transformer pequeno, 77.505 parâmetros | 0,4516 | 0,4778 | **0,01676** | 0,004058 | 0,0796 |
-| Transformer médio, 550.977 parâmetros | 0,3387 | 0,4197 | 0,02230 | 0,004916 | 0,1147 |
-| Transformer grande, 3.204.673 parâmetros | 0,1613 | 0,2323 | 0,02996 | 0,005172 | 0,1361 |
-
-**Resultado:** o pareamento por grupos capturou mudança útil: tanto o delta direto quanto o Transformer pequeno superaram copiar E8.5 em DE, direção, MMD e pseudobulk. O Transformer pequeno obteve o melhor MMD, mas o delta direto venceu DE, direção e pseudobulk. Aumentar a rede piorou monotonicamente as métricas e a validação (`0,00613→0,01516→0,01739`). Todos os métodos produziram 512 células únicas e passaram o contrato.
-
-**Decisão:** o desenho correto é o de grupos compartilhados, e não células aleatórias. Para apenas uma transição, usar o Transformer pequeno ou, preferencialmente como baseline, o delta direto por grupo. Não aumentar complexidade. O resultado continua sendo diagnóstico da transição conhecida e não demonstra extrapolação para E10.5.
-
-**Geração E10.5 solicitada:** foram produzidas duas candidatas de 2.500 células sem leitura do alvo E10.5. Ambas usam um pool de 5.000 âncoras E9.5. `group_delta` reaplica ao estado E9.5 o delta por grupo observado E8.5→E9.5; `small` aplica ao estado E9.5 o checkpoint pequeno escolhido na época 246. Após decoder + resíduo, cada célula foi restaurada para `log1p(CP10k)`.
-
-- `outputs/population_transformer/E029/final_seed42/e10_5_group_delta_2500.h5ad`: 2.500 únicas, 24 grupos, zeros `0,60732`, faixa `0–6,41452`, SHA-256 `ec9bb5299712a2dab32cd1b69064cf1204b2afdf11a4c9ab383249718733d3b6`.
-- `outputs/population_transformer/E029/final_seed42/e10_5_small_2500.h5ad`: 2.500 únicas, 32 grupos, zeros `0,59886`, faixa `0–9,08759`, SHA-256 `0420d2c0137153dbc2a75da942a85ee12def6cbadd0e9a58af2f3bd4e12b496a`.
-
-Os dois arquivos têm 2.500 × 32.285, ordem oficial, `float32`, valores finitos/não negativos e soma `expm1` por célula igual a 10.000 dentro de erro máximo `0,0049`. O máximo da variante `small` é alto em relação aos dados observados e deve ser tratado como risco de extrapolação. Esses arquivos são candidatos experimentais; não há avaliação local contra E10.5 oculto.
-
-**Leaderboard informado pelo responsável:** `group_delta` obteve DE/direção/MMD/variograma `44,8/56,5/54,0/34,4` (ponderado `48,405`); `small` obteve `46,3/58,0/54,6/30,8` (ponderado `48,615`). Ambos melhoraram DE/direção/MMD frente ao E021, mas o caminho PCA+resíduo regrediu fortemente variograma.
-
-### E030 — Decodificação esparsa ancorada em expressão
-
-**Hipótese:** a densidade artificial do decoder PCA (`~40%` de entradas não zero, contra `~12%` em E9.5) é a causa principal da regressão do variograma. Manter PCA/K-means para prever grupos e proporções, mas aplicar o delta gênico E8.5→E9.5 somente em genes ativos de células E9.5 reais, deve preservar esparsidade e covariação.
-
-**Configuração:** sempre três modelos — `group_delta`, Transformer `small` e Transformer `medium` — com as mesmas 5.000 âncoras E9.5, 2.500 saídas, seed 42 e escalas de expressão `0,125` e `0,25`. A saída é restaurada para `log1p(CP10k)`. Nenhum dado E10.5 foi lido.
-
-**Validação estrutural:** as seis candidatas têm 2.500 células únicas, 32.285 genes, ordem oficial, `float32`, finitude e não negatividade. A fração de zeros ficou entre `0,87708` e `0,87854`, alinhada a E9.5/E021; máximos `6,8998` na escala 0,125 e `6,9883` na 0,25. Isso corrige o defeito estrutural mais provável do variograma, mas somente o leaderboard pode confirmar o ganho em E10.5.
-
-**Decisão:** comparar sempre o trio delta/small/medium. Priorizar inicialmente escala 0,125 por ser a intervenção mais conservadora; manter 0,25 como segunda grade controlada. Artefatos em `outputs/population_transformer/E030/final_seed42/`.
-
-**Leaderboard informado pelo responsável:** `small_anchored_0.125` obteve DE/direção/MMD/variograma `38,9/52,2/49,5/48,1` (ponderado `47,245`); `small_anchored_0.25` obteve `39,7/52,7/49,9/48,0` (ponderado `47,67`). Preservar todos os zeros recuperou o variograma de `30,8` no E029 small para aproximadamente `48`, mas perdeu a maior parte dos ganhos de DE, direção e MMD.
-
-### E031 — Ativação seletiva de zeros por prevalência
-
-**Hipótese pré-registrada:** E029 ativa zeros de forma quase global, enquanto E030 proíbe toda ativação. Permitir somente genes cuja prevalência aumentou de forma consistente dentro do mesmo grupo E8.5→E9.5, usando o padrão conjunto de uma célula doadora E9.5 do grupo, deve recuperar parte de DE/direção/MMD sem perder a esparsidade responsável pelo variograma de E030.
-
-**Diagnóstico anterior à hipótese:** E9.5 tem fração de zeros `0,87779` e mediana de 3.878 genes expressos/célula. E029 `group_delta/small` reduziu zeros a `0,60732/0,59886`, elevou a mediana a `12.711/12.957,5` e aumentou prevalência em mais de 5 pontos percentuais para `22.369/22.481` genes. E030 escala 0,125 restaurou zeros a `0,87854/0,87708`, medianas `3.820/3.887,5` e deixou no máximo um gene com aumento de prevalência maior que 5 pontos. Portanto, os dois caminhos ocupam extremos opostos de ativação.
-
-**Política fixada antes da execução:** somente D001/D002 e grupos K=32 de E029; seed 42; comparar obrigatoriamente `group_delta`, `small` e `medium` nas mesmas 512 células-alvo. Um gene é ativável no grupo apenas se `prevalência_E9.5 >= 0,10`, ganho de prevalência E8.5→E9.5 `>= 0,05` e delta médio positivo. Genes já expressos recebem escala `0,25`. Zeros elegíveis copiam conjuntamente o suporte de uma célula E9.5 do mesmo grupo, sem pareamento com o alvo, recebem `0,125 ×` a expressão doadora e são limitados aos 256 genes de maior confiança por célula. Fallback de grupo deve ser contado. A saída é renormalizada para `log1p(CP10k)`.
-
-**Comparadores locais:** (1) decoder PCA + resíduo E029; (2) ancoragem rígida que preserva todos os zeros, sob as mesmas âncoras, proporções e escala expressa 0,25; (3) ativação seletiva. E9.5 reservado é alvo conhecido apenas da transição E8.5→E9.5; isto não mede E10.5.
-
-**Gates pré-registrados para gerar 2.500 células:** contratos válidos e pelo menos 95% de células únicas nos três modelos; fração de zeros a no máximo 2 pontos percentuais do alvo; frente à ancoragem rígida, DE e direção não podem piorar e ao menos uma deve melhorar em pelo menos dois dos três modelos; MMD não pode piorar mais de 2% e variograma mais de 5% em nenhum modelo. Se qualquer gate comum falhar, registrar o resultado e não gerar E10.5/2.500.
-
-**Configuração:** seed 42; `min_target_prevalence=0,10`; `min_prevalence_gain=0,05`; `expressed_scale=0,25`; `activation_scale=0,125`; `max_activations_per_cell=256`; sem E10.5 real, fonte externa ou pareamento celular.
-
-**Resultado local em 512 células:**
-
-| Modelo | Variante | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ | zeros |
-|---|---|---:|---:|---:|---:|---:|
-| group_delta | rígida | 0,3548 | 0,4079 | 0,02467 | 0,000975 | 0,88030 |
-| group_delta | seletiva | **0,4194** | **0,4307** | **0,02452** | **0,000837** | 0,87243 |
-| small | rígida | 0,3226 | 0,4022 | 0,02363 | 0,000978 | 0,88101 |
-| small | seletiva | **0,3710** | **0,4278** | **0,02349** | **0,000829** | 0,87321 |
-| medium | rígida | **0,4032** | 0,4308 | 0,02271 | 0,000935 | 0,87844 |
-| medium | seletiva | **0,4032** | **0,4526** | **0,02271** | **0,000831** | 0,87067 |
-
-A variante seletiva melhorou direção e variograma nos três modelos, melhorou DE em dois e empatou no terceiro; MMD melhorou em dois e empatou, no arredondamento do scorer, no medium. Todas as nove saídas locais têm 512/512 células únicas e contrato válido. Frente à ancoragem rígida, o variograma caiu 14,2%, 15,2% e 11,1%, portanto nenhum gate comum falhou. A política ativou em média 250,7–253,9 zeros por célula e não usou fallback no delta; small/medium tiveram 4/6 fallbacks de doador no holdout.
-
-**Geração E10.5 autorizada pelos gates:** o mesmo split de treino e a mesma política foram congelados; uma falha intermediária em que a contagem final alterava o split foi detectada antes do fechamento, corrigida separando `test_cells=512` de `n_cells=2500`, e os três artefatos foram regenerados. Nenhum dado E10.5 foi lido.
-
-| Modelo | zeros | únicas | máximo | SHA-256 |
-|---|---:|---:|---:|---|
-| group_delta | 0,87107 | 2.500 | 6,9841 | `d8d4bec9953d6b6cd448fcc649d070dee8cf6927ef2b916f77c7420015646815` |
-| small | 0,86992 | 2.500 | 6,9844 | `319957a971b53267dfae948584973e4c4add2b0de7d78c17a4878f165ed90875` |
-| medium | 0,86990 | 2.500 | 6,9839 | `dd547a6e57ef368a9464b9ee7932cee68113e7acdfce1df39695c6ba309d13da` |
-
-Os três arquivos têm 2.500 × 32.285, ordem oficial, `float32`, valores finitos/não negativos e erro máximo de soma CP10k `0,001953`. Artefatos, configurações e relatórios: `outputs/population_transformer/E031/seed42_k32_n512/` e `outputs/population_transformer/E031/final_seed42/`.
-
-**Decisão:** E031 passa integralmente os gates locais pré-registrados e é uma candidata controlada para comparação externa, sempre como trio. O resultado local mede a transição conhecida e não demonstra desempenho em E10.5; não inferir propriedades do alvo oculto a partir de eventual leaderboard.
-
-**Leaderboard E031 informado pelo responsável:** DE/direção/MMD/variograma `40,5/53,2/49,6/46,8`. A intervenção recuperou parte do DE frente ao E030, mas MMD permaneceu abaixo do E029 e o compromisso não justificou substituir a geometria densa como ponto de partida do próximo ciclo.
-
-### E032 — Shrinkage da mudança do decoder somente em zeros
-
-**Hipótese pré-registrada:** o E029 usa `raw_pred + (anchor_real - raw_anchor)`, equivalente a `anchor_real + (raw_pred - raw_anchor)`. Reduzir apenas o resíduo empírico em zeros seria incorreto e tenderia a aumentar a densidade, porque nesse suporte o resíduo é `-raw_anchor`. Em vez disso, manter a mudança completa nos genes expressos e multiplicar somente a mudança positiva do decoder nos zeros por beta deve preservar o sinal DE/distribucional do E029 com menos densificação.
-
-**Fórmula:** `change = raw_pred - raw_anchor`; para `anchor_real > 0`, `output = max(anchor_real + change, 0)`; para `anchor_real == 0` com suporte no grupo E9.5, `output = beta * max(change, 0)`; sem qualquer expressão no grupo E9.5 de treino, manter zero. Renormalizar para `log1p(CP10k)`.
-
-**Configuração fixada antes da execução:** somente D001/D002; K=32 e checkpoints E029; `beta={0,10;0,20}`; seed 42; 512 células; comparar obrigatoriamente `group_delta`, `small` e `medium` sob os mesmos splits. Sem E10.5 real, fonte externa ou pares celulares.
-
-**Gates para gerar 2.500:** selecionar um único beta pelos resultados locais agregados. Em cada um dos três modelos, reter pelo menos 85% do DE e 90% da direção do decoder E029; MMD não piorar mais de 10%; variograma melhorar pelo menos 20%; pelo menos 95% de células únicas; contrato válido. Entre betas aprovados, escolher o de maior fração de zeros; empate pelo menor MMD médio. Se nenhum passar em todos os modelos, registrar e não gerar 2.500.
-
-**Resultados em 512 células:**
-
-| Modelo | Variante | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ | zeros |
-|---|---|---:|---:|---:|---:|---:|
-| group_delta | E029 decoder | 0,6129 | 0,5124 | 0,02407 | 0,002418 | 0,6113 |
-| group_delta | beta 0,10 | 0,5645 | 0,4381 | **0,02356** | **0,000775** | 0,7225 |
-| group_delta | beta 0,20 | **0,5806** | **0,4499** | 0,02357 | 0,000861 | 0,7225 |
-| small | E029 decoder | 0,4194 | 0,4631 | 0,01949 | 0,003545 | 0,5981 |
-| small | beta 0,10 | **0,4355** | 0,4361 | **0,01858** | **0,000825** | 0,7332 |
-| small | beta 0,20 | **0,4355** | **0,4450** | **0,01858** | 0,000967 | 0,7332 |
-| medium | E029 decoder | 0,3226 | 0,4101 | 0,02853 | 0,004028 | 0,6105 |
-| medium | beta 0,10 | **0,2903** | 0,4066 | **0,02488** | **0,001083** | 0,7421 |
-| medium | beta 0,20 | **0,2903** | **0,4144** | **0,02512** | 0,001255 | 0,7421 |
-
-Todos os arquivos têm 512/512 células únicas e contrato válido. Os dois betas produziram o mesmo suporte de zeros; beta controla amplitude, não quantidade de ativações. O beta 0,20 foi superior ou igual em retenção de DE/direção, mas `group_delta` reteve 87,80% da direção do decoder, abaixo do gate pré-registrado de 90%. Os demais gates passaram: DE do delta 94,73%; small melhorou DE/MMD; medium reteve 90,0% do DE e melhorou direção/MMD; variograma caiu 64,4–76,7%.
-
-**Decisão:** resultado parcial promissor, mas nenhum beta passou todos os gates comuns por causa da direção do `group_delta`. Não gerar 2.500 células. A próxima hipótese pequena, se autorizada, é testar um único beta intermediário mais alto (por exemplo 0,30), pois 0,20 melhorou a retenção de direção sobre 0,10 enquanto ainda reduziu o variograma do delta em 64,4%; isso deve ser pré-registrado como novo experimento, não acrescentado retrospectivamente ao E032.
-
-**Exceção operacional posterior:** o responsável solicitou explicitamente gerar apenas `small`, com 1.500 células, apesar de o gate comum do trio não ter passado. A candidata usa beta `0,20`, escolhido entre os dois valores já avaliados por melhor retenção de direção, e não altera a conclusão científica do E032. Ela deve ser rotulada como candidata autorizada fora do gate; não como configuração aprovada pelo protocolo original.
-
-**Candidata excepcional gerada:** `outputs/population_transformer/E032/final_small_beta0.2_seed42_n1500/e10_5_small_zero_0.2_1500.h5ad`. Shape `1.500 × 32.285`, 1.500 células únicas, zeros `0,731214`, faixa `0–9,091075`, erro máximo CP10k `0,002930`, `float32`, finita, não negativa e genes na ordem oficial. SHA-256 `af981f701e1be115bdc38aa425b8c88e9f02661f61dc919a1d73975a80b8e756`. O máximo permanece alto e praticamente igual ao E029 small (`9,0876`), portanto o risco de valores extremos não foi corrigido por esta intervenção.
-
-**Leaderboard da candidata excepcional informado pelo responsável:** DE/direção/MMD/variograma `45,5/54,9/56,1/43,1`. O MMD superou E029 small (`54,6`) e o variograma recuperou 12,3 pontos, com perdas moderadas de DE/direção frente a `46,3/58,0`.
-
-### E033 — Treino multi-transição `_ex` e grade PCA × K
-
-**Hipótese pré-registrada:** acrescentar as transições adjacentes D003–D011 fornece supervisão temporal ao Transformer agrupado, enquanto variar a dimensão da PCA e o número de grupos separa capacidade latente de granularidade populacional.
-
-**Desenho:** `_ex` é supervisão adicional, não substitui D001/D002. Um Nyström-RBF+PCA e K-means compartilhados usam amostras de todos os estágios permitidos. As janelas `_ex` adjacentes e o split de treino oficial formam exemplos; validação/teste oficiais usam células separadas. Não há pares celulares. Geração/evaluação mantêm o shrinkage E032 beta 0,20.
-
-**Etapas fixadas antes da execução:** (1) controle PCA=32/K=32 com `_ex`, comparado ao E032 official-only; (2) se operacional, grade `PCA={16,32,64} × K={16,32,64}`. Em cada ponto comparar `group_delta`, Transformer `small` e `medium`; large permanece excluído. Seed 42, mesmos 512 alvos oficiais e scorer completo. Seleção por métricas locais agregadas, nunca por leaderboard E10.5.
-
-**Execução:** os nove pontos completaram treino, geração e scorer para o trio, totalizando 27 populações de 512 células. Todas tiveram 512 perfis únicos e passaram o contrato. O encoder/decoder/K-means compartilhados usaram até 512 células por `_ex`, mais splits oficiais separados; beta E032 fixo em 0,20.
-
-**Resumo por melhor valor local de cada modelo:**
-
-| Modelo | Melhor DE | Melhor direção | Melhor MMD | Melhor variograma |
+### E073 — Seeds para AE latent 48 (hidden 256/512, 200 épocas), γ {2,5; 3; 3,5}
+Seeds 43, 53 (checkpoints E069) + 44–51 novas.
+| Config | γ | n | média | máx |
 |---|---|---|---|---|
-| group_delta | PCA64/K64: 0,3710 | PCA64/K64: 0,4109 | PCA64/K64: 0,02012 | PCA64/K16: 0,000862 |
-| small | PCA64/K16: 0,3226 | PCA32/K32: 0,3511 | PCA16/K64: 0,02347 | PCA32/K64: 0,001127 |
-| medium | PCA64/K64: 0,3226 | PCA64/K32: 0,3798 | PCA16/K32: 0,02169 | PCA32/K64: 0,001252 |
+| ae_p48_h256_e200 | 3,0 | 10 | **60,28** | **64,94** (s53) |
+| ae_p48_h256_e200 | 3,5 | 10 | 59,63 | 63,98 |
+| ae_p48_h256_e200 | 2,5 | 10 | 59,01 | 64,56 |
+| ae_p48_h512_e200 | 2,5 | 10 | 56,31 | 58,76 |
+| ae_p48_h512_e200 | 3,0 | 10 | 55,92 | 57,68 |
+Por seed (h256, γ3): 43 57,07 · 44 63,46 · 45 56,32 · 46 54,75 · 47 64,18 · 48 62,90 · 49 59,60 · 50 58,53 · 51 61,07 · 53 64,94 (+ s42 62,46 do E071 → 11 seeds, média 60,48). 6 de 11 seeds > 61. h512 só é bom na s42.
 
-O ponto mais coerente foi PCA64/K64 `group_delta`, que simultaneamente liderou DE, direção e MMD entre os deltas (`0,3710/0,4109/0,02012/0,000915`). Ainda assim, ele perde amplamente em DE/direção para E032 official-only beta 0,20 (`0,5806/0,4499`), embora melhore MMD (`0,02357→0,02012`). Nenhum Transformer `_ex` superou o small official-only em DE/direção, e as melhores configurações variam por métrica, sem uma região robusta da grade.
+### E074 — Fase B em torno de ae_p48_h256_e200 (seeds 42/43/53[/44], γ3)
+2 camadas 56,88; ruído 0,05 55,12; dropout 0,1 56,16; lr 3e-4 56,94; latent 40 53,51; latent 56 54,43 (médias de 3 seeds) — todas abaixo da base nas mesmas seeds (61,49). Com a seed 44 (4 seeds): base 61,98; lr 3e-4 56,91; ruído 56,37; 2 camadas 56,23; dropout 56,06; latent 56 55,02; latent 40 53,04. Nenhuma variação adotada.
 
-**Decisão:** rejeitar `_ex` como melhoria direta desta estrutura. A grade indica que maior PCA/K ajuda o delta, mas não resolve a mudança de domínio dos Transformers. Não gerar E10.5 a partir de E033 e preservar E032 small beta 0,20 como melhor candidata observada. Artefatos completos em `outputs/population_transformer/E033/pca{16,32,64}_k{16,32,64}_seed42_n512/`.
+### E072 — Hold-out fora do corte dos finalistas
+Regeneração (LB reproduzido exatamente) + `E072/holdout_score.py` (cópia do E064, 3 folds de ≤3.000 células E10.5 fora do alvo do LB). Primeira execução falhou (conflito de variável `F` no script; nada gerado), corrigida e reexecutada.
+| Finalista | LB | Hold-out (média 3 folds) | DE/Dir/MMD/Vario (LB) |
+|---|---|---|---|
+| ae_p48_h256_e200 s53 γ3 | **64,94** | **63,85** | 52,9/63,8/75,7/65,3 |
+| ae_p48_h256_e200 s53 γ2,5 | 64,56 | 63,77 | 52,6/64,6/74,7/64,4 |
+| ae_p48_h512_e200 s42 γ3 | 62,99 | 62,82 | 50,4/60,7/69,5/71,8 |
+| ae_p48_h256_e200 s42 γ3 | 62,46 | 62,08 | 52,0/58,6/71,8/66,4 |
+| Nyström g256_p48 s42 γ3 | 60,83 | 60,64 | 53,4/56,8/67,1/65,7 |
+| Nyström g512_p32 s43 γ2 | 57,84 | 57,34 | 50,4/57,3/65,6/56,1 |
+| ae_p48_h256_e200 s43 γ3 | 57,07 | 56,74 | 48,0/55,2/63,4/61,3 |
+Referência (E064 hold-out): E060 oficial 57,63. O hold-out acompanha o LB (diferença ≤ 1,1), logo o ganho não é sobreajuste às 1.249 células do alvo.
 
-### E034 — Grade PCA × K official-only
+**Conclusão:** trocar o encoder Nyström-RBF (512/32) por um autoencoder (512 genes, latente 48, hidden 256, 200 épocas) e subir γ global de 2 para 3 (β = 0) eleva a média por seed de 55,85 para 60,28 e o melhor modelo para 64,94 (hold-out 63,85), sem mudar a estratégia. Meta > 61 atingida (6 de 11 seeds). **Limitações:** seleção de seed feita no LB local (hold-out é da mesma amostra E10.5); variância entre seeds continua alta (54,8–64,9). **Decisão:** candidato a submissão = ae_p48_h256_e200 s53 γ3 (aguarda aval do responsável).
 
-Foram executados os nove pontos `PCA={16,32,64} × K={16,32,64}`, sempre com `group_delta`, `small`, `medium`, beta 0,20, seed 42 e os mesmos splits oficiais de 512 células. As 27 populações passaram contrato e unicidade.
+## E075 — Estratégia 1: treino com E8.5→E9.5 e E9.5→E10.5 e rollout autorregressivo até E12.5 (2026-11-10)
 
-O melhor compromisso Transformer foi novamente PCA32/K32 `small`: DE `0,5323`, direção `0,4296`, MMD `0,01852`, variograma `0,000934`. Frente ao E032 small anterior (`0,4355/0,4450/0,01858/0,000967`), o novo treino melhora fortemente DE, praticamente empata MMD/variograma e perde pouco em direção. PCA32/K16 teve melhor direção/MMD (`0,4629/0,01315`), mas DE `0,3548` e variograma `0,001687`; não é o melhor compromisso.
+**Decisão do responsável (não alterar):** usar exatamente a melhor configuração do LB local E10.5 (ae_p48_h256_e200 s53 γ3, 64,94; E073/E072), retreinada com as duas transições reais, e prever E12.5 em dois passos (E10.5 real → E11.5 previsto → E12.5 previsto). O responsável submete; nada foi submetido.
 
-Nos baselines, PCA32/K32 `group_delta` manteve o maior DE (`0,5806`); PCA64/K16 teve maior direção (`0,4862`); PCA32/K64 teve melhor MMD/variograma (`0,02042/0,000751`). Não houve evidência de que PCA64/K64 seja superior para o Transformer official-only.
+**Hipótese:** com E10.5 como alvo de treino, o mesmo Transformer de grupos aprende uma transição média de 1 dia que, aplicada duas vezes a partir do E10.5 real, gera uma população E12.5 plausível. Não há como medir E12.5 localmente.
 
-**Decisão:** preservar PCA32/K32 `small` como configuração Transformer selecionada localmente. A melhora vem do novo treino official-only, não de aumentar PCA/K. Não gerar automaticamente a candidata E10.5 nesta execução; checkpoint e artefatos estão em `outputs/population_transformer/E034/pca32_k32_seed42_n512/`.
+**Estado do código:** branch `togs`, base `c9f5f11` com as alterações não commitadas do E066–E074; novo script `src/scripts/run_e075_rollout_e125.py` (não commitado). Reusa `read_partition`/`seed_all`/`ARCHITECTURES` (E028), `group_state`/`state_loss`/`generate_zero_weighted` (E029), `scale_prediction` (γ, E031/E040), `normalize_log1p_cp10k`, `build_encoder("autoencoder")` e `validate_task1_output`. A única lógica nova é `fit_multi`: cópia do `fit_model` do E029 (mesmo modelo, AdamW 1e-3/wd 1e-4, dropout 0,05, 250 épocas, paciência 25, `torch.manual_seed(model_seed)`) com loss = média da `state_loss` das duas transições e validação = média das duas.
 
-### Registro de comunicação V001 — Animação explicativa E029–E034
+**Configuração:** encoder autoencoder, 512 genes de entrada (maior variância), latente 48, hidden 256, 1 camada, 200 épocas, ruído 0, lr 1e-3; decoder ridge 0,01; K-means K=32; Transformer small (64/4/2); `--seed 42` (dados, encoder, K-means, geração), `--model-seed 53`; γ=3 e β=0 **em cada passo** (in-sample, passo 1 e passo 2); 1.500 células na saída.
 
-**Data:** 2026-09-29. **Escopo:** artefato de comunicação solicitado pelo responsável; não é um novo experimento científico e não consome o próximo ID E. Nenhum treino, scorer, checkpoint ou `.h5ad` foi alterado.
+**Dados e partições:** E8.5 e E9.5 com os mesmos sorteios do original (`read_partition` seeds 42 e 43, 1.024 treino / 256 validação); E10.5 (`data/E105.h5ad`) seed 44, 1.024 / 256. Seleção de genes, padronização, encoder, decoder ridge e K-means ajustados nas células de treino dos **três** estágios (antes: E8.5+E9.5; flag `--encoder-stages e85_e95` mantém a opção antiga, não usada). Pares de treino: estado E8.5→E9.5 e E9.5→E10.5 (células de treino); validação: os mesmos pares nas células de validação. Nenhum pareamento celular.
 
-**Objetivo:** explicar a Task 1 e a evolução do pipeline E029–E034 em um filme animado, com narrativa em português, sem reutilizar os slides da apresentação. Fonte de conteúdo: `docs/apresentacao_virtual_embryo_E028_E034.html`, este registro, `docs/STATUS.md` e relatório E029. Estado do código: alterações de produção em `videos/virtual_embryo_E029_E034/`, sem commit; alterações preexistentes de arquitetura/apresentação preservadas.
+**Contexto do modelo (documentado a pedido):** o modelo da melhor configuração é o `GroupTransitionTransformer` (`nonlinear_pca.py`), markoviano: a entrada é só o estado de grupos do estágio de origem (proporção, 48 centros, 48 dispersões, flag de vazio por grupo), **sem codificação de tempo e sem estado anterior**. `token_features` de `temporal.py` ([primeiro, anterior] + tempos) pertence ao `PopulationTransformer` antigo (E018–E021) e não está nesse caminho. Logo não houve tempos a estender nem janela de contexto a deslocar: cada passo usa apenas o estado do estágio imediatamente anterior, e os passos têm 1 dia como no treino (8,5→9,5→10,5 e 10,5→11,5→12,5).
 
-**Configuração:** seed visual/sonora 42; 1280 × 720; 30 fps; duração 302,0667 s; 12 sequências, três tempos de títulos em cada uma; 101 legendas de até oito palavras; timeline GSAP única, pausada e seekable; ilustrações esquemáticas calculadas deterministicamente. HyperFrames 0.8.93, GSAP 3.15.0, Chromium 153.0.8010.12. Narração Edge TTS `pt-BR-FranciscaNeural`, rate +8%, enviando somente o roteiro público; trilha original sintetizada localmente, sem samples. Ferramentas temporárias em `/tmp/ve-animation-tools`, separadas do pipeline científico.
+**Inferência:**
+1. Sanidade in-sample: E9.5 (pool de 5.000, `read_partition` seed 1042, igual ao `--final-e10`) → E10.5, 1.500 células.
+2. Passo 1: E10.5 real (pool de 16.667 células, seed 1042) → E11.5 previsto, 5.000 células. O pool foi aumentado para manter a razão pool/saída ≈ 3,3 do original (5.000→1.500), porque a amostragem de âncoras é sem reposição.
+3. Passo 2: as 5.000 células E11.5 previstas (já em log1p(CP10k)) passam pelo mesmo pipeline de entrada das reais (genes selecionados → padronização do treino → encoder → K-means → `group_state`) → E12.5 previsto, 1.500 células (pool 5.000 → 1.500, como no original).
+O suporte de grupo de `generate_zero_weighted` vem do estágio de origem (E9.5 treino; E10.5 treino; E11.5 previsto); com β=0 ele não tem efeito (zeros da âncora ficam zero).
 
-**Comandos:** `uv tool run --from edge-tts python videos/virtual_embryo_E029_E034/synthesize.py`; Python do ambiente declarado para `soundtrack.py` e `build.py`; `hyperframes check videos/virtual_embryo_E029_E034 --samples 15 --json`; `hyperframes snapshot ... --at 8,48,91,132,170,222,260`; `node videos/virtual_embryo_E029_E034/verify.mjs`; `hyperframes render ... --fps 30 --quality delivery --workers 3`; `hyperframes preview ... --background --no-open --port 3002`. Caminhos de browser/FFmpeg/FFprobe e bibliotecas isoladas foram passados pelas variáveis de ambiente próprias dessas ferramentas.
-
-**Validação:** check passou com zero erros de lint, execução, layout e contraste; 30/30 verificações de texto. 37 avisos estruturais recomendam subcomposições. Oito snapshots revisados visualmente. As 12 sequências mudam entre quadros e reproduzem hashes idênticos ao voltar ao mesmo tempo. Exatamente uma timeline registrada e 13 clips de áudio. Baseline de comunicação: apresentação HTML original; a animação acrescenta movimento temporal, voz, legendas e demonstrações dos mecanismos. Essa comparação é estrutural, sem alegar melhora científica.
-
-**Falhas operacionais corrigidas:** linter inicialmente não reconheceu timeline em script externo; timeline e clips foram embutidos no HTML gerado. Template recebeu extensão `.html.in` para não ser detectado como segundo root. Bibliotecas ausentes do Chromium e ausência do FFprobe foram resolvidas com ferramentas isoladas. Nenhuma dessas correções alterou os resultados científicos.
-
-**Artefatos:** fonte e roteiro em `videos/virtual_embryo_E029_E034/`; vídeo, poster, contact sheet e relatórios em `outputs/animation_E029_E034/`. Áudio e vídeo pesados são ignorados pelo Git. Metadados finais do MP4 e evidências de validação constam em `outputs/animation_E029_E034/validation.json`.
-
-**Exportação verificada:** MP4 H.264/AAC, 1280 × 720, 30 fps, 9.062 quadros, 302,067 s e 107.685.809 bytes. Áudio estéreo 48 kHz, volume médio −19,2 dB e pico −2,1 dB. Render local em 212,5 s com screenshot/software GPU. Quadros de E032 e resultados extraídos do próprio MP4 foram revisados; decodificação completa por FFmpeg concluída sem erros. Prévia local respondeu HTTP 200. SHA-256: `63ad829ebffdc4f15416a5f9a5398fd14220c67dc2290b99a6f0694448aedb13`.
-
-**Ressalvas preservadas:** E033/E034 têm scores informados na apresentação, ainda sem candidata identificada neste registro; E031 não identifica a variante do score; E032 foi candidata excepcional de 1.500 células, com gate comum do trio não atendido. Gráfico explicita origem 40, baseline copy-last 50,0 informado e diferenças entre pseudoavaliação local e alvo oculto. Ilustrações não são UMAPs nem projeções de células reais. Comparações não isolam causalidade.
-
-**Decisão:** entregar o filme e manter o marco científico e os checkpoints preservados. Próximo passo de comunicação: revisão do ritmo pelo público pretendido; a hipótese científica de melhorar o gerador permanece proposta, sem execução nesta tarefa.
-
-### Registro de comunicação V002 — Anúncio da aplicação E032
-
-**Data:** 2026-10-01. **Escopo:** novo vídeo publicitário solicitado pelo responsável, sem narração, sobre a aplicação do melhor total informado E029–E034. Não é experimento científico nem consome o próximo ID E; marco M5/M7 e filme V001 preservados.
-
-**Mensagem:** dois estágios observados podem apoiar a geração de uma população sintética futura para explorar hipóteses de pesquisa. A evidência mostrada é E032 small beta 0,20: candidata excepcional de 1.500 perfis únicos × 32.285 genes, total informado 50,6/100, contra baseline copy-last 50,0. O anúncio mantém a ressalva de gate comum não atendido e não alega desempenho geral, eficácia clínica ou redução mensurada de custos.
-
-**Código/configuração:** fonte nova em `videos/virtual_embryo_E032_ad/`, sem commit; seed 42; 48 s; 1920 × 1080; 30 fps; oito subcomposições e um canvas persistente de 360 partículas; tipografia animada, metamorfose e áudio original sintetizado sem fala ou samples externos. HyperFrames 0.8.105, GSAP local 3.15.0, Chromium headless shell 153.0.8010.12; ferramentas/bibliotecas temporárias em `/tmp/ve-ad-tools`. Registro de mídia em `media-ledger.json`. Nenhum `.h5ad` foi aberto e nenhum checkpoint/scorer foi executado.
-
-**Comandos:** `uv run --no-sync python videos/virtual_embryo_E032_ad/build.py`; `uv run --no-sync python .../soundtrack.py`; `hyperframes check ... --samples 17 --json`; `hyperframes snapshot ... --at 2.5,8,14,20,26,32.5,39,45`; `animation-map.mjs ...`; `node .../verify.mjs`; `hyperframes render ... --fps 30 --quality delivery --workers 3`; `ffprobe -show_streams -show_format`; FFmpeg para ajuste final de áudio, inspeção de volume e decodificação completa; `hyperframes preview ... --background --no-open --port 3003`.
-
-**Validação:** check sem erros ou avisos de lint/runtime/layout/motion/contraste; 48 verificações de contraste. Nove snapshots revisados, incluindo as oito subcomposições. Movimento e seek reverso do canvas passaram nos oito tempos de prova; textos conferidos por motion sidecars e gate de layout. Animation map sem dead zones; flags de colisão incluem timelines locais duplicadas/aninhadas e seletores de letras e foram revisados contra os snapshots e o check, sem colisão visível. Decodificação integral do MP4 e quadro da evidência extraído do arquivo final passaram. Prévia local HTTP 200.
-
-**Falhas e correções:** o item `kinetic-beat-slam` não existe no registry (é uma regra da skill); seu recipe documentado foi usado. O componente `logo-brand-close` foi instalado e sua cascata tipográfica adaptada ao encerramento. Dependências do helper animation-map foram preparadas em cache temporário após falha inicial de bootstrap. Ajustado o estado inicial do wordmark e refinada a intensidade do áudio sem reencodar os quadros de vídeo.
-
-**Baseline de comunicação:** V001 durava 302,067 s, com 12 segmentos de narração; V002 dura 48 s, com zero segmentos de voz — redução de duração de 84,1%. A comparação é estrutural, não evidência de eficácia publicitária medida com audiência.
-
-**Artefatos/resultados:** `outputs/animation_E032_ad/virtual_embryo_E032_ad.mp4`, contact sheet, poster, check, animation map, probe e `validation.json`. MP4 H.264/AAC, 1.440 quadros; render inicial em 31,9 s, beginframe/software GPU; áudio original remuxado após refinamento. Tamanho, pico, volume médio e SHA-256 finais em `validation.json`. Fontes e comandos reproduzíveis no README da composição; mídia pesada ignorada pelo Git.
-
-**Decisão/limitações:** critérios do pedido atendidos: novo anúncio sucinto, Full HD, sem narração, aplicação de E032, movimentos e sons, claims rastreáveis. Os cenários são conceituais e o resultado é experimental. Próximo passo recomendado: revisar a peça no canal de publicação escolhido, sem publicar nesta tarefa nem avançar o marco científico.
-
-### EXXX — Título curto
-
-**Data:**
-
-**Marco:**
-
-**Responsável/agente:**
-
-**Hipótese:**
-
-**Critério de decisão definido antes da execução:**
-
-**Código:** commit, branch ou descrição do estado da árvore.
-
-**Dados:** IDs de `DATA_POLICY.md`, splits e filtros.
-
-**Configuração:**
-
-```yaml
-seed:
-model:
-training:
-generation:
-```
+**Formato E12.5:** `outputs/analysis/e105_local_lb/panels_index.json` (cópia do `index.json` oficial, 2026-10-27), painel `T1:test` "T1 · test (E12.5)": 638 ≤ células ≤ 5.118, 32.285 genes com `genes_sha256` `807549e15be01989` (mesma ordem do T1:val e de E8.5/E9.5/E10.5), sem `obs`/`obsm` obrigatórios. Saída `.h5ad` como nas submissões E10.5. 1.500 células está dentro do limite.
 
 **Comandos:**
+```
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E075/smoke --epochs 3 --ae-epochs 2 --step1-pool-cells 2500 --e115-cells 1200 --n-cells 700 --final-source-pool-cells 1500   # smoke
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E075/run   # padrões = configuração acima
+uv run --no-sync python -m src.scripts.score_e105_local --out-dir outputs/population_transformer/E075/scores e075_insample_e105=outputs/population_transformer/E075/run/e10_5_insample_small_zero_0_1500.h5ad
+```
+(todos sob `systemd-run --user --scope -p MemoryMax=20G`; logs em `E075/logs/`; validação estrutural em `E075/validation.json`.) Execução completa em ~42 s. Rodada duas vezes: SHA-256 dos três `.h5ad` idênticos (determinístico).
 
-```bash
-# preencher
+**Treino:** melhor época 72 de 98 (parada por paciência); val loss média 0,3880 (E8.5→E9.5 0,1981; E9.5→E10.5 0,5780). Referência: checkpoint original E069 s53 (só E8.5→E9.5, encoder de 2 estágios) val 0,3836 — escalas não comparáveis exatamente porque o encoder mudou.
+
+**Validação estrutural (relida do disco):** E12.5 `e12_5_rollout_small_zero_0_1500.h5ad`: 1.500 × 32.285, float32, finito, não negativo, ordem de genes igual à oficial (SHA `807549e15be01989`, igual ao T1:test), 1.500 perfis únicos, CP10k com erro máximo 0,0054, faixa 0–9,18 (E10.5 real: 0–7,78). SHA-256 do arquivo `2b73bedf1b57240ee611efbf66e9a78b3d00147b88d4387a4a2c54f9b9f551f4`. E11.5 `e11_5_pred_5000.h5ad`: 5.000 × 32.285, mesmas verificações OK, SHA `ed6ebbf6…`. In-sample `e10_5_insample_small_zero_0_1500.h5ad` SHA `db7b407d…`.
+
+**Sanidade in-sample (NÃO é validação; E10.5 foi alvo de treino):** LB local T1:val = **73,92** (DE 65,89 / direção 73,66 / MMD 82,73 / variograma 71,05). Referências fora da amostra: mesma configuração sem E10.5 no treino 64,94; `copy_last` 50.
+
+**Estatísticas de distribuição** (células E10.5 real = 5.000 aleatórias do pool; grupos = mesmo encoder + K-means):
+
+| População | Média log1p | Fração de zeros | Genes detectados/célula | Mediana dos não zeros | Máx | Células com máx > 7,78 |
+|---|---|---|---|---|---|---|
+| E9.5 real (treino) | 0,119 | 0,880 | 3.891 | 0,83 | 6,81 | 0 |
+| E10.5 real | 0,107 | 0,908 | 2.963 | 1,03 | 7,78 | 0 |
+| E10.5 in-sample previsto | 0,111 | 0,881 | 3.830 | 0,80 | 8,79 | — |
+| E11.5 previsto | 0,090 | 0,910 | 2.922 | 0,85 | 9,16 | 871 / 5.000 |
+| E12.5 previsto | 0,057 | 0,904 | 3.103 | 0,42 | 9,18 | 737 / 1.500 |
+
+Proporções por grupo (L1): E9.5→E10.5 real 1,27; E10.5 real→E11.5 previsto 0,95; E10.5 real→E12.5 previsto 1,17. Grupos dominantes: E10.5 real 11 (0,18), 5 (0,12), 29 (0,10); E11.5 previsto 11 (0,27), 0 (0,17), 10 (0,13); E12.5 previsto 24 (0,27), 13 (0,14), 17 (0,11). Tabela completa em `E075/run/report.json`.
+
+**Achado (diagnóstico, não muda a estratégia):** com γ=3, `scale_prediction` (log-proporção com piso 1e-8) põe ~100% da massa prevista em grupos vazios ou quase vazios na origem (in-sample: 13/28/14, todos vazios; passo 1: grupo 16 = 0,92 com 2 células na origem; passo 2: 22/30 = 0,90, vazios). `generate_zero_weighted` zera grupos sem células e renormaliza, então a composição realizada vem do resto minúsculo da distribuição. Conferido no checkpoint original do 64,94 (`run_e031 --predict-only`, `E075/diag_e073/`): mesmo comportamento (19/30 = 1,0, vazios). É propriedade da configuração escolhida, não do rollout.
+
+**Limitações:** (1) o erro se acumula no rollout: o passo 2 parte de células previstas, e nenhum passo E11.5/E12.5 pode ser medido; (2) a degradação já é visível: a mediana dos não zeros cai 1,03 → 0,85 → 0,42 e ~49% das células E12.5 têm um gene acima do máximo real do E10.5 (perfis dominados por um gene após CP10k), indício de que a mudança decodificada aplicada duas vezes com γ=3 desloca a forma da distribuição; (3) com β=0 os zeros das âncoras nunca são ativados, logo a esparsidade não pode cair abaixo da das âncoras; (4) uma seed (53), escolhida no LB do E10.5, com alta variância entre seeds (E073: 54,8–64,9); (5) o encoder agora inclui E10.5, então o checkpoint não é o mesmo do 64,94 nem tem o score fora da amostra dele; (6) o uso de E10.5 no treino depende do opt-in P3 na plataforma (ver `DATA_POLICY.md`, D013).
+
+**Artefatos (git-ignored):** `outputs/population_transformer/E075/run/` (`e12_5_rollout_small_zero_0_1500.h5ad`, `e11_5_pred_5000.h5ad`, `e10_5_insample_small_zero_0_1500.h5ad`, `small_checkpoint.pt`, `small_history.json`, `config.json`, `report.json`), `E075/scores/e075_insample_e105.json`, `E075/validation.json`, `E075/logs/`, `E075/smoke/`, `E075/diag_e073/`.
+
+**Conclusão/decisão:** arquivo E12.5 gerado e estruturalmente válido para o painel T1:test; pronto para o responsável decidir a submissão. Não há métrica para E12.5; os indícios de degradação no passo 2 (mediana dos não zeros, perfis dominados por um gene) devem pesar na escolha entre as 2 submissões finais.
+
+## E076 — γ por passo num rollout de 2 passos com verdade conhecida (2026-11-10, só inferência)
+
+**Motivação:** no E075, γ=3 nos dois passos degradou o E12.5 (células com gene acima do máximo real 5% → 17% → 49%; fração mediana do gene dominante 2,2% → 6,3% → 23,5%). γ=3 foi ajustado para um passo só. Aprovado pelo responsável; nenhum retreino.
+
+**Hipótese:** num proxy com alvo real (E8.5 → E9.5 previsto → E10.5 previsto), γ=3 em ambos os passos é pior que um γ menor no segundo passo (ou em ambos).
+
+**Desenho:** checkpoint original do 64,94 (`E069/train/ae_p48_h256_e200_s53`, treinado só em E8.5→E9.5); encoder/K-means reconstruídos como no `run_e031` (E8.5+E9.5, seed 42). Passo idêntico ao E075 (`rollout_step`, fatorado de `run_e075_rollout_e125.py` sem mudar o comportamento: os 3 `.h5ad` do E075 foram regenerados com SHA-256 idêntico). Pool E8.5 real de 16.667 células (seed 1042) → 5.000 E9.5 previstas → 1.500 E10.5; células previstas passam por genes → padronização do treino → encoder → K-means → `group_state`. β=0, `--seed 42`, device auto (CUDA). Grade γ (passo 1/passo 2): 3/3, 3/2, 3/1, 2/2, 2/1, 1,5/1,5, 1/1. Referência: passo único E9.5 real → E10.5, γ=3. Avaliação: `score_e105_local` (LB T1:val) e hold-out fora do corte do E072 (3 folds de ≤3.000 células).
+
+**Sanidade:** a referência é **bit a bit idêntica** ao arquivo regenerado do 64,94 (`E072/gen/ae256_s53_mg3`) e dá LB 64,94 / hold-out 63,85 (iguais ao E072). **Falha registrada:** a primeira execução forçou CPU e a referência deu 64,41 (arquivo diferente): o original roda o Transformer em CUDA, e com γ=3 a composição realizada depende de restos minúsculos de proporção (ver achado do E075), então diferenças numéricas CPU/GPU mudam a amostragem. Corrigido para `--device auto`; saídas da tentativa em CPU guardadas em `E076/cpu_attempt/`.
+
+**Resultados** (LB local; DE/Dir/MMD/Vario na escala LB; diagnósticos no E10.5 previsto; "> máx" = % de células com algum gene acima do máximo do E10.5 real, 7,84; fração do gene dominante = max/soma de expm1 por célula):
+
+| γ passo1/passo2 | LB | DE/Dir/MMD/Vario | Hold-out (média 3) | > máx | Fração dominante mediana / p90 | Mediana dos não zeros |
+|---|---|---|---|---|---|---|
+| ref. 1 passo γ3 | **64,94** | 52,9/63,8/75,7/65,3 | 63,85 | 5,1% | 2,2% / 14,9% | 0,741 |
+| 3/3 | 54,23 | 50,1/56,5/54,7/55,8 | 54,11 | 14,3% | 4,6% / 32,1% | 0,582 |
+| 3/2 | 59,01 | 48,9/57,0/66,6/62,9 | 58,99 | 4,7% | 3,1% / 15,4% | 0,693 |
+| 3/1 | 58,11 | 47,6/56,3/66,6/60,9 | 58,44 | 1,0% | 2,0% / 8,7% | 0,766 |
+| 2/2 | **59,25** | 47,8/57,3/67,2/64,1 | **59,47** | 4,3% | 2,3% / 11,9% | 0,725 |
+| 2/1 | 56,40 | 47,2/56,7/62,8/57,9 | 56,81 | 0,5% | 1,7% / 6,3% | 0,789 |
+| 1,5/1,5 | 58,37 | 48,7/58,4/65,8/59,4 | 58,61 | 1,5% | 1,8% / 7,9% | 0,761 |
+| 1/1 | 53,53 | 46,8/56,0/57,2/53,3 | 53,79 | 0,3% | 1,5% / 4,4% | 0,800 |
+
+E9.5 intermediário previsto (limiar = máximo do E9.5 real, 6,90): γ1=3: 1,9% > máx, fração dominante 1,7%/5,5%, mediana dos não zeros 0,816; γ1=2: 0,7%, 1,5%/3,8%, 0,817; γ1=1,5: 0,4%, 1,5%/3,1%, 0,809; γ1=1: 0,1%, 1,4%/2,6%, 0,820.
+
+Mesmos diagnósticos (limiar 7,84): E10.5 real (5.000 células) 0,0%, 1,8%/7,6%, 1,037; E075 in-sample E10.5 3,1%, 2,4%/4,4%, 0,795; **E075 E11.5 previsto 16,2%, 6,3%/34,3%, 0,850; E075 E12.5 previsto 46,3%, 23,5%/79,5%, 0,417.**
+
+**Leitura:** no proxy, γ=3/3 perde ~10,7 pontos frente ao passo único e é a pior combinação junto com 1/1. O MMD é o componente que mais cai (75,7 → 54,7), acompanhado pela inflação do gene dominante. As melhores combinações de 2 passos ficam empatadas dentro de ~0,5 ponto no LB e no hold-out: 2/2 (59,25 / 59,47), 3/2 (59,01 / 58,99), 1,5/1,5, 3/1. O LB e o hold-out concordam na ordem do topo. γ total "efetivo" ≈ 4–5 sobre dois passos parece melhor que 6 (3+3) ou 2 (1+1).
+
+**Limitações:** proxy com um único checkpoint e uma seed; o deslocamento E8.5→E10.5 não é o mesmo que E10.5→E12.5; o proxy usa o checkpoint treinado numa transição, enquanto o E075 usa um checkpoint treinado em duas; a diferença entre 2/2, 3/2 e 1,5/1,5 (≤0,9) está na ordem do ruído de subamostragem visto no E064 (±0,3–0,5); escolher γ por este proxy ainda é seleção no alvo E10.5 (LB), atenuada pelo hold-out concordante.
+
+**Comandos** (sob `systemd-run --user --scope -q -p MemoryMax=20G`):
+```
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E076/e075_refactor_check   # SHA idêntico ao E075, depois apagado
+uv run --no-sync python -m src.scripts.run_e076_gamma_rollout_proxy --output-dir outputs/population_transformer/E076/run
+uv run --no-sync python -m src.scripts.score_e105_local --out-dir outputs/population_transformer/E076/scores <nome>=<E076/run/*.h5ad> ...
+HOLDOUT_OUT=outputs/population_transformer/E076/holdout PYTHONPATH=src/scripts:src:. uv run --no-sync python outputs/population_transformer/E072/holdout_score.py <nome>=<arquivo> ...
 ```
 
-**Métricas:**
+**Artefatos (git-ignored):** `outputs/population_transformer/E076/run/` (8 `.h5ad` de 1.500 células, `report.json`, `config.json`), `E076/scores/`, `E076/holdout/`, `E076/logs/`, `E076/cpu_attempt/`. Código: `src/scripts/run_e076_gamma_rollout_proxy.py` (novo); `run_e075_rollout_e125.py` com `group_support_of`/`rollout_step` fatorados em nível de módulo (comportamento idêntico).
 
-| Métrica | Baseline | Experimento | Observação |
-|---|---:|---:|---|
-| pseudobulk |  |  |  |
-| direção/DE |  |  |  |
-| MMD |  |  |  |
-| covariação/variograma |  |  |  |
+**Decisão:** nenhuma ainda; o γ para o E12.5 é decidido pelo responsável. O arquivo E12.5 do E075 (γ 3/3) não foi regenerado.
 
-**Artefatos:**
+## E077 — E12.5 com γ 3/2, 3/1 e 2/2 a partir do checkpoint do E075 + comparação visual (2026-11-10, só inferência)
 
-- checkpoint:
-- métricas:
-- figuras:
-- predição:
+**Motivação:** o E076 mostrou, no proxy, γ 3/3 em 2 passos ≈ 54 e 3/2, 2/2, 3/1 ≈ 58–59. Aprovado pelo responsável: regerar o E12.5 com essas três combinações e comparar diagnósticos e projeções. Nada retreinado, submetido ou commitado; o E12.5 3/3 do E075 ficou intacto e serve de 4ª referência.
 
-**Resultado:**
+**Código:** `run_e075_rollout_e125.py` ganhou `--load-checkpoint` (carrega o `small_checkpoint.pt` em vez de treinar; encoder/K-means são reconstruídos de forma determinística) e `--step-gammas G1 G2`. O padrão não muda: sem a flag, `step_gammas` não entra no `uns`. Sanidade: com `--load-checkpoint` e sem `--step-gammas`, os 3 `.h5ad` do E075 saíram com SHA-256 idêntico. Novo `src/scripts/analyze_e077_rollout_umap.py` (validação, tabela, UMAP/PCA). Usa `umap-learn` 0.5.12 e `matplotlib` 3.11.1, já instalados (sem `uv add`).
+
+**Execução:** checkpoint `E075/run/small_checkpoint.pt` (SHA-256 `82ec899e…`; cópia `E077/e075_small_checkpoint_used.pt`). `--device auto` (CUDA), `--seed 42`, pool E10.5 de 16.667 → 5.000 E11.5 → 1.500 E12.5, β=0. O E11.5 com γ1=3 (3/2 e 3/1) tem matriz idêntica à do E075 (o arquivo difere só no `uns`). Os `.h5ad` in-sample das pastas E077 foram apagados porque são iguais ao do E075.
+
+**Validação E12.5 (painel T1:test):** os três novos arquivos têm 1.500 × 32.285, float32, finito, não negativo e ordem de genes oficial.
+
+| γ | Arquivo | SHA-256 |
+|---|---|---|
+| 3/3 (E075) | `outputs/population_transformer/E075/run/e12_5_rollout_small_zero_0_1500.h5ad` | `2b73bedf1b57240ee611efbf66e9a78b3d00147b88d4387a4a2c54f9b9f551f4` |
+| 3/2 | `outputs/population_transformer/E077/g3_g2/e12_5_rollout_small_zero_0_1500.h5ad` | `16813590c0f6c7aa245230c551592996eaa1da8c61b5b10f6febd92404e68a8b` |
+| 3/1 | `outputs/population_transformer/E077/g3_g1/e12_5_rollout_small_zero_0_1500.h5ad` | `8adf8217e44c25a2a2f47d89870d08af74efd7f2ebd1e7edfc919d3d669df5f4` |
+| 2/2 | `outputs/population_transformer/E077/g2_g2/e12_5_rollout_small_zero_0_1500.h5ad` | `b39f37d3ebd99640094a56a99c1689b712d92aaf3c243e89b54b2a86249de6f8` |
+
+**Diagnósticos** (reais = 5.000 aleatórias por estágio, seed 2077; limiar = máximo do E10.5 real, 7,84):
+
+| Métrica | E8.5 | E9.5 | E10.5 | E11.5 γ1=3 | E12.5 3/3 | E12.5 3/2 | E12.5 3/1 | E11.5 γ1=2 | E12.5 2/2 |
+|---|---|---|---|---|---|---|---|---|---|
+| % células com gene > máx E10.5 | 0,0 | 0,0 | 0,0 | 16,2 | 46,3 | 34,0 | 29,3 | 2,9 | 33,8 |
+| % zeros (matriz) | 87,9 | 87,8 | 90,9 | 91,0 | 90,4 | 90,5 | 90,7 | 90,3 | 90,2 |
+| % zeros por célula (mediana) | 88,1 | 88,0 | 91,1 | 91,1 | 90,5 | 90,7 | 90,8 | 90,2 | 90,1 |
+| Fração do gene dominante, mediana % | 1,42 | 1,34 | 1,79 | 6,29 | 23,50 | 14,40 | 8,51 | 3,17 | 12,54 |
+| Fração do gene dominante, p90 % | 2,29 | 2,17 | 7,22 | 34,28 | 79,46 | 66,27 | 63,15 | 12,38 | 67,31 |
+| Mediana dos não zeros | 0,81 | 0,82 | 1,04 | 0,85 | 0,42 | 0,56 | 0,70 | 0,89 | 0,60 |
+| Genes detectados/célula | 3.914 | 3.945 | 2.932 | 2.922 | 3.103 | 3.070 | 3.006 | 3.147 | 3.164 |
+
+(O E11.5 de 3/3, 3/2 e 3/1 é a mesma matriz.)
+
+**Projeções:** PCA(50) e UMAP (n_neighbors 15, min_dist 0,1, random_state 0) ajustados só em 3.000 células reais por estágio (512 genes e padronização do E075); as células previstas (1.500 por população) entram por `transform()`. Figuras: `outputs/population_transformer/E077/e077_umap_grid.png`, `e077_umap_real_only.png`, `e077_pca_grid.png`, `e077_pca_real_only.png`. Centroides em `E077/report.json`.
+
+**O que as figuras mostram:**
+- PCA: E8.5 e E9.5 reais se sobrepõem; o E10.5 real se desloca para PC1 negativo e PC2 positivo, inclusive num braço superior esquerdo. As previsões continuam nessa direção. Distância do centroide 2D ao centroide do E10.5 real: E11.5 γ1=3 ≈ 3,6 e γ1=2 ≈ 1,5; E12.5 3/3 ≈ 8,0, 2/2 ≈ 6,2, 3/2 ≈ 6,1, 3/1 ≈ 5,0. Em todas as combinações, parte das células previstas (E11.5 e E12.5) cai numa região sem células reais (PC1 ≈ 0–20, PC2 ≈ 10–18); no 3/3 o E12.5 forma também uma ponta compacta além do extremo do braço superior.
+- UMAP: as células previstas caem sobre as ilhas ocupadas pelo E10.5 real (as âncoras são células E10.5), com poucos pontos isolados entre ilhas. O E12.5 3/3 desloca peso para a ilha inferior e a ilha esquerda (centroide y 2,8 vs 4,5 do E10.5); o 3/1 fica mais perto do centroide do E10.5. O UMAP com `transform()` projeta células fora da distribuição na ilha mais próxima, então não mostra a região vazia que o PCA revela.
+
+**Leitura:** reduzir o γ do passo 2 diminui a inflação do gene dominante (mediana 23,5% → 14,4% → 8,5% para γ2 = 3/2/1) e o deslocamento no PCA. Ainda assim, todas as combinações ficam muito acima do E10.5 real (1,8% / p90 7,2%) e com ≥29% das células acima do máximo real. O 2/2 tem o E11.5 mais limpo (2,9%), mas o passo 2 o leva a 33,8%, praticamente igual ao 3/2.
+
+**Limitações:** comparação descritiva, sem métrica com verdade para E12.5; a ordem do E076 (proxy) é a única evidência quantitativa; UMAP `transform()` é enganoso para células fora da distribuição (por isso o PCA); os limiares usam o E10.5, não um E12.5 real.
+
+**Comandos** (sob `systemd-run --user --scope -q -p MemoryMax=20G`):
+```
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E077/check_g3_g3_default --load-checkpoint outputs/population_transformer/E077/e075_small_checkpoint_used.pt   # SHA = E075; .h5ad apagados
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E077/g3_g2 --load-checkpoint outputs/population_transformer/E077/e075_small_checkpoint_used.pt --step-gammas 3 2   # idem 3 1 → g3_g1, 2 2 → g2_g2
+uv run --no-sync python -m src.scripts.analyze_e077_rollout_umap
+```
+
+**Artefatos (git-ignored):** `outputs/population_transformer/E077/` (`g3_g2/`, `g3_g1/`, `g2_g2/` com E11.5 e E12.5; PNGs; `table.md`; `report.json`; `logs/`).
+
+**Decisão:** nenhuma; a escolha do E12.5 a submeter é do responsável.
+
+## E078 — Correções da inflação de globinas: A (clip por gene) e B (γ=1 em grupos eritroides) (2026-11-10, só inferência)
+
+**Motivação:** no E077, a inflação do gene dominante no E12.5 é quase toda Hbb-y/Hba-x: no 3/2, 356 das ~430 células com fração dominante >30% têm Hbb-y no topo, e nenhuma célula E10.5 real passa de 30%. Aprovado pelo responsável; sem retreino, submissão ou commit.
+
+**Correções** (em `src/scripts/e078_fixes.py`):
+- **A:** limita cada gene ao seu máximo no último estágio real do rollout (E9.5 no proxy, E10.5 na produção; `gene_max_from_h5ad` lê o CSC sem densificar) e renormaliza cada célula para CP10k + log1p. A renormalização reescala os outros genes para cima, então o processo é iterado (até 50 vezes) até nenhum valor passar do teto + 1e-4. Aplicado só na matriz final (E10.5 no proxy, E12.5 na produção), não no intermediário.
+- **B:** γ por grupo (vetor do E054 em `scale_prediction`). Grupo eritroide = grupo K-means da origem do passo cuja mediana por célula da fração de contagens de globinas (Hbb-y, Hba-x, Hbb-bh1, Hba-a1, Hbb-bs, Hbb-bt, Hba-a2) é ≥5%. Esses grupos recebem γ=1; os demais, o γ do passo. Variante `B` aplica a regra às células de origem de cada passo (no passo 2, às previstas). Variante `B_ids` reaproveita no passo 2 as flags do passo 1.
+
+**Código:**
+- `rollout_step` ganhou `group_gamma_fn=None`.
+- `run_e075_rollout_e125.py` ganhou `--clip-gene-max`, `--erythroid-gamma {none,per_step,step1_ids}`, `--erythroid-threshold`, `--erythroid-step-gamma`. O padrão segue bit a bit: os 3 `.h5ad` do E075 foram regenerados com SHA idêntico.
+- `run_e076_gamma_rollout_proxy.py`: montagem do encoder/modelo fatorada em `build_original_pipeline`, sem mudança de saída.
+- Novos: `run_e078_globin_proxy.py` e `analyze_e078_production.py`.
+
+### Proxy (checkpoint do 64,94; E8.5 real → E9.5 previsto → E10.5 previsto; CUDA, seeds/pools do E076)
+
+**Sanidade:** todos os braços `none` (passo único γ3, 3/2, 2/2, 3/1) dão matriz **idêntica** à do E076 e o mesmo score (64,94 / 59,01 / 59,25 / 58,11).
+
+Fração eritroide = % de células com fração de globinas ≥5%; no E10.5 real (5.000 células) é 14,7%, com 14,4% das células tendo uma globina como gene de topo. A coluna "Clip %" é o % de valores cortados na 1ª passada.
+
+| Run | LB | DE/Dir/MMD/Vario | Hold-out | > máx | Dominante med/p90 % | % topo globina | % eritroide | Clip % |
+|---|---|---|---|---|---|---|---|---|
+| 1 passo γ3 none | 64,94 | 52,9/63,8/75,7/65,3 | 63,85 | 5,1 | 2,2/14,9 | 2,6 | 3,2 | — |
+| 1 passo γ3 A | 62,26 | 51,5/62,0/73,8/58,7 | 61,12 | 0,0 | 1,6/3,9 | 2,8 | 3,3 | 0,020 |
+| 1 passo γ3 B | 63,95 | 51,5/63,3/74,1/65,1 | 63,06 | 3,3 | 2,1/12,5 | 1,9 | 2,3 | — |
+| 1 passo γ3 A+B | 61,92 | 50,8/61,9/72,6/59,8 | 60,91 | 0,0 | 1,6/3,9 | 2,1 | 2,3 | 0,019 |
+| 3/2 none | 59,01 | 48,9/57,0/66,6/62,9 | 58,99 | 4,7 | 3,1/15,4 | 2,5 | 5,4 | — |
+| 3/2 A | 58,32 | 48,2/55,9/68,2/59,3 | 57,96 | 0,0 | 1,8/3,9 | 4,1 | 6,3 | 0,031 |
+| 3/2 B | **60,28** | 49,8/57,6/68,2/64,8 | **60,26** | 5,3 | 3,2/15,8 | 2,4 | 5,4 | — |
+| 3/2 A+B | 59,49 | 48,8/56,9/69,7/60,8 | 59,05 | 0,0 | 1,8/3,9 | 4,3 | 6,2 | 0,031 |
+| 3/2 B_ids | 60,02 | 49,7/57,6/67,6/64,6 | 59,99 | 5,6 | 3,0/16,3 | 2,5 | 5,5 | — |
+| 3/2 A+B_ids | 59,20 | 48,3/56,8/69,3/60,7 | 58,90 | 0,0 | 1,7/3,9 | 4,0 | 6,5 | 0,031 |
+| 2/2 none | 59,25 | 47,8/57,3/67,2/64,1 | 59,47 | 4,3 | 2,3/11,9 | 2,2 | 4,3 | — |
+| 2/2 A | 57,61 | 47,1/56,5/65,9/59,8 | 57,66 | 0,0 | 1,7/3,9 | 3,1 | 4,6 | 0,024 |
+| 2/2 B | 59,95 | 48,2/58,2/68,0/64,9 | **60,29** | 4,6 | 2,3/11,9 | 1,6 | 3,5 | — |
+| 2/2 A+B | 58,17 | 47,0/57,4/66,5/60,6 | 58,33 | 0,0 | 1,7/3,9 | 2,3 | 3,7 | 0,024 |
+| 2/2 B_ids (= none) | 59,25 | 47,8/57,3/67,2/64,1 | 59,47 | 4,3 | 2,3/11,9 | 2,2 | 4,3 | — |
+| 2/2 A+B_ids (= A) | 57,61 | 47,1/56,5/65,9/59,8 | 57,66 | 0,0 | 1,7/3,9 | 3,1 | 4,6 | 0,024 |
+| 3/1 none = B = B_ids | 58,11 | 47,6/56,3/66,6/60,9 | 58,44 | 1,0 | 2,0/8,7 | 1,9 | 4,8 | — |
+| 3/1 A = A+B = A+B_ids | 57,35 | 47,8/55,8/65,7/58,8 | 57,44 | 0,0 | 1,6/3,9 | 3,5 | 5,5 | 0,020 |
+
+**Grupos eritroides no proxy:**
+- O E8.5 real (origem do passo 1) não tem nenhum grupo eritroide, então B no passo 1 = none e B_ids = none.
+- No passo 2, B marca só o grupo 16 do E9.5 previsto (269 células com γ1=3, mediana 7,1%; 244 com γ1=2, 6,3%).
+- No passo único, o E9.5 real tem o grupo 16 eritroide (58 células, mediana 5,8%).
+- Com γ2=1, B no passo 2 não muda nada (3/1).
+
+**Leitura do proxy:**
+- A piora o LB em todos os braços (−0,7 a −2,7; sobretudo o variograma) e o passo único (64,94 → 62,26).
+- O teto do E9.5 corta o p90 da fração dominante para 3,9%, abaixo do E10.5 real (7,2%): no proxy, A corta demais, porque o máximo do E9.5 é menor que o do E10.5.
+- B ajuda pouco: 3/2 +1,27 no LB e +1,27 no hold-out; 2/2 +0,70 e +0,82. No passo único, B piora 0,99.
+- **Limitação central:** o proxy **não reproduz a patologia da produção**. Ele subestima eritroides (3–6% contra 14,7% real), e as globinas quase nunca são o gene de topo (2–4%). Logo o proxy mede o custo das correções, não o seu benefício contra a inflação de globinas.
+
+### Produção E12.5 (checkpoint do E075 via `--load-checkpoint`, `--step-gammas`, clip ao máximo do E10.5 real)
+
+**Validação:** os 15 arquivos têm 1.500 × 32.285, float32, finitos, não negativos, ordem de genes oficial e contagem dentro do T1:test.
+
+O limiar "> máx" = máximo global do E10.5 real (7,84 = Hbb-y). Nos braços com A, os 0,4–5,7% são células exatamente no teto do Hbb-y (diferença < 1e-3 por arredondamento); com tolerância de 1e-3, todos ficam em 0. A coluna "% células em grupos marcados (passo 2)" é o % de células de saída em grupos que a regra B marcou no passo 2. Referência E10.5 real: dominante 1,8/7,2, topo globina 14,4%, eritroide 14,7%.
+
+| Run | > máx | Dominante med/p90 % | % topo globina | % eritroide | % células em grupos marcados (passo 2) | Clip % | SHA-256 |
+|---|---|---|---|---|---|---|---|
+| 3/3 none (E075) | 46,3 | 23,5/79,5 | 57,1 | 68,1 | — | — | `2b73bedf…` |
+| 3/2 none (E077) | 34,0 | 14,4/66,3 | 56,6 | 64,3 | — | — | `16813590…` |
+| 3/2 A | 2,1* | 8,6/25,3 | 70,0 | 67,1 | — | 0,018 | `d864ef68ad8d80ba1ebb9fd4cdd38385bf7aa6b91e8e2c75668b822bf5302c71` |
+| 3/2 B | 33,3 | 12,2/68,0 | 57,4 | 63,1 | 53,7 | — | `fda3351dd40aba54322d0284deb6bee05933c7a7d5844384c4eca3abc5b34c27` |
+| 3/2 A+B | 2,4* | 8,3/25,3 | 69,3 | 66,9 | 53,7 | 0,015 | `3a09a7aee5cb7d035faf4388b3df4e82b4a51a2bbfda061f4c4702d5cdd2a9df` |
+| 3/2 B_ids | 39,5 | 14,9/80,3 | 55,7 | 62,0 | 13,9 | — | `58d566f737a53d76bd00317cded1e1410d02332cc6843ec9a1f7d146aac2fbe8` |
+| 3/2 A+B_ids | 5,7* | 9,0/25,3 | 68,5 | 66,5 | 13,9 | 0,017 | `3d93c2cf361af4291f8504a15713e6eaba94c34e726a50952396cc88d40d4b3e` |
+| 2/2 none (E077) | 33,8 | 12,5/67,3 | 61,8 | 63,8 | — | — | `b39f37d3…` |
+| 2/2 A | 2,3* | 9,5/25,3 | 70,0 | 66,0 | — | 0,012 | `9e20bf0fa3cda51d11406b211994cadb43902f1dd174f7c4fd21f043fed3672a` |
+| 2/2 B | 24,8 | 9,7/48,3 | 60,7 | 63,3 | 39,5 | — | `bfeb1cf0f9897e5c46d50a99fd5f3082f7fad6bcbdc68822b25ba2580a2f1e8a` |
+| 2/2 A+B | 3,1* | 7,6/25,3 | 67,3 | 64,3 | 39,5 | 0,011 | `fcc35a44054327041e04a0a8ca455dd5a81031621e5f0bb4b756b6a592bdbf37` |
+| 2/2 B_ids | 36,5 | 12,1/73,4 | 60,6 | 63,7 | 8,3 | — | `a83b628564dd4667cf507d7d60863ab889b386c554125d4d54cf965a69dd2bd8` |
+| 2/2 A+B_ids | 3,6* | 9,0/25,3 | 68,7 | 64,9 | 8,3 | 0,012 | `c7f99d286af92b5845ea3a823d00234cebd909d1695125d08e0eda32e17bebcd` |
+| 3/1 none (E077) | 29,3 | 8,5/63,2 | 58,7 | 62,6 | — | — | `8adf8217…` |
+| 3/1 A | 0,4* | 6,4/25,3 | 67,6 | 63,9 | — | 0,011 | `6098e63207b5f9a8b6cba415b06ae31e709c8e11295b0037a6e7db491baf4424` |
+| 3/1 B | 30,8 | 9,0/70,1 | 59,8 | 60,6 | 54,1 | — | `bac52f16df9cf88c290d6ca7c473881d9a0020308eb15c08b9b17e8104fdeb75` |
+| 3/1 A+B | 3,7* | 6,9/25,3 | 65,7 | 61,9 | 54,1 | 0,011 | `d2ca5a928ea0ea2b1d77276bc5020b8ed87f5f1259864bd011b7d27fda944ed8` |
+| 3/1 B_ids | 30,8 | 9,0/70,1 | 59,8 | 60,6 | 10,3 | — | `7ebff11682e31193d648488c23136d97630b34f5f62ecefc7d4a23fedfd41bc4` |
+| 3/1 A+B_ids | 3,7* | 6,9/25,3 | 65,7 | 61,9 | 10,3 | 0,011 | `53604317563cabac1535ba97f2b45754853d1e5de69f5aed030c9bd8fe1afe4f` |
+
+\* No teto do Hbb-y; 0 com tolerância 1e-3. O braço 2/2 A atingiu 50 iterações com 0,003% dos valores ainda acima do teto + 1e-4. Em 3/1, B e B_ids têm matriz igual (γ2=1); os SHA diferem só pelo `uns`. Caminhos: `outputs/population_transformer/E078/<combo>_<fix>/e12_5_rollout_small_zero_0_1500.h5ad` (com o `e11_5_pred_5000.h5ad` ao lado).
+
+**Grupos eritroides na produção:**
+- Origem do passo 1 (E10.5 real, pool de 16.667 células): grupos 3 (851 células, mediana 14,9%) e 24 (1.783, 18,6%), ou seja, 15,8% do pool.
+- Passo 2, regra nas células E11.5 previstas: com γ1=3, 13 grupos (24: 637 células, mediana 63,4%; 11: 1.243, 16,6%; 14: 202, 31,1%; 10: 593, 6,2%; …), cobrindo ~3.200 das 5.000 células; com γ1=2, 9 grupos (24: 335, 91,5%; 11: 1.179, 5,7%; …).
+- B_ids mantém só os grupos 3 e 24 no passo 2.
+
+**Leitura da produção:**
+- **A** resolve a magnitude: nenhum valor acima do máximo real, e o p90 da fração dominante cai de 63–80% para 25,3% (= teto do Hbb-y no E10.5 real). Mas a fração de células com uma globina no topo **sobe** (57–62% → 66–70%), porque o Hbb-y cortado ainda é o maior gene da célula depois da renormalização. A fração eritroide fica igual (~64–67%).
+- **B** quase não muda nada: dominante mediano −0,6 a −2,8 pontos, % eritroide −0,5 a −2. B_ids chega a piorar a cauda em 3/2 e 2/2.
+- **B aumenta os eritroides no E11.5:** γ3 sem B 56,8%, com B 59,4%; γ2 sem B 35,0%, com B 38,0%. Ou seja, a amplificação de γ sobre os grupos eritroides **não** é a fonte da inflação eritroide. Ela já aparece no passo 1 (E10.5 real 14,7% → E11.5 35–57%), por um mecanismo ainda não identificado. Hipóteses não testadas: a massa de proporção nos grupos vazios (achado do E075) e a mudança decodificada que soma globina às âncoras.
+- **Nenhuma combinação corrige a composição:** ~61–68% das células E12.5 previstas são eritroides, contra 14,7% no E10.5 real.
 
 **Limitações:**
-
-**Decisão:** manter, rejeitar, repetir ou modificar.
-
-**Próximo experimento:**
-
-
-### Registro de comunicação V003 — Explicação científica do pipeline E32
-
-**Data:** 2026-10-05. **Objetivo:** vídeo solicitado pelo responsável, em português, com dez cenas, 3–4 minutos, Full HD/30 fps; E32 como melhor candidata observada na sequência de totais informados. Não é novo experimento científico, não consome ID E e não avança M5/M7. Fonte nova em `videos/virtual-embryo-e32-explainer/`; filmes V001/V002 preservados. Base Git `b916e67ee1e4c156c448aeafd59f6d7a5115e3ee`, alterações de comunicação sem commit, seed 42.
-
-**Auditoria:** leu código de Nyström/PCA, temporal, E028/E029/E031/E033, configs, checkpoints e históricos. E32 confirmado pelo ramo `--zero-change-scales`: small, PCA32/K32, beta 0,20, checkpoint E29 época 246, loss de validação 0,00613003084436059. Configs efetivas, sem inferência por defaults. Foram extraídos somente dados existentes e subconjuntos, sem modificar `.h5ad` ou treinar modelos.
-
-**Verificação numérica:** recomputou a geração local de 512 latentes e o decoder: referência selecionada 88,172272% zeros; decoder sem resíduo 43,985040%; com resíduo 59,805698%. Após renormalização, diferença máxima para a saída salva = 0. E32 small beta 0,10 e 0,20 têm 73,323053% zeros, alvo reservado E9.5 87,829221%; mesmos 32.285 genes e contagem de entradas exatamente zero. Candidata E10.5: 1.500 células únicas, 73,121398% zeros. Beta controla intensidade; a máscara de suporte é apresentada separadamente.
-
-**Resultados/baselines:** no controle de geometria E29 reproduzido dentro de E32, DE/direção/MMD/variograma locais 0,4194/0,4631/0,01949/0,003545; E32 small beta0,20 0,4355/0,4450/0,01858/0,000967. Baseline group_delta também exibido. Curvas reais E29 small/medium/large, métricas locais E9.5 e totais informados do site E10.5 separados. Total E32 informado calculado = 50,55, exibido 50,6; copy-last informado 50,0. Baseline de comunicação V001: 302,067s/720p; V003: 236s/1080p, respeitando a duração pedida.
-
-**Pendências/resultados negativos:** somente dois pontos E34 têm artefatos locais nesta árvore; sete posições do heatmap permanecem vazias, embora a documentação registre nove execuções. E33 tem nove pontos confirmados. Scores do site são informados pela documentação, sem exportação original; variante E031 não identificada. E32 permanece candidata fora do gate conjunto, com contagem diferente das demais. E33/E34 aparecem somente na parte final; o retreino E34 melhorou algumas métricas locais, e nenhuma causa definitiva para a queda dos scores informados foi atribuída. Revisão automática rejeitou Edge TTS por transmissão do roteiro a destino externo sem autorização explícita; quando o responsável deixou a decisão ao agente, escolheu-se manter texto local e entregar legendas/roteiro, como autorizado no pedido. Nenhum texto foi enviado.
-
-**Comandos:** `uv run --no-sync python .../audit.py`; `.../reconstruction.py`; `.../story.py`; `.../export_tables.py`; `.../build.py`; `hyperframes check ... --samples 25 --json`; `node .../verify.mjs`; `hyperframes snapshot ...`; `hyperframes render ... --fps 30 --quality delivery --workers 3`; FFmpeg para decodificação integral, quadros Full HD e 236 amostras de 1s em oito contact sheets; `.../finalize.py`; `hyperframes preview ... --background --no-open --port 3004`, resposta HTTP 200. Ferramentas isoladas em `/tmp/ve-explainer-tools`, parâmetros de browser/FFmpeg/bibliotecas no README.
-
-**Validação/artefatos:** MP4 H.264, 1920×1080, 30 fps, 7.080 quadros, 236s, 79 legendas, sem áudio. Check: zero erros e zero avisos; dez cenas passaram movimento/seek reverso; textos dos canvas amostrados a cada 0,5s sem exceder limites; decodificação dos 7.080 quadros sem erros. Render final: beginframe/software GPU, 124,2s. Arquivo 29338243 bytes; SHA-256 `8f75f3dc70e964fc210b17099bff13a1ec6c304ca8ff16ef01354169045c3fd2`. MP4/ZIP e relatórios em `outputs/animation_E32_explainer/`; roteiro, SRT, CSV, evidência, hashes e mapa de fontes no projeto. Fontes científicas e experimentos anteriores preservados.
-
-**Decisão:** critérios da entrega atendidos por animação com legendas e roteiro sincronizado. Próximo passo: revisão editorial com público pretendido; recuperar os sete artefatos locais E34 antes de completar o heatmap.
-
-### Registro de comunicação V004 — Slides convencionais sobre E32
-
-**Data:** 2026-10-06. **Objetivo:** apresentação oral solicitada, em português brasileiro, E32 como melhor total informado da sequência E29–E34. Comunicação, sem novo ID experimental E e sem avanço do marco M5/M7. Estado: arquivos novos em `presentations/virtual_embryo_E32/`; alterações preexistentes preservadas.
-
-**Auditoria/configuração:** leitura de SPEC, ARCHITECTURE, PLAN, DATA_POLICY, STATUS, EXPERIMENTS; scripts nonlinear_pca, temporal, E028/E029/E031/E033; configurações, métricas e históricos existentes. Configuração final E32 confirmada: small/PCA32/K32/beta 0,20/seed42, 1.500 células, checkpoint E29 época 246, loss de validação 0,00613003084436059. Nenhum treino, ajuste de encoder/decoder, nova inferência ou scorer executado. Sem uso do Ollama.
-
-**Dados e resultados:** contagem exata dos arquivos derivados locais de 512 células e 32.285 genes: referência E8.5 87,678089% zeros, alvo E9.5 87,829221%, controle E29 small com resíduo 59,805698%, E32 small beta0,10 e beta0,20 73,323053%. Baseline group_delta e controle decoder E29 comparados pelos JSONs veckit da mesma execução E32. Site E32 informado: total ponderado 50,55, arredondado 50,6; copy-last informado 50,0. Site e avaliação local permanecem separados.
-
-**Comandos:** `uv run --no-sync python presentations/virtual_embryo_E32/build.py`; `LD_LIBRARY_PATH=/tmp/ve-explainer-tools/libs/root/usr/lib/x86_64-linux-gnu node presentations/virtual_embryo_E32/render.mjs`; Python/Pillow para contact sheets; biblioteca padrão para checagem de páginas, MediaBox, hashes e ZIP. As primeiras execuções encontraram bloqueio de lock uv e de inicialização Chromium no sandbox; repetidas com aprovação. Layout inicial excedeu altura nos slides 6/8/9/12/13; corrigido e renderizado novamente.
-
-**Artefatos/validação:** HTML autossuficiente editável, PDF 15 páginas 960×540 pt (16:9), roteiro por slide, oito CSVs/JSON de configuração, mapa de fontes, gráficos SVG e capturas. 15 slides renderizados e inspecionados em tela e modo de impressão; fontes dos gráficos ampliadas; navegação testada; zero violações de limites no layout final. PDF verificado estruturalmente com uma página por slide. Pacote ZIP em `presentations/virtual_embryo_E32.zip`.
-
-**Limitações:** sete pontos E34 sem artefatos, apesar do registro histórico de nove execuções; scores do site informados, sem exportação original; variante E31 desconhecida. Decoder cru/referência selecionada citados pela auditoria V003 registrada, sem regeneração. E32 é candidata excepcional fora do gate conjunto; 1.500 células contra 2.500 nas candidatas anteriores. Não atribuir causa definitiva à queda de scores E33/E34 nem confundir E9.5 reservado com validação temporal futura.
-
-**Decisão:** critérios de entrega da apresentação atendidos. Próximo passo: ensaiar com o roteiro e recuperar artefatos faltantes antes de completar a grade. Nenhum resultado científico ou checkpoint foi alterado.
-
-### E035 — Repetição controlada de E034 usando a base E032
-
-**Data:** 2026-10-06. **Marco:** M5/M7. **Autorização:** responsável solicitou refazer E034 mantendo a base E032 e variando somente K e dimensão PCA. Novo ID preserva histórico e artefatos E034. **Estado do código:** base `b916e67ee1e4c156c448aeafd59f6d7a5115e3ee` com alterações locais preexistentes preservadas; novo orquestrador e seleção opcional de modelos no script E029, sem mudar seus defaults.
-
-**Hipótese/protocolo pré-registrado:** testar PCA={16,32,64} × K={16,32,64} com a implementação original E029 de treino e o ramo `--zero-change-scales 0.2` original E032 de geração. Transformer small (model_dim64/heads4/layers2), seed42, 4 threads, device auto; treino por estágio 1.024, validação 256, pool E8.5 2.048, alvo E9.5 512; 512 genes de maior variância, 256 landmarks, gamma0,002/ridge0,01; 250 épocas/patience25/dropout0,05/lr0,001/AdamW weight_decay0,0001. Mesmos dados D001/D002 e seleção/normalização de genes. Candidatas E10.5: somente small, 1.500 células, pool5.000 E9.5, seed de pool1042, beta0,20 e log1p(CP10k). Sem fontes novas ou E10.5 real. Alterações de dimensionalidade de projeções/saídas são consequências necessárias de PCA/K, não alteração independente da rede.
-
-**Gate:** ponto PCA32/K32 deve reproduzir exatamente pesos do checkpoint E029, matriz local E032 e candidata final E032 antes de continuar. Registrar diferenças e interromper se falhar. Comparadores locais: E032 small e delta direto por grupo sob as mesmas células/referência. Relatar DE/direção/MMD/variograma separadamente; não escolher vencedor automaticamente nem extrapolar score oculto. Todas as saídas devem passar contrato, finitude/não negatividade, ordem de 32.285 genes, normalização CP10k e unicidade. Falhas devem ser registradas.
-
-**Comando:** `uv run --no-sync python -m src.scripts.run_e035_e032_grid`. Comandos filhos, logs, hashes de dados/código, configurações completas, checkpoint/curvas, controles de reprodução, métricas locais e candidatas: `outputs/population_transformer/E035/`. Execução em andamento; resultados/conclusão serão registrados após o gate e a grade.
-
-**Falha do gate inicial e revisão antes dos oito pontos:** pesos, época246 e loss0,00613003084436059 reproduzidos exatamente. Matriz local histórica diferiu no máximo0,0014731884; candidata histórica final difere no máximo5,0779476, com 8/1.500 linhas acima0,01 (MAE global0,00069242). Repetição independente da geração final atual reproduziu a nova matriz exatamente (diferença0). Não atribuir causa definitiva: mudanças de ambiente/cálculo e sensibilidade da seleção de vizinho/âncoras são hipóteses, não causas comprovadas. Controle local reavaliado: DE0,4355/direção0,4451/MMD0,01858/variograma0,000956; antigo registro0,4355/0,4450/0,01858/0,000967. A execução idêntica em configuração é repetível agora, mas o gate histórico bit a bit não foi atendido. Revisão do gate para continuar, registrada antes dos demais pontos: exigir pesos exatos, repetição final atual exata e diferença local máxima<=0,002; manter discrepância histórica explícita e baseline histórico separado. Não alegar reprodução exata da candidata submetida ou atribuir-lhe o score50,55. Scorer seed0 explicitamente fixada (default local histórico); seed42 permanece treino/geração/proxies. Versões/dispositivo serão registrados em environment.json. Comando de continuação: `uv run --no-sync python -m src.scripts.run_e035_e032_grid --resume`.
-
-**Resultado final E035:** nove pontos concluídos, preservando todo o histórico. Métricas small no mesmo alvo/referência local E8.5→E9.5, scorer seed0:
-
-| PCA | K | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ |
-|---:|---:|---:|---:|---:|---:|
-| 16 | 16 | 0,2903 | 0,3610 | 0,01940 | 0,001273 |
-| 16 | 32 | 0,3065 | 0,3623 | 0,02383 | 0,000976 |
-| 16 | 64 | 0,3065 | 0,3910 | 0,02046 | 0,000980 |
-| 32 | 16 | 0,3387 | 0,4010 | 0,02034 | 0,001401 |
-| 32 | 32 | 0,4355 | 0,4451 | 0,01858 | 0,000956 |
-| 32 | 64 | 0,4355 | 0,4218 | 0,01819 | 0,000966 |
-| 64 | 16 | 0,2419 | 0,3793 | 0,02054 | 0,001518 |
-| 64 | 32 | 0,3871 | 0,4347 | 0,01849 | 0,001411 |
-| 64 | 64 | 0,2903 | 0,4068 | 0,02226 | 0,001100 |
-
-**Baselines/conclusão:** PCA32/K32 reproduz exatamente os pesos da base E029/E032 e praticamente seus quatro componentes locais; checkpoint época246/loss0,00613003084436059. É o melhor em direção/variograma e empata o maior DE com PCA32/K64. Nenhuma das oito variantes domina o controle nas quatro métricas; seis perdem nas quatro. PCA32/K64 melhora MMD (~2,10%) mas perde direção (~5,23%) e variograma (~1,05%); PCA64/K32 melhora MMD (~0,48%) mas perde os demais. O delta direto por grupo foi avaliado sob o mesmo alvo e referência em todos os nove pontos (JSONs locais/summary.json). Não selecionar automaticamente variante nem atribuir score oculto; preservar PCA32/K32 como referência. Resultado negativo para hipótese de melhoria conjunta por PCA/K. Uma única seed não demonstra estabilidade.
-
-**Validação:** `uv run --no-sync python -m src.scripts.report_e035_grid`: nove candidatas E10.5 e 18 populações locais válidas; parâmetros fixos iguais em todos os pontos, alvo/referência idênticos, dados originais com hashes inalterados. Cada candidata tem 1.500×32.285, float32, genes na ordem oficial, finitude/não negatividade, 1.500 perfis únicos e erro CP10k<=0,01. Critérios da grade controlada/contrato/comparação atendidos. Gate histórico bit a bit **não** atendido; gate revisado de pesos exatos + repetição atual exata + tolerância local atendido, conforme registro anterior. Nenhum novo score E10.5 disponível, nenhuma submissão feita. Normalização estrutural e contagem copiam a base autorizada E032; não foi afirmada revalidação das regras online da competição.
-
-**Testes/comandos complementares:** `uv run --no-sync python -m compileall -q src/scripts/run_e035_e032_grid.py src/scripts/report_e035_grid.py src/scripts/run_e029_grouped_official.py`; `uv run --no-sync python -m pytest -q tests/test_nonlinear_pca.py tests/test_m0_contract.py`: 7 passed, 1 aviso PyTorch sobre nested tensor. `git diff --check` passou. Avisos sklearn sobre n_jobs sem efeito foram registrados nos logs, sem falha. Todos os comandos filhos em commands.jsonl. Ambiente atual: Python3.11.16/NumPy1.26.4/PyTorch2.14.0+cu130/sklearn1.9.0/SciPy1.17.1, GPU RTX4050 Laptop, device auto; environment.json registra versões e hash atual do driver. Sem Ollama.
-
-**Arquivos/artefatos:** novo `src/scripts/run_e035_e032_grid.py`, novo `src/scripts/report_e035_grid.py`, opção `--models` no treino E029 preservando comportamento padrão, EXPERIMENTS/STATUS atualizados. `outputs/population_transformer/E035/README.md`, comparison.csv, summary.json, validation.json, protocol.json, environment.json, reproduction.json/repeatability.json, configs/curvas/checkpoints, logs e nove candidatas em `pca{D}_k{K}_seed42/final/e10_5_small_zero_0.2_1500.h5ad`. Artefatos pesados permanecem ignorados. **Próximo passo recomendado:** avaliar, se solicitado, candidatas de mesma contagem no leaderboard; manter separada a candidata histórica E032 de score50,55, pois seu arquivo não foi reproduzido bit a bit.
-
-**Atualização leaderboard E035 informada pelo responsável em 2026-10-06:** PCA32/K32: total50,62, DE45,6/direção55,0/MMD56,2/variograma43,1. PCA64/K64: total49,68, DE44,5/direção53,5/MMD55,8/variograma42,4. Origem: mensagem do responsável, sem exportação original do site; associação às candidatas pela configuração informada, sem confirmação de hash de upload. Dados estruturados em `outputs/population_transformer/E035/leaderboard_reported.json`. Aplicando os pesos aos componentes arredondados exibidos, totais50,63/49,72; preservar totais informados50,62/49,68 e não substituir por recomputação com precisão reduzida. Diferenças compatíveis com arredondamento dos componentes, sem confirmação das casas ocultas.
-
-**Interpretação/decisão:** PCA32/K32 venceu PCA64/K64 nos quatro componentes do leaderboard; ganho total informado0,94 ponto. A candidata32/K32 teve desempenho próximo do E032 histórico50,55 (+0,07 ponto informado), apoiando reprodução prática de desempenho nessa candidata, sem afirmar identidade bit a bit, significância ou estabilidade entre seeds. Melhora conjunta da grade PCA/K não demonstrada. Preservar a base small/PCA32/K32/beta0,20. Proposta de próximo experimento: congelar esse checkpoint e variar somente beta, mantendo procedimento E032, seed42, mesmas populações e 1.500 células; avaliar compromisso DE/direção/MMD/variograma localmente antes de novas candidatas. Beta altera amplitude das ativações em zeros suportados, não a quantidade de zeros para betas positivos. Ideia ainda não executada nem registrada como experimento concluído. Nenhum dado real E10.5 acessado pelo agente; apenas scores informados pelo responsável.
-
-### E036 — Candidatas beta0,10 e beta0,30 com base E035 PCA32/K32 congelada
-
-**Data:** 2026-10-06. **Marco:** M5/M7. **Autorização:** responsável solicitou duas amostras de 1.500 células, beta0,10 e beta0,30. **Hipótese:** alterar somente intensidade das ativações em zeros suportados pode modificar o compromisso de expressão/distribuição/covariação. Geração solicitada sem novo treino; não alegar melhora antes de avaliação. Base Git `b916e67ee1e4c156c448aeafd59f6d7a5115e3ee` com alterações locais anteriores preservadas.
-
-**Configuração:** reproduzir config final E035 PCA32/K32: Transformer small, checkpoint `outputs/population_transformer/E035/pca32_k32_seed42/train/small_checkpoint.pt`, seed42/threads4/device auto, somente D001/D002, treino1024/val256/pool2048/test512 usados para reconstruir representação; 512 genes/landmarks256/Nyström gamma0,002/ridge0,01/PCA32/K32; pool final E9.5 5.000 com seed1042, 1.500 células por candidata, mesmo gerador E032 e normalização log1p(CP10k). Betas0,10/0,30; beta0,20 regenerado como controle técnico na mesma chamada para comparar com candidata E035 de total informado50,62. Sem acesso ao alvo real E10.5, nova fonte ou retreino.
-
-**Critérios pré-declarados:** candidatas1500×32285 float32 finitas/não negativas na ordem oficial, 1.500 células únicas, erro CP10k<=0,01; mesma config exceto beta/output_dir; controle beta0,20 idêntico à matriz E035 atual; mesmo suporte de zeros para betas positivos. Salvar hashes/config/comando, métricas estruturais e comparação com controle. Sem scorer de E10.5 nem escolha automática de beta. Saídas e auditoria em `outputs/population_transformer/E036/`.
-
-**Comando de geração:** `uv run --no-sync python -m src.scripts.run_e031_selective_activation --output-dir outputs/population_transformer/E036/final_pca32_k32_seed42_n1500 --small-checkpoint outputs/population_transformer/E035/pca32_k32_seed42/train/small_checkpoint.pt --models small --zero-change-scales 0.1 0.2 0.3 --final-e10 --n-cells 1500 --final-source-pool-cells 5000 --latent-dim 32 --groups 32 --seed 42 --threads 4 --device auto`. Execução em andamento.
-
-**Resultado E036:** duas candidatas solicitadas geradas; ambas 1.500 células únicas×32.285 genes, float32 finitas/não negativas na ordem oficial. Beta0,10: zeros0,7312580249, máximo9,0913066864, erro CP10k0,0048828125; beta0,30: mesmos zeros, máximo9,0908708572, erro CP10k0,0029296875. Suporte de zeros e grupos exatamente iguais ao controle; MAE de expressão frente a beta0,20 é0,0006473204/0,0006466876. Controle beta0,20 reproduziu exatamente a matriz E035 atual. Configs iguais exceto lista de betas/output_dir. Checkpoint congelado época246/loss0,00613003084436059, SHA256 `53cf78540eae0f8b75a8b3a5f04faaf9ca8be2e8e183fb0a3fbc6223c8b8bf46`.
-
-**Artefatos/validação:** `outputs/population_transformer/E036/final_pca32_k32_seed42_n1500/e10_5_small_zero_0.1_1500.h5ad`, SHA256 `481f0daee8055073d74bad0098d94f6a275924cbd1b1a0f82a16500eed25aa8d`; `e10_5_small_zero_0.3_1500.h5ad`, SHA256 `7d22baa24235ad6a324b9e1954a42247c012606a95cf9afc86b30fb1617677e3`. Config e métricas salvas pelo gerador original; auditoria independente reproduzível em `outputs/population_transformer/E036/validate.py`, relatório `validation.json`. Comando: `uv run --no-sync python -c 'import runpy; runpy.run_path("outputs/population_transformer/E036/validate.py")'`. Checagens de contrato, finitude, não negatividade, dtype, genes, unicidade, CP10k, configuração e comparação numérica passaram. `git diff --check` passou; h5ad pesados ignorados pelo Git. Aviso PyTorch de nested tensor sem erro registrado na execução. Não houve mudança no código científico nem uso do Ollama; somente artefatos E036 e registros EXPERIMENTS/STATUS.
-
-**Conclusão/decisão:** critérios de geração atendidos, sem falhas numéricas. Alteração controlada de amplitude produz candidatas estruturalmente válidas; nenhuma evidência de melhora de score ainda. Próximo passo: comparar scores informados das duas candidatas com beta0,20 E035=50,62. Nenhuma submissão automática, nenhum scorer contra alvo E10.5 oculto nem acesso a dados reais desse estágio.
-
-**Leaderboard E036 informado pelo responsável:** beta0,10 total51,00, DE45,5/direção54,7/MMD56,2/variograma45,5; beta0,30 total50,33, DE45,7/direção55,3/MMD56,1/variograma41,2. Origem: mensagem nesta conversa, sem exportação original; dados em `outputs/population_transformer/E036/leaderboard_reported.json`. Totais recomputados dos componentes exibidos:51,010 e50,320; preservar totais informados51,00/50,33, considerando precisão reduzida dos componentes.
-
-**Comparação/decisão atualizada:** contra beta0,20 E035 (50,62;45,6/55,0/56,2/43,1), beta0,10 melhora total informado+0,38 e variograma+2,4, com DE−0,1/direção−0,3/MMD igual. Beta0,30 perde total−0,29 e variograma−1,9, apesar de DE+0,1/direção+0,3; MMD−0,1. Beta0,10 é a melhor candidata pelo total informado até agora, superior ao copy-last informado50,0 em1,0 ponto. A ordenação dos três betas sustenta o compromisso amplitude de ativação versus covariação nessas candidatas; não demonstra significância, generalização ou estabilidade entre seeds. Recomenda-se preservar beta0,10 e, como próxima hipótese ainda não executada, testar redução adicional de beta com checkpoint/seed/contagem fixos. E036 concluído com comparação de desempenho informada; sem acesso ao alvo real E10.5.
-
-### E037 — Entrada de conjuntos celulares por grupo com saída em resumos
-
-**Data:** 2026-10-06. **Marco:** M5/M7. **Autorização:** responsável solicitou implementar a entrada com células dentro dos grupos, retornar valores locais e avaliar small/medium/large. Sugeriu64–128 células por grupo e delegou a escolha; adotado limite128 antes de qualquer treino. **Hipótese:** atenção sobre células individuais captura estrutura interna perdida por centro/dispersão, melhorando a população prevista sem alterar o gerador. Estado base Git `b916e67ee1e4c156c448aeafd59f6d7a5115e3ee`, alterações locais preexistentes preservadas.
-
-**Protocolo pré-registrado:** somente D001/D002; mesma representação Nyström-RBF/PCA32/K32, seleção512 genes/landmarks256/gamma0,002/ridge0,01, splits E029/E035 (treino1024/val256 por estágio; pool teste E8.5 2048/alvo E9.5 512). Até128 células PCA32 por grupo, sem reposição, todas quando grupo menor; slots ausentes mascarados e grupos vazios tratados explicitamente. Amostras fixas por execução/época; seeds42/43/44 para conjuntos E8.5 treino/val/teste. Proporções completas e indicador de ausência mantidos como entrada para não perder abundância; centroides completos mantidos somente no caminho residual da saída, não como vetor de features aprendido. Dispersões não são entrada do novo modelo.
-
-**Arquitetura:** projeção celular → uma camada de Transformer dentro de cada grupo (sem posições celulares) → pooling aprendido por atenção com uma query → Transformer entre grupos com IDs compartilhados → mesmas saídas proporção/centro/dispersão. Small64/4heads/2camadas entre grupos, medium128/4/4, large256/8/6. Cada capacidade adiciona o mesmo tipo de encoder celular; parâmetros totais serão reportados (não são iguais aos dos baselines de resumos). Mesmo treinamento original: seed42, dropout0,05, lr0,001, AdamW weight_decay0,0001, até250 épocas/patience25, mesmas losses/máscaras e seleção por validação, sem augmentação ou pares celulares. Deviceauto/threads4; generator E032 com beta0,10 fixo, mesma amostragem e log1p(CP10k), 512 células locais.
-
-**Comparadores e critérios:** retreinar baseline de resumos small/medium/large no mesmo protocolo; exigir que pesos small reproduzam exatamente E035; comparar com delta por grupo e copy-last E8.5 sob o mesmo alvo/referência. Relatar DE/direção/MMD/variograma individualmente (scorer seed0; proxies seed42), sem seleção só por loss. Comparação primária de ganho conjunto: DE/direção>=baseline summary_small e MMD/variograma<=baseline summary_small, com ao menos uma melhora; comparações por capacidade também reportadas. Não retunar após resultado. Validar invariância a permutação celular/padding, tratamento de grupos vazios e gradientes; saída512×32285 float32 finita/não negativa, 512 perfis únicos, genes oficiais e erro CP10k<=0,01. Registrar falhas e resultados negativos. Uma única seed e transição conhecida não demonstram extrapolação E10.5. Sem geração/submissão E10.5 nesta tarefa.
-
-**Arquivos/comandos:** novos `src/approaches/population_transformer/group_cell_sets.py`, `src/scripts/run_e037_group_cell_sets.py` e `tests/test_group_cell_sets.py`. `uv run --no-sync python -m pytest -q tests/test_group_cell_sets.py tests/test_nonlinear_pca.py tests/test_m0_contract.py`; `uv run --no-sync python -m src.scripts.run_e037_group_cell_sets --seed 42 --cells-per-group 128`. Artefatos em `outputs/population_transformer/E037/seed42_pca32_k32_s128_n512/`: configuração, proveniência/hashes/ambiente, representação, índices amostrados/máscaras, curvas/checkpoints, referência/alvo, populações locais, scorer/proxies e comparação. Sem nova fonte, dados medidos E10.5 ou Ollama.
-
-**Auditoria inicial E037:** 10 testes passaram (1 aviso PyTorch). Com limite128, todos os1.024 inputs de treino e256 de validação foram usados, sem truncamento; teste inclui2.029/2.048 células (dois grupos acima128, maior143). Grupos vazios: treino1/val3/teste0. Baseline summary_small reproduziu exatamente os pesos E035. Treinos concluídos: cell-set small época151/loss0,0172214434/125.697 parâmetros; medium248/0,0144110452/745.665; large83/0,0283413362/3.987.265.
-
-**Falha de avaliação e correção:** primeira chamada ao scorer falhou porque o novo runner salvou referência/alvo sem os rótulos diagnósticos `obs.celltype`; o probe do scorer interpretou todos como NA e exigiu pelo menos duas classes. Corrigida a exportação desses metadados, preservando matrizes e modelos; rótulos continuam exclusivamente para avaliação, não entrada/treino do modelo nem exigência das predições. Adicionada continuação auditada `--resume` que verifica configuração e recarrega checkpoints concluídos sem retreino. Comando de recuperação: `uv run --no-sync python -m src.scripts.run_e037_group_cell_sets --seed 42 --cells-per-group 128 --resume`. Falha e revisão do código ficam registradas; nenhum hiperparâmetro foi alterado após resultados de treino.
-
-**Resultados finais E037 — métricas locais no mesmo alvo/referência e beta0,10:**
-
-| Entrada/modelo | Parâmetros | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ |
-|---|---:|---:|---:|---:|---:|
-| resumos small (referência) | 77.505 | 0,4355 | 0,4362 | 0,01858 | 0,000819 |
-| células small | 125.697 | 0,3710 | 0,3987 | 0,02209 | 0,000967 |
-| resumos medium | 550.977 | 0,3065 | 0,4142 | 0,02472 | 0,001034 |
-| células medium | 745.665 | 0,2742 | 0,3508 | 0,03162 | 0,001336 |
-| resumos large | 3.204.673 | 0,1935 | 0,2636 | 0,02875 | 0,001523 |
-| células large | 3.987.265 | 0,1935 | 0,2902 | 0,05475 | 0,002723 |
-| delta direto por grupo | — | 0,5645 | 0,4381 | 0,02356 | 0,000777 |
-| copy-last E8.5 | — | 0,0000 | 0,0000 | 0,03892 | 0,001341 |
-
-**Conclusão/decisão:** gate primário de melhoria conjunta não atendido por nenhum novo modelo. Small/medium celulares perderam as quatro métricas frente aos resumos da mesma capacidade. Large empatou DE/melhorou direção, mas MMD aumentou90,4% e variograma78,8% frente ao summary_large. Aumentar capacidade piorou DE/MMD/variograma no novo trio; direção também piorou. O novo small é o melhor neural celular, mas frente à referência summary_small perdeu14,8% do DE e8,6% da direção, com MMD+18,9%/variograma+18,1%. O delta direto ainda vence DE/direção/variograma; summary_small tem melhor MMD. Preservar E036 como candidata atual; não gerar E10.5 da abordagem celular nesta tarefa. Resultado negativo desta implementação/protocolo não prova que todas as representações celulares são inferiores. Uma transição/seed, pooling aprendido sem pré-treino e saída ainda resumida limitam a conclusão. Próxima hipótese recomendada, não executada: representação híbrida que mantém os resumos úteis e aprende informação celular complementar.
-
-**Validação/artefatos:** oito populações locais512×32285 passaram genes/ordem, dtypefloat32, finitude/não negatividade, normalização CP10k (erro<=0,01) e512 perfis únicos. Dados originais com hashes inalterados; baseline small pesos exatos E035. Dez testes passaram; syntax/`git diff --check` passaram. Scorer recuperado após corrigir metadados diagnósticos sem retreino; avisos PyTorch/sklearn não impediram avaliação. `config.json` e `resume_config.json`, `provenance.json`, `sampling.json`, representaçãojoblib, máscaras/índices npz, históricos/checkpoints das seis redes, oito populações/reference/target, JSONs veckit/proxies, comparison.csv, validation.json, decision.json e README.md estão na pasta E037. Tempo validation.json408,8s refere-se à execução retomada de avaliação e exclui treinos da primeira execução. Sem Ollama, fonte externa ou acesso a E10.5 medido. Scripts/modelo/testes novos e EXPERIMENTS/STATUS são as alterações da tarefa; mudanças preexistentes preservadas.
-
-**Verificação adicional:** auditoria com biblioteca padrão confirmou oito comparações/contratos completos, unicidade/CP10k reportados, hashes originais e calculou deltas por capacidade em decision.json. Não há ganho conjunto ocultado, nova seleção visual, retuning após os resultados ou submissão automática.
-
-### E038 — Saída de conjuntos celulares por deltas latentes
-
-**Data:** 2026-10-06. **Marco:** M5/M7. **Autorização:** responsável aprovou implementar a proposta de saída celular por deltas após E037; manter trio small/medium/large e avaliação local do trabalho em andamento. **Hipótese:** permitir deformações não lineares dentro do grupo, em vez de saída apenas centro/dispersão, melhora a população prevista. Não existem pares celulares reais entre estágios. Base Git `b916e67ee1e4c156c448aeafd59f6d7a5115e3ee`, alterações anteriores preservadas.
-
-**Protocolo pré-registrado:** representação Nyström/PCA32/K32 congelada do E037; mesmos dados D001/D002, seleção512 genes, landmarks256/gamma0,002/ridge0,01 e splits (treino1024/val256; pool fonte2048/alvo512), seed42/threads4/deviceauto. Contexto até128 células por grupo, sem repetição, com máscaras; mesmas seeds fonte42/43/44 do E037. Alvos: conjuntos E9.5 com até128 células por grupo e seeds142/143/144, não alinhados às células de entrada. Na inferência, queries incluem todas as2.048 células fonte (sem perder as19 fora do contexto cap128); cada query recebe delta condicionado ao próprio vetor PCA e ao contexto do conjunto/grupos. Proporções completas de entrada mantidas e saída de proporções separada.
-
-**Arquitetura/saída:** encoder celular/pooling/atenção entre grupos do E037; substitui heads centro/dispersão por MLP(2×model_dim→model_dim→PCA32) de delta por célula, com última camada iniciada em zero (latentes começam na identidade). Small64/4heads/2camadas, medium128/4/4, large256/8/6. A saída é o conjunto `z_futuro=z_fonte+delta`, não um resumo intermediário; nenhum centroid/std previsto é usado para reconstruir esse conjunto. Proporções amostram512 âncoras sem reposição da população fonte completa. Decoder/nearest-anchor/shrinkage/normalização permanecem E032 beta0,10; troca somente a previsão latente antes do decoder. Grupos ausentes na fonte não são sintetizados sem âncoras; registrar massa-alvo sem suporte.
-
-**Loss/treino:** média e std populacional (unbiased=False) + Wasserstein quadrática por64 projeções unitárias (seed42) e64 quantis interpolados em grade de pontos médios + MSE das proporções (pesos1). Grupos ocupados dos dois lados recebem pesos iguais; grupos sem células de um lado não recebem loss celular, sem ignorar suas proporções. Penalidade0,01×média(delta²) sobre células válidas; sem bound adicional. Perda aceita tamanhos diferentes e é invariante à ordem de células, sem pareamento. Mesmos250 epochs/patience25/dropout0,05/lr0,001/AdamW weight_decay0,0001; seleção por validação desta loss, que não é numericamente comparável à loss antiga de resumos. Conjuntos fixos, sem retuning após resultados.
-
-**Comparadores/aceitação:** usar métricas/populações summary_small/medium/large, cells_small/medium/large (E037), delta por grupo e copy-last sob mesma referência/alvo/beta0,10; verificar matrizes referência/alvo iguais E037. Gate primário: DE/direção>=summary_small e MMD/variograma<=summary_small, com ao menos uma melhora. Testar identidade inicial, equivariância a queries e invariância a ordem/padding do contexto; loss de conjuntos desiguais/invariância/gradientes para singletons e ausências. Saídas locais512×32285 float32 finitas/não negativas, genes oficiais,512 perfis únicos e CP10k<=0,01; originais inalterados. Registrar negativos. Não gerar E10.5 nem promover automaticamente; uma seed/transição conhecida não prova extrapolação.
-
-**Arquivos/comandos:** novos `src/approaches/population_transformer/group_cell_deltas.py`, `src/scripts/run_e038_group_cell_deltas.py`, `tests/test_group_cell_deltas.py`. `uv run --no-sync python -m pytest -q tests/test_group_cell_deltas.py tests/test_group_cell_sets.py tests/test_nonlinear_pca.py tests/test_m0_contract.py`; `uv run --no-sync python -m src.scripts.run_e038_group_cell_deltas --seed 42`. Config/provenance, projeções, conjuntos/máscaras, sampling diagnostics, curvas/checkpoints, latentes individuais completos, h5ad/scorer/proxies/comparison/validation em `outputs/population_transformer/E038/seed42_pca32_k32_s128_n512/`. Sem fontes externas, dados medidos E10.5 ou Ollama.
-
-**Resultados finais E038 — mesmo alvo/referência E037, beta0,10:**
-
-| Modelo | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ |
-|---|---:|---:|---:|---:|
-| summary_small atual | 0,4355 | 0,4362 | 0,01858 | 0,000819 |
-| E037 células→resumos small | 0,3710 | 0,3987 | 0,02209 | 0,000967 |
-| delta por grupo | 0,5645 | 0,4381 | 0,02356 | 0,000777 |
-| E038 deltas celulares small | 0,5806 | 0,4263 | 0,02444 | 0,000775 |
-| E038 deltas celulares medium | 0,5323 | 0,4356 | 0,02457 | 0,000747 |
-| E038 deltas celulares large | 0,5484 | 0,4385 | 0,02389 | 0,000727 |
-
-**Checkpoints/custo:** small131.873 parâmetros/época32/lossval0,0016262708; medium774.433/87/0,0015779341; large4.110.369/49/0,0015071470. Execução172,7s, pico CPU RSS4.223,95MiB e CUDA alocada173,54MiB. Loss nova não comparável numericamente à antiga. Todos1.024 inputs/alvos de treino e256 de validação usados; inferência completa nas2.048 queries, com contexto2.029 células. Loss celular de treino usa30 grupos comuns; fonte/target têm um grupo vazio cada, massa target sem fonte3,41796875%, proporções continuam supervisionadas. Sampling registra também as limitações de validação/teste.
-
-**Diagnóstico de saída:** previsão individual contém deltas variáveis, mas eles são quase uniformes dentro de cada grupo. Fração da energia quadrática dos deltas associada à variação intragrupo: small0,020571%/medium0,030291%/large0,008063%. Portanto, não afirmar que o treino aprendeu deformações ricas ou subestados novos: o resultado é predominantemente uma translação por grupo aprendida, apesar da saída arquitetural ser celular. Diagnóstico reproduzível a partir de future/source/labels nos NPZ e `delta_diagnostics.json`; hashes h5ad registrados ali.
-
-**Conclusão/decisão:** melhoria parcial; nenhum modelo passa o gate conjunto frente a summary_small, por MMD. Large ganha DE(+25,9%), direção(+0,53%) e variograma(erro−11,2%), mas MMD piora28,6%. Small tem maior DE, large domina medium nas quatro métricas. Medium e large superam os baselines de resumos da mesma capacidade nos quatro componentes, e superam E037 células→resumos das mesmas capacidades; small melhora DE/direção/variograma frente a E037 small, mas perde MMD. Frente ao delta direto, small ganha DE e praticamente empata variograma, mas perde direção/MMD; large perde pouco DE/MMD, ganha pouco direção e melhora variograma. E036 permanece candidata atual. Saída e loss mudaram juntas, sem isolamento causal; uma seed/transição conhecida. Próxima hipótese proposta: dar melhor escala/informação residual às queries para aprender variação intragrupo, mantendo controles; não executada ou retunada nesta tarefa. Nenhuma candidata E10.5 gerada.
-
-**Validação/comandos:** 14 testes passaram, com1 aviso histórico PyTorch; testes de identidade inicial, permutações de queries/contexto, padding, tamanhos distintos, singletons/ausências e gradientes finitos. `compileall` dos três arquivos novos e `git diff --check` passaram. Três populações locais512×32285 com512 perfis únicos, float32, genes oficiais, finitude/não negatividade e erro CP10k<=0,01; referência/alvo exatamente iguais E037, hashes de dados originais inalterados. Scorer/proxies seed0/42, sem falha; aviso sklearn n_jobs sem efeito registrado. Os oito comparadores E037 estão preservados em comparison.csv/metrics.json.
-
-**Artefatos/encerramento:** model/runner/tests novos, EXPERIMENTS/STATUS atualizados, abordagens anteriores preservadas. Em `outputs/population_transformer/E038/seed42_pca32_k32_s128_n512/`: config/provenance, sampling/máscaras, projeções/quantis, checkpoints/históricos, conjuntos latentes completos por célula com índices de âncoras, h5ad locais, JSONs veckit/proxies, comparison.csv, validation.json, delta_diagnostics.json e README.md. Critérios técnicos atendidos; melhoria conjunta/deformação rica não demonstradas. Sem fontes externas, Ollama, dados reais E10.5 ou submissão automática.
-
-### E038 — geração posterior autorizada: large, 1.500 células
-
-O responsável solicitou explicitamente uma população E10.5 do delta celular large para submissão manual, apesar do gate conjunto local negativo. Sem retreino: checkpoint large E038, representação E037 PCA32/K32, contexto128/seed44, queries completas de5.000 células E9.5 amostradas com seed1042, seleção sem reposição de1.500/seed42, decoder E032 beta0,10, suporte de genes calculado no treino oficial E9.5 (partição1024/256/512, seed43). Sem dados reais E10.5 ou fontes externas. Novo runner `src/scripts/run_e038_generate.py`; comando `uv run --no-sync python -m src.scripts.run_e038_generate`. Verificação: replay do baseline local large congelado, contrato estrutural, genes/ordem, unicidade, CP10k, leitura do arquivo salvo e hashes dos inputs. Artefatos/configuração em `outputs/population_transformer/E038/final_large_beta0.1_seed42_n1500/`.
-
-**Resultado da geração:** candidata salva com1.500 perfis únicos×32.285 genes oficiais, float32 finita/não negativa, ordem gênica preservada. Replay local large exatamente igual (erro máximo0); erro máximo CP10k0,001953125<=0,01; leitura pós-gravação exatamente igual e hashes dos dados/representação/checkpoint inalterados. `config.json`, `validation.json` e `latent_prediction.npz` salvos junto da candidata. Critérios técnicos atendidos; gate científico conjunto permanece negativo e não há score oficial dessa candidata. Próximo passo: submissão manual e comparação com E036 total51,00.
-
-### E038 — candidata small de 1.500 células autorizada
-
-Mesmo protocolo da candidata large: beta0,10, seed42, PCA32/K32 E037 congelados, contexto128/seed44, pool5.000 E9.5/seed1042, suporte treino E9.5/seed43. Apenas checkpoint e baseline de replay passam a small E038; sem retreino ou dados E10.5. Runner recebe opção `--model`, preservando large como padrão. Comando: `uv run --no-sync python -m src.scripts.run_e038_generate --model small`. Artefatos em `outputs/population_transformer/E038/final_small_beta0.1_seed42_n1500/`. Geração e validação em andamento; gate científico anterior preservado.
-
-**Resultado small:** arquivo salvo e validado:1.500 perfis únicos×32.285 genes, ordem oficial, float32 finita/não negativa. Replay do baseline local small exatamente igual (erro0); erro CP10k máximo0,001953125; leitura do h5ad exatamente igual; hashes dos dados e artefatos congelados inalterados. Configuração, hashes e checks em config.json/validation.json, latentes e seleção em latent_prediction.npz. Contrato técnico e `git diff --check` passaram; gate científico conjunto continua negativo, score oficial ainda desconhecido. Próximo passo: submissão manual e comparação com large/E036.
-
-### E039 — Validade preditiva do pseudo-teste local frente ao leaderboard
-
-**Data:** 2026-10-15. **Marco:** M5/M7 (análise, sem treino). **Estado do código:** base `b916e67` com alterações locais preexistentes preservadas; sem commit.
-
-**Hipótese:** as métricas locais do `veckit` (transição conhecida E8.5→E9.5, 512 células) ordenam as candidatas como o leaderboard E10.5 ordena. Suspeita: não (ex.: E034 local DE 0,53 vs LB 43,5).
-
-**Dados/configuração:** 15 candidatas com score informado (copy_last, E020, E021, E029 delta/small, E030 0,125/0,25, E031, E032, E033, E034, E035 PCA32/K32 e PCA64/K64, E036 beta 0,10/0,30); scores copiados em dicionário documentado no script (fontes: EXPERIMENTS/STATUS, `leaderboard_reported.json`, apresentação HTML para E033/E034). Métricas locais lidas de JSONs `veckit` existentes; `copy_last` local calculado nesta tarefa. Qualidade do pareamento: `exact` (copy_last, E035 x2), `same_config_diff_run` (E029 x2, E032, E036 beta0,10 via E032 zero_0.1), `approx` (E021 em outro protocolo E8.25→E8.5/1024; E030 0,25 via ancoragem rígida E031; E031 assumido small; E034 inferido PCA32/K32 small), sem local (E020, E030 0,125, E033, E036 beta0,30). Seed 0, 10.000 permutações (bicaudal, sem correção de multiplicidade); Spearman, Kendall tau-b, concordância par-a-par (empates excluídos; mmd/variograma/pb_rel_err/JSD com sinal invertido). Totais ausentes recomputados com pesos 0,25/0,25/0,30/0,20 (E031: 47,665).
-
-**Comandos:** `uv run veckit --task T1 --input <reference.h5ad> --target <target.h5ad> --seed 0 --out outputs/analysis/E039/copy_last_*.json` (E029 e E035; idênticos); `uv run python -m src.scripts.analyze_e039_local_vs_leaderboard`; `uv run pytest tests/test_e039_analysis.py -q` (2 passed).
-
-**Resultados (grupo P95_all, n=10):** DE local→LB DE rho 0,02 (p 0,97; sem copy_last n=9: 0,41, p 0,28); direção→direção 0,95 (p<0,001; concordância 93%); mmd→mmd 0,59 (p 0,08); variograma→variograma 0,38 (p 0,28; sem copy_last 0,61, p 0,09). Qualquer métrica local→LB total: rho entre −0,19 e 0,40, todos p>0,25; DE local→total tem concordância de pares 41%. Subgrupo `exact` n=3: sem poder. Misturar protocolos (E021) altera correlações (ex.: mmd→mmd 0,69, p 0,03) — confundido, não usar. Detalhes em `outputs/analysis/E039/correlations.csv`.
-
-**Lacunas/inconsistências:** `copy_last` local tem DE/direção 0 por construção e LB 50 por definição, o que ancora correlações de DE/direção; o modelo submetido em E031 não é especificado; E033/E034 só têm números na apresentação (configuração E033 não identificada); candidatas E010.5 (1.500/2.500 células, pool 5.000) diferem do teste local (512); candidata E032 histórica não reproduzida bit a bit; scores do LB têm uma casa decimal e uma seed.
-
-**Conclusão:** só a direção local acompanha a direção do LB; DE e variograma locais não são confiáveis para ranquear DE/variograma do LB, e nenhuma métrica local prediz o total. Com n≈10, candidatas correlatas e pareamento parcialmente aproximado, o poder é baixo: ausência de correlação não é prova de ausência, e correlações significativas isoladas não corrigem múltiplos testes.
-
-**Decisão:** não selecionar configurações por uma métrica local isolada nem usar o local como proxy do total LB; manter o local como checagem de contrato/sanidade, e considerar DE/variograma locais com ceticismo. Artefatos: `src/scripts/analyze_e039_local_vs_leaderboard.py`, `tests/test_e039_analysis.py`, `outputs/analysis/E039/{table.csv,correlations.csv,config.json,README.md,copy_last_*.json}`. Nenhum dado real E10.5 ou fonte externa usado.
-
-### E041 — Auditoria do dataset externo D012 (GSE150817, Feulner et al. 2024)
-
-**Data:** 2026-10-15. **Marco:** auditoria de dados externos (sem treino, sem alterar o pipeline). **Estado do código:** base `b916e67` + alterações locais não commitadas; scripts novos `src/scripts/audit_e041_gse150817.py`, `src/scripts/audit_e041_analysis.py`, `tests/test_e041_reader.py`.
-
-**Hipótese:** D012 pode ser harmonizado aos 32.285 genes oficiais e os genes que mudam E8.5→E9.5 continuam mudando em E14.5+; a plataforma (Drop-seq vs oficial) é um confundidor a quantificar.
-
-**Configuração:** seed 0; leitura do TSV em blocos de 250 genes → CSR células×genes float32 (UMI crus); normalização `log1p(CP10k)` com CP10k sobre os 23.249 genes de D012 e depois restrição aos genes compartilhados na ordem oficial; HVG = scanpy `seurat` top-2000 em E8.5+E9.5 oficiais; top-500 = maiores |Δ pseudobulk log1p| E8.5→E9.5 (32.285 genes). Config e SHA-256 em `outputs/analysis/E041/config.json`.
-
-**Dados:** `data/external/GSE150817/*.tsv.gz` (SHA-256 em `SHA256SUMS`, conferidos contra `DATA_POLICY.md`), `data/E85.h5ad`, `data/E95.h5ad` (somente leitura). Cache derivado (gitignored): `data/external/GSE150817/derived/gse150817_raw.h5ad` + `gse150817_raw.provenance.json`.
-
-**Comandos:** `uv run pytest tests/test_e041_reader.py -q` (1 passed); `uv run python src/scripts/audit_e041_gse150817.py cache` (12 min, pico 2,9 GB); `uv run python src/scripts/audit_e041_gse150817.py analyze` (pico ~8,9 GB RSS).
-
-**Resultados:**
-- Forma: 67.330 células × 23.249 genes, 84.917.768 não zeros, inteiros 1–1136 (UMI crus). Oficial: 16.787/17.057 × 32.285, `log1p(CP10k)` (soma expm1 por célula = 10.000), sem `.raw` nem layers: contagens cruas do oficial não existem nos arquivos.
-- Reconciliação 49.769: o arquivo `final_cells` já está filtrado (is_doublet sempre FALSE, nFeature ≥ 500, percent.mt ≤ 15, nCount 606–10.000). Nenhum filtro nem soma de estágios reproduz 49.769; o mais próximo numa grade arbitrária (scrublet<0,1 & mt<8: 49.771) é coincidência, não evidência. **Não reproduzido.**
-- Genes: ambos símbolos MGI (sem Ensembl); sem duplicatas nem colisões de caixa. Sobreposição exata 19.320 (59,8% dos oficiais; 83,1% de D012); 12.965 oficiais ausentes (muitos `Gm*`/`*Rik`); 3.929 ids de D012 ausentes do oficial (anotação mais nova, ex. `Gm38148`). HVG-2000: 1.532 (76,6%). Top-500 mudando: 494 (ausentes: Afp, Ambp, Lin28a, Atp5o, AY036118, Gm7324).
-- Plataforma: zeros nos genes compartilhados 0,78 (oficial) vs 0,93–0,94 (D012); genes detectados/célula ~4.100–4.200 (oficial) vs ~1.000–1.230 (D012); UMI mediana D012 1.930–2.650 (oficial não comparável: normalizado); fração mt mediana 3–6% (D012) vs 6,0–6,5% (oficial, 13 genes mt-).
-- Diagnóstico: 1−Pearson do pseudobulk até E9.5: E8.5 0,006; E14.5 0,177; E16.5 0,191; E18.5 0,215; P0 0,243; P4 0,221; P7 0,237 (Spearman vs dias 0,83, **não** estritamente monotônico: P0 > P4). Corr. de Δ1=E9.5−E8.5 com E14.5−E9.5: Pearson 0,20/Spearman 0,16 (todos os genes), 0,31/0,32 (top-500); nulo por permutação sd 0,007. Dentro de D012 (sem plataforma): Δ1 vs E16.5−E14.5 r=0,13 (top-500: 0,14); correlações entre deltas consecutivos instáveis (+0,35, −0,14, −0,48, +0,38). Após projetar fora o offset comum D012−E9.5 (≈96% da variância de Δ2), a correlação com Δ1 cai a ≈0 (−0,02 a 0,07), limite inferior conservador pois remove também biologia comum. Top-k (k=50/100/250/500, E14.5−E9.5): interseção 3/12/53/135 (aleatório 0,13/0,5/3,2/12,9), mesmo sinal 2/5/40/102.
-- Composição: E14.5–P0 dominados por cardiomiócitos ventriculares (33–39%) e fibroblastos (13–22%); P4/P7 por fibroblastos (39%/50%).
-
-**Conclusão:** D012 usa os mesmos símbolos e cobre 60% dos genes (77% HVG), mas o offset de plataforma é muito maior que a mudança E8.5→E9.5 e contamina qualquer diferença E9.5→E14.5. Há sinal fraco de continuidade (acima do nulo, concentrado em genes que mais mudam) que não sobrevive à remoção do offset comum e é confundido com biologia tardia (fibroblastos, maturação). Exploratório.
-
-**Decisão:** D012 permanece PERMITIDO e auditado; nenhum modelo usa D012 até haver correção de plataforma (p.ex. rank/quantil por gene ou normalização por pseudobulk) e um desenho que trate só genes compartilhados. 49.769 permanece não reconciliado (D012 não alterado). Artefatos: `outputs/analysis/E041/` (summary.json, config.json, CSVs, README.md).
-
-### E042 — Interpolação com deslocamento D012 (E14.5): teste local E8.5→E9.5 e candidatas E10.5
-
-**Data:** 2026-10-15. **Marco:** M5/M7. **Estado do código:** base `b916e67` + alterações locais não commitadas; `src/scripts/run_e042_d012_interpolation.py`, `tests/test_e042_interpolation.py` (3 passed).
-
-**Hipótese:** o contraste D012(E14.5) − E8.5, após remover o efeito de nível de expressão/plataforma, aponta a direção E8.5→E9.5 e melhora o pseudo-teste local frente a copy_last; aplicado a E9.5 (t=0,2) pode mover o LB E10.5 (E036 β0,10 = 51,00). Hipótese cautelosa: E041 mostrou que o offset de plataforma domina e que o sinal de continuidade é fraco.
-
-**Configuração (registrada em `outputs/analysis/E042/config.json` antes de pontuar, incluindo a regra de seleção):** regra anti-vazamento: nenhum braço usa E9.5 (a função de braços só recebe médias de E8.5 e D012; teste de pytest inspeciona fonte/assinatura). D012 E14.5 normalizado log1p(CP10k) nos próprios genes (como E041), restrito aos 19.320 genes compartilhados; genes não compartilhados inalterados. t=(9,5−8,5)/(14,5−8,5)=1/6. Braços: A0 copy_last (512 células `reference.h5ad` de E035); A1 shift ingênuo t·(m14−m85); A2 resíduo de Δ após mediana por 50 bins de quantil de m85 (interpolação linear), shift t·r; A3 mapeamento por quantil de m14 sobre a distribuição de m85 entre genes, shift t·(mapeado−m85); A4 top-k |r| de A2 (base A2 fixada antes dos scores), k=100/500. Clip ≥0, sem renormalização CP10k. Médias de E8.5 em `data/E85.h5ad` completo (entrada legítima). Scorer: `veckit --task T1 --input <braço> --target E035/train/target.h5ad --reference E035/train/reference.h5ad --seed 0` (convenção E039; A0 reproduz os valores do E039). Seed de geração 42. **Regra de seleção:** vencedor = maior `de_direction` local entre braços com `mmd_u ≤ mmd_u(A0)+0,01` e direção > A0; sem vencedor → resultado negativo e A2 rotulado como tal. DE/variograma/total reportados, não preditivos (E039).
-
-**Comandos:** `uv run pytest tests/test_e042_interpolation.py -q`; `uv run python -m src.scripts.run_e042_d012_interpolation local` (2:37, pico 2,2 GB); `uv run python -m src.scripts.run_e042_d012_interpolation submit` (11 s, pico 2,6 GB).
-
-**Resultados locais (512 células, seed 0):**
-
-| Braço | DE | Direção | MMD | Variograma | Energy | pb_rel_err |
-|---|---|---|---|---|---|---|
-| A0 copy_last | 0,000 | 0,000 | 0,0389 | 0,00134 | 0,531 | 0,1108 |
-| A1 ingênuo | 0,129 | 0,209 | 0,0413 | 0,00220 | 0,556 | 0,1094 |
-| A2 resíduo-nível | 0,129 | 0,267 | 0,0355 | 0,00327 | 0,494 | 0,1074 |
-| A3 quantil | 0,113 | **0,274** | 0,0363 | 0,00450 | 0,518 | 0,1083 |
-| A4 k=100 | 0,097 | 0,070 | 0,0374 | 0,00155 | 0,547 | 0,1121 |
-| A4 k=500 | 0,129 | 0,139 | 0,0363 | 0,00188 | 0,531 | 0,1108 |
-
-Referência: E036/E035 small (modelo, não é braço) tem direção local 0,445 e DE 0,436 (E035), muito acima de qualquer braço. **Vencedor pela regra: A3** (direção 0,274; ΔMMD −0,0026). A2 está praticamente empatado (0,267; MMD melhor). Variograma piora em todos os braços globais (até 3,4×); A4 é o que menos o piora, mas com pior direção. Direção de A0 é 0 por construção (reference=input), logo qualquer deslocamento "bate" A0 nesse critério; a ressalva vale e foi declarada.
-
-**Diagnóstico por gene (pós-hoc; Δ verdadeiro = média E9.5 − média E8.5 oficiais, 19.320 genes):** correlação de Pearson (todos / top-500 |Δ|) do shift com o Δ verdadeiro: A1 0,377/0,576; A2 0,380/0,521; A3 0,411/0,557; A4 k100 0,186/0,287 (somente genes ativos: 0,486); A4 k500 0,286/0,433 (ativos 0,490). Concordância de sinal no top-500: A1 0,72; A2 0,78; A3 0,77; A4 k100 0,10 e k500 0,28 (gating pelo resíduo escolhe genes cujo sinal está majoritariamente errado, apesar da correlação positiva — sinal de que a magnitude, não a direção, domina). Ressalva: m85 aparece no Δ verdadeiro (m95−m85) e no shift (m14−m85), inflando a correlação via ruído/regressão à média; por isso o valor não é comparável ao 0,20 de E041 (Δ1 vs E14.5−E9.5). Arquivos: `local_metrics.csv`, `per_gene_diagnostics.csv`, `local_results.json`.
-
-**Parte 2 — candidatas E10.5 (E9.5 + D012 E14.5, t=0,2, A3 refeito com m95 e m14):** 1) PRIMARY: E036 β0,10 reaproveitado (SHA-256 `481f0daee8055073d74bad0098d94f6a275924cbd1b1a0f82a16500eed25aa8d`, não regenerado) + shift A3, `outputs/population_transformer/E042/e10_5_E036_beta0.1_plus_D012_A3_1500.h5ad`, SHA-256 `426dfa5f71fd2f95684edf074884b6dd9423b80ea06601b8503e41b64c6e36a6`. 2) SECUNDÁRIA: copy_last E9.5 (1.500 células, `default_rng(42)`) + shift A3, `e10_5_copylast_E95_plus_D012_A3_1500.h5ad`, SHA-256 `4282d26e3eb649dc35a555b73056de798e0f83ce8ba7b91719fcb0963f2f3b6c`. Ambos passam `validate_task1_output` (1500×32285, float32, finitos, ≥0, ordem oficial; 1.500 células únicas). Shift médio absoluto 0,019 (máx. 0,70); 19.277 genes com shift não nulo. **Efeitos colaterais a registrar:** a fração de zeros da primária cai de 0,731 (E036) para 0,605, pois shifts positivos ativam zeros — o desenho de suporte de zeros do E032/E036 (β) é parcialmente desfeito; a soma CP10k por célula deixa de ser 10.000 (9.082–10.895 primária; 9.305–10.233 secundária). Config/hashes em `outputs/population_transformer/E042/config.json`.
-
-**Leaderboard E10.5 (2026-10-15, informado pelo responsável).**
-
-| Arquivo | Total | DE | Direção | MMD | Variograma |
-|---|---|---|---|---|---|
-| E036 β0,10 (referência) | 51,00 | 45,5 | 54,7 | 56,2 | 45,5 |
-| E036 β0,10 + A3 | 47,13 | 45,5 | 55,3 | 53,4 | 29,5 |
-| copy_last E9.5 (referência) | 50,00 | 50 | 50 | 50 | 50 |
-| copy_last E9.5 + A3 | 43,9 | 42,2 | 53,7 | 46,7 | 29,5 |
-
-**Conclusão.** O deslocamento D012 traz um ganho pequeno de direção (+0,6 sobre E036; +3,7 sobre copy_last), coerente com a continuidade fraca medida no E041, mas destrói o variograma (−16 a −20 pontos, idêntico nos dois arquivos, logo causado pelo shift) e piora MMD; DE não melhora. A queda é compatível com a ativação de zeros (0,731→0,605) e com o deslocamento comum de plataforma. **Decisão:** encerrar o uso de D012 como deslocamento aditivo de expressão. Uso residual possível (não planejado): apenas como sinal de direção restrito a genes já não nulos, sem tocar zeros. Próximo: E040.
-
-**Dados externos a declarar em qualquer submissão desses arquivos:** GSE150817 (Feulner et al. 2024), estágio E14.5, e GSE109247 (fonte das réplicas E14.5, WT). D012 já está em `DATA_POLICY.md`; E10.5 real não foi usado.
-
-**Conclusão:** resultado local positivo porém modesto e frágil: a correção por quantil/nível melhora direção local (≈0,27) e MMD ligeiramente, mas fica bem abaixo do próprio modelo E036 (0,445) e piora o variograma; só 19.320 genes; A2 e A3 não são distinguíveis (0,267 vs 0,274, uma seed/512 células, sem intervalo). Pela E039, direção local prevê a direção do LB, mas DE/variograma não; o risco no LB é a perda de variograma (E036 β0,10 ganhou +2,4 nele) e a mudança de suporte de zeros. Plataforma domina (E041); o ganho de direção pode refletir viés comum de offset e não biologia.
-
-**Decisão:** submeter a primária (e opcionalmente a secundária como diagnóstico) ao LB declarando os dados externos; não tunar braços após ver os scores; resultado do LB decide se D012 entra no pipeline. Limitações: uma seed de scorer, 512 células, D012 só E14.5, braços pré-registrados sem afinar t nem bins.
-
-### E040 — Magnitude γ e ruído entre checkpoints (base E036)
-
-**Hipótese:** a magnitude da extrapolação E9.5→E10.5 (γ=1 herdado de E8.5→E9.5) está mal calibrada; independentemente, a escolha do checkpoint explica parte relevante do score (E034 47,3 vs E035 50,6 com treino equivalente). Desenho pré-registrado em `docs/NEXT_STEPS.md`.
-
-**Código/estado:** árvore de trabalho sobre `b916e67` (sem commit). Mudanças default-preservantes: `--magnitude-gamma` (padrão 1,0) e `scale_prediction` em `src/scripts/run_e031_selective_activation.py`; `--model-seed` (padrão = `--seed`) em `run_e029_grouped_official.py`. Driver: `src/scripts/run_e040_gamma_seeds.py` (estágios sanity/train/build/diagnose). Teste: `tests/test_e040_gamma.py` (3 passam: identidade em γ=1, linearidade do deslocamento de centros e da log-proporção, γ=0 devolve a fonte).
-
-**Definição de γ:** `latent_mean = c_src + γ(c_pred − c_src)`; `p = exp(log p_src + γ(log p_pred − log p_src))` renormalizado (piso 1e-8). Dispersão intragrupo não é escalada. Resíduos, decodificação, beta 0,10 em zeros suportados, amostragem de células (seed 42) inalterados. Em γ=1 a predição é devolvida sem tocar.
-
-**Checkpoint:** o do E036 existe (`outputs/population_transformer/E035/pca32_k32_seed42/train/small_checkpoint.pt`, época 246, loss 0,00613003), logo não foi retreinado. **Seeds de checkpoint:** `--model-seed` 43/44/45 variam *apenas* inicialização/dropout do Transformer; partição de dados, encoder Nyström+PCA32 e K-means permanecem seed 42 (isola o ruído de treino do Transformer e mantém os grupos comparáveis ao E036). Treino idêntico ao E035 (`--models small`, PCA32, K32, 250 épocas, paciência 25).
-
-**Sanidade (obrigatória):** γ=1,0 no checkpoint E036 reproduz o arquivo E036 β0,10 com SHA-256 idêntico (`481f0daee8055073d74bad0098d94f6a275924cbd1b1a0f82a16500eed25aa8d`), erro máximo 0, mesmos genes/forma/group_id (`outputs/population_transformer/E040/sanity.json`).
-
-**Comandos:** `uv run --no-sync python -m src.scripts.run_e040_gamma_seeds {sanity,train,build,diagnose}`. Config por arquivo em `E040/<nome>/config.json`; comandos em `commands.jsonl`; `manifest.json` com SHA-256 e contrato. Tempo: sanidade 40 s (pico 4,2 GB RSS), treino+geração ≈ 10 min, diagnóstico local ≈ 7 min. Todos passam `validate_task1_output` (1500×32285, float32, finitos, ≥0, ordem oficial).
-
-**Manifesto (arquivo `outputs/population_transformer/E040/<nome>/e10_5_small_zero_0.1_1500.h5ad`):**
-
-| nome | γ | seed modelo | época | val loss | SHA-256 |
-|---|---|---|---|---|---|
-| g0.5 | 0,5 | 42 | 246 | 0,006130 | 78688b0ed040450812b8578b2f28d542278ce4860e89c94f67bf6dbaf160b0bd |
-| g0.75 | 0,75 | 42 | 246 | 0,006130 | dd0dbb8857c1b88d9db3fc6689b376e53590be5a151f27a6107d8f47058036e3 |
-| g1.25 | 1,25 | 42 | 246 | 0,006130 | dfbc1c2210f91a6c9265503fd6a2d77e7e9627aecfa74f77380ecd236c61824c |
-| g1.5 | 1,5 | 42 | 246 | 0,006130 | 0282289f1ee1e568aa7cb52988d16334dcfa2cc7961da272e90f36aa09ef08d5 |
-| seed43_g1 | 1 | 43 | 242 | 0,004889 | 9469fb7220dc7cadbfa45610b7562734122701ac699a6fad62175abc309ff966 |
-| seed44_g1 | 1 | 44 | 246 | 0,009119 | 4a199ab38d5bbb99acd4fdefb1b50b2082e13d1b7ab7775d3157581187202c13 |
-| seed45_g1 | 1 | 45 | 248 | 0,007368 | 24ee3da2cae927eef8fbb3ed8be010492629f36939bcb11c25024fe7c72a827e |
-
-**Diagnósticos locais (E8.5→E9.5, E035 train reference/target, scorer veckit T1 seed 0, 512 células; não usados para seleção; pela E039 só a direção local prediz o LB — DE, variograma e total locais não são preditivos).** Arquivo `E040/diagnostics_local.json`.
-
-| configuração | DE | direção | MMD | variograma | pb_rel_err | JSD |
-|---|---|---|---|---|---|---|
-| γ=0,5 | 0,323 | 0,383 | 0,0245 | 0,0010 | 0,089 | 0,022 |
-| γ=0,75 | 0,436 | 0,430 | 0,0185 | 0,0008 | 0,080 | 0,020 |
-| γ=1 (E036) | 0,436 | 0,436 | 0,0186 | 0,0008 | 0,080 | 0,019 |
-| γ=1,25 | 0,387 | 0,449 | 0,0148 | 0,0008 | 0,084 | 0,018 |
-| γ=1,5 | 0,387 | 0,408 | 0,0175 | 0,0010 | 0,099 | 0,020 |
-| seed 43 | 0,371 | 0,389 | 0,0216 | 0,0010 | 0,095 | 0,016 |
-| seed 44 | 0,452 | 0,448 | 0,0160 | 0,0008 | 0,079 | 0,016 |
-| seed 45 | 0,484 | 0,420 | 0,0184 | 0,0008 | 0,082 | 0,022 |
-
-**Estatísticas E10.5 frente ao E036** (`E040/diagnostics_e105.json`): fração de zeros 0,727–0,737 (E036 0,731); diferença média absoluta do pseudobulk frente ao E036 0,005–0,006 (γ) e 0,007–0,009 (seeds); L1 das proporções de grupo 0,11–0,16 (γ) e 0,16–0,20 (seeds); 32 grupos ativos em todos. A variação entre seeds de checkpoint (pseudobulk e proporções) é maior que a de γ∈[0,5;1,5].
-
-**Leitura (local, não evidência de LB):** a direção local é não monotônica em γ, com máximo em 1,25 (+0,013 sobre γ=1) e queda em 0,5 e 1,5; a variação entre seeds em γ=1 (direção 0,389–0,448; DE 0,371–0,484) é maior que o efeito de γ em torno de 1. Loss de validação não ordena a qualidade local (seed 43 tem a menor loss e a pior direção). Uma seed/transição/512 células, sem intervalo.
-
-**Critério de seleção (pré-registrado):** total do leaderboard E10.5 (referência E036 51,00; 45,5/54,7/56,2/45,5). Melhor γ na borda da grade → estender a grade; grande dispersão entre seeds → dia 2 = ensemble de deltas por seeds no melhor γ (não gerado; o código aceita isso trivialmente via `scale_prediction` + média de `raw` por checkpoint, ainda não implementado).
-
-**Limitações:** γ escala só deslocamento de centros e log-proporções (não dispersão nem decoder/zeros); seeds variam só o treino do Transformer, não a partição/K-means; 1.500 células por arquivo com seed de amostragem 42 fixa. **Status:** aguardando leaderboard.
-
-#
-**Leaderboard E10.5 parcial (2026-10-15, informado pelo responsável).**
-
-| Arquivo | Seed modelo | γ | val loss | Total | DE | Direção | MMD | Variograma | Direção local |
-|---|---|---|---|---|---|---|---|---|---|
-| g0.5 | 42 | 0,5 | 0,006130 | 49,74 | 43,7 | 54,1 | 53,6 | 46,0 | 0,383 |
-| γ=1 (sanidade, = E036) | 42 | 1 | 0,006130 | 51,04 | 45,5 | 54,7 | 56,2 | 45,5 | 0,436 |
-| g1.25 | 42 | 1,25 | 0,006130 | 51,30 | 46,9 | 53,7 | 57,1 | 45,1 | 0,449 |
-| **seed43_g1** | 43 | 1 | **0,004889** | **54,38** | 49,8 | 58,2 | 60,2 | 46,6 | 0,389 |
-
-Leituras:
-
-- Re-submeter o arquivo idêntico ao E036 deu 51,04 vs 51,00: o avaliador é praticamente determinístico (ruído ≈0,04).
-- γ tem efeito pequeno e monotônico (0,5 → 1 → 1,25: 49,74 → 51,04 → 51,30); a hipótese "γ<1 recupera DE/variograma" é refutada (DE cai com γ menor).
-- O checkpoint domina: seed43 ganha +3,3 sobre o E036, com ganho em todos os componentes; é a primeira candidata com variograma e MMD claramente acima de 50 junto com DE ≈50.
-- **A direção local falhou aqui**: seed43 tem a pior direção local (0,389) e a melhor direção oficial (58,2). O E039 (Spearman 0,95) não generaliza para comparação entre checkpoints.
-- **Hipótese nova, pré-registrada antes dos scores de seed44/45:** o val loss do treino ordena o leaderboard entre checkpoints (seed43 0,00489 → 54,38; E035/E036 0,00613 → 51,0; E034 0,00623 → 47,3). Previsão: seed45 (0,00737) e seed44 (0,00912) ficam **abaixo de 51**. Se confirmada, o val loss vira o seletor de checkpoint sem leaderboard, essencial para E12.5 (2 submissões).
-
-**Teste adicional de β no seed43 (2026-10-20, pedido do responsável, sem nova versão).** Hipótese: reduzir a amplitude das ativações em zeros suportados (β, E032) de 0,1 para 0,01 melhora o variograma sem perder DE. Mesmo checkpoint `train_modelseed43` (época 242, val 0,004889), γ=1, seed 42, 1.500 células, pool 5.000; só `--zero-change-scales` muda. Comando: `uv run --no-sync python -m src.scripts.run_e031_selective_activation --output-dir outputs/population_transformer/E040/seed43_g1_beta0.01 --small-checkpoint outputs/population_transformer/E040/train_modelseed43/small_checkpoint.pt --models small --zero-change-scales 0.1 0.01 --magnitude-gamma 1.0 --latent-dim 32 --groups 32 --seed 42 --threads 4 --device auto --final-e10 --n-cells 1500 --final-source-pool-cells 5000` (local: mesmo comando sem `--final-e10 --n-cells --final-source-pool-cells`, saída `E040/local/seed43_g1_beta0.01`). Sanidade: β=0,1 reproduz `seed43_g1` bit a bit (SHA-256 `9469fb72…`). Depois do LB, mesma chamada com β∈{0,01; 0,001; 0} em `E040/seed43_g1_beta0` (β=0,01 idêntico, SHA-256 `b13b86e5…7daf17`). Todos os arquivos: 1500×32285, float32, finitos, ≥0, 1.500 células únicas.
-
-| β | LB total | DE | direção | MMD | variograma | DE local | direção local | MMD local | variograma local | zeros E10.5 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 0,1 (seed43_g1) | 54,38 | 49,8 | 58,2 | 60,2 | 46,6 | 0,371 | 0,389 | 0,02156 | 0,001041 | 0,731 |
-| **0,01** | **55,21** | 49,7 | 57,8 | 60,3 | **51,2** | 0,371 | 0,382 | 0,02129 | 0,000975 | 0,731 |
-| 0,001 | não submetido | | | | | 0,371 | 0,382 | 0,02126 | 0,001023 | 0,731 |
-| 0 | não submetido | | | | | 0,371 | 0,377 | 0,02126 | 0,001057 | 0,878 |
-
-LB informado pelo responsável. Local = E8.5→E9.5, scorer veckit T1 seed 0, alvo/referência E035 train, 512 células. Métricas em `E040/seed43_g1_beta0.01/diagnostics.json` e `E040/seed43_g1_beta0/diagnostics.json`.
-
-Leituras:
-
-- **Novo melhor: β=0,01 = 55,21** (+0,83); ganho quase todo no variograma (+4,6), DE/MMD estáveis, direção −0,4. Diferença média absoluta vs β=0,1 na matriz E10.5: 0,00064 (máx. 0,23); β muda só a amplitude, não o suporte.
-- β=0 (zeros do âncora permanecem zero) muda a estrutura: zeros 0,731 → 0,878 com média praticamente igual. Localmente o variograma é não monotônico em β (mínimo em 0,01; β=0 pior que 0,1) e a direção cai. Hipótese do responsável (zeros devem continuar zero) não testada no LB; previsão local: β=0 pior que β=0,01.
-- **Score local e β:** dentro de um checkpoint fixo, o sinal das mudanças locais bateu com o LB em todos os componentes, em 0,1→0,01 (seed43) e em 0,2→0,1 (E032 local × E036 LB). Isso contrasta com a falha do local entre checkpoints (E040/E044/E046). Hipótese: o local orienta o sentido de pós-processamentos com checkpoint fixo, sem calibrar magnitude; n=2, aguarda confirmação pelo β=0.
-- **Decisão:** nova referência = seed43 β=0,01 (55,21). Próximo teste sugerido: submeter β=0 (`E040/seed43_g1_beta0/e10_5_small_zero_0_1500.h5ad`) e, se houver submissão, β=0,001 para separar amplitude de zeros exatos.
-
-- **LB e040_seed43_g1.25_beta0.01** (2026-10-21T00:27:26+00:00, submissão `2495a0c185cc4980bf5a9c87eaccc6b0`): status `scored`; total **56.8065** (DE 50.0, direção 58.3703, MMD 63.6647, variograma 53.0726); rank 134/367; referência 55.21 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-- **LB e040_seed43_g1_beta0** (2026-10-21T00:39:21+00:00, submissão `40dd96b60ee74521842cc375315d0c6c`): status `scored`; total **55.5896** (DE 49.6714, direção 57.7981, MMD 60.3368, variograma 53.106); rank 134/367; referência 56.81 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-- **LB e040_seed43_g1.5_beta0.01** (2026-10-22T00:52:28+00:00, submissão `c216cb9f5f1242008a701325fcbd5cdd`): status `scored`; total **57.0748** (DE 50.6735, direção 57.739, MMD 64.9384, variograma 52.451); rank 132/369; referência 56.81 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-- **LB e040_seed43_g2_beta0.01** (2026-10-22T00:54:25+00:00, submissão `b9b67b32207541ffb579d6cfc6bcb13f`): status `scored`; total **57.2982** (DE 50.447, direção 57.3409, MMD 65.6026, variograma 53.3523); rank 126/369; referência 56.81 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-- **LB e040_seed43_g2.5_beta0.01** (2026-10-22T00:59:08+00:00, submissão `cc1c630f384f487d81009102d468f603`): status `scored`; total **56.1462** (DE 51.1327, direção 56.6421, MMD 63.5477, variograma 50.6911); rank 126/369; referência 57.3 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-- **LB e040_e052_d32_h4_l1_seed51_g2_beta0.01** (2026-10-22T01:01:47+00:00, submissão `4627221d53d34420b4a027f44a76cde4`): status `scored`; total **53.2158** (DE 46.0275, direção 53.7666, MMD 61.1393, variograma 49.6274); rank 126/369; referência 57.3 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-### E043 — Ensemble de 24 seeds de checkpoint e seleção por val loss (base E036)
-
-**Hipóteses (pré-registradas em `outputs/population_transformer/E043/config.json`, antes dos arquivos finais).** H1: a val loss do treino ordena os checkpoints no leaderboard (escolher a menor entre muitas seeds). H2: a média dos estados E10.5 previstos de muitos checkpoints dá score robusto, ao menos igual ao de uma seed típica.
-
-**Código/estado:** árvore de trabalho sobre `b916e67` (sem commit). Driver `src/scripts/run_e043_multiseed_ensemble.py` (config/train/states/sanity/build/diagnose); função `ensemble_states` em `src/approaches/population_transformer/state_ensemble.py`; teste `tests/test_e043_ensemble.py` (4 passam: identidade com 1 checkpoint, proporções somam 1 e médias aritméticas, determinismo/invariância de ordem, estados idênticos). Mudança default-preservante em `run_e031_selective_activation.py`: `--prediction-npz`, `--dump-prediction`, `--predict-only`.
-
-**Desenho:** treino idêntico ao E040 (`run_e029_grouped_official --models small --model-seed S`, dados/encoder/K-means seed 42) para seeds 46–65; seeds 42–45 reutilizam checkpoints existentes (E035, E040). Estado de entrada (pool E9.5 de 5.000 células) idêntico entre seeds (verificado). Estado bruto previsto de cada seed salvo em npz. Ensemble: média aritmética de `latent_mean` e `latent_dispersion`; proporções médias e renormalizadas; geração como E036 (γ=1, β0,10, 1.500 células, seed 42).
-
-**Sanidade (aprovada):** estado da seed 42 regenera o arquivo E036 bit a bit (SHA `481f0dae…`, erro máx 0) e o da seed 43 regenera `E040/seed43_g1` bit a bit (SHA `9469fb72…`). `E043/sanity.json`.
-
-**Distribuição de val loss (24 seeds, ordenada):**
-
-| posto | seed | época | val loss | train loss |
-|---|---|---|---|---|
-| 1 | 53 | 192 | 0,004718 | 0,007308 |
-| 2 | 43 | 242 | 0,004889 | 0,006566 |
-| 3 | 61 | 238 | 0,005517 | 0,005829 |
-| 4 | 42 | 246 | 0,006130 | 0,006014 |
-| 5 | 58 | 245 | 0,006295 | 0,005820 |
-| 6 | 50 | 248 | 0,006342 | 0,006205 |
-| 7 | 65 | 249 | 0,006491 | 0,005143 |
-| 8 | 47 | 243 | 0,006710 | 0,005588 |
-| 9 | 48 | 243 | 0,006808 | 0,006279 |
-| 10 | 54 | 241 | 0,006825 | 0,006356 |
-| 11 | 46 | 233 | 0,006918 | 0,006614 |
-| 12 | 64 | 247 | 0,007158 | 0,005543 |
-| 13 | 45 | 248 | 0,007368 | 0,005725 |
-| 14 | 56 | 245 | 0,007389 | 0,005316 |
-| 15 | 55 | 246 | 0,007546 | 0,005425 |
-| 16 | 59 | 249 | 0,007585 | 0,006304 |
-| 17 | 49 | 205 | 0,007918 | 0,006692 |
-| 18 | 63 | 246 | 0,008206 | 0,005212 |
-| 19 | 60 | 248 | 0,008675 | 0,006422 |
-| 20 | 52 | 244 | 0,008911 | 0,005991 |
-| 21 | 44 | 246 | 0,009119 | 0,005926 |
-| 22 | 62 | 246 | 0,009502 | 0,005982 |
-| 23 | 57 | 240 | 0,009575 | 0,006081 |
-| 24 | 51 | 234 | 0,010228 | 0,006492 |
-
-Mediana ≈ 0,0070; a menor é a **seed 53 (0,004718, época 192)**, não a 43; a seed 43 é a 2ª. As seeds já pontuadas (42: 51,04; 43: 54,38) ocupam os postos 4 e 2.
-
-**Arquivos E10.5 (1.500×32.285, validados por `validate_task1_output`):**
-
-| arquivo | membros | SHA-256 |
-|---|---|---|
-| F1 `lowest_val` (seed 53) | 53 | 2fad2ed38f56fd8e447c307f2bd39acef4597411e77392ef55717336acb3a7a1 |
-| F2 `ensemble_all` | 24 seeds | c70d8e177c2539470f2b5d6fd6ed1add508858fc289fbef3649611aa3266446d |
-| F3 `ensemble_top5` | 53, 43, 61, 42, 58 | 091c000b2dc803248db1c86d7baf0c534f378115661eeb7ecf99d4d724a6de75 |
-
-Caminhos: `outputs/population_transformer/E043/files/<nome>/e10_5_small_zero_0.1_1500.h5ad`. Como a menor val loss não é a seed 43, F1b não foi necessário.
-
-**Diagnósticos (não são seleção; `E043/diagnostics.json`, `seeds_diagnostics.csv`).**
-(a) Métricas locais veckit: **não pontuadas para as seeds 46–65, por decisão do responsável** (execução interrompida); só há as seeds 42–45 (E040, n=4), logo as correlações locais (ex.: val loss vs MMD ρ=−1,0; vs direção ρ=0,8, p=0,2) não têm poder e não devem ser lidas. (b) Distância ao estado médio das 24 seeds: val loss vs RMS do deslocamento dos centros ρ=0,94 (p≈2e-11, n=24); vs L1 das proporções ρ=−0,13; vs deslocamento médio ponderado ρ=0,25; vs dispersão ρ=−0,09. Ou seja, val loss alta ≈ checkpoint longe do consenso em centros; não em proporções.
-(c) Estatísticas E10.5 (fração de zeros; |Δ| médio do pseudobulk e L1 de proporções de grupo vs E036 / vs seed43): F1 0,742; 0,0073/0,165 e 0,0089/0,227. F2 0,729; 0,0051/0,131 e 0,0081/0,211. F3 0,736; 0,0057/0,139 e 0,0069/0,160 (E036 0,731; seed43 0,731). O ensemble fica mais próximo do E036 que as seeds individuais; F3 é o mais próximo da seed 43.
-
-**Ordem de submissão recomendada:** `seed44_g1`, `seed45_g1` (testam H1 conforme pré-registro do E040: previsão <51), depois F1, F2, F3. Se seeds 44/45 ficarem <51 e F1 (menor val loss) > 54, H1 ganha suporte; F2/F3 testam H2 contra 51,04/54,38.
-
-**Limitações:** val loss vem de uma única subamostra de 256 células E9.5 e de uma transição; a seed 53 parou na época 192 (outro regime); média aritmética de proporções/centros pode borrar grupos; sem avaliação local das seeds 46–65; só 2 pontos de LB para H1 até seed44/45. Custos: treino 20 seeds 448 s (3 em paralelo), estados 386 s, sanidade 92 s, build 120 s; pico ≈3,6 GB RSS; E043 ocupa 3,0 GB (pode-se apagar `train_modelseed*/*.h5ad`). **Status:** aguardando leaderboard.
-
-**Leaderboard E10.5 (2026-10-19, informado pelo responsável).**
-
-| Arquivo | Val loss (posição em 24) | Total | DE | Direção | MMD | Variograma |
-|---|---|---|---|---|---|---|
-| seed43 (E040) | 0,004889 (2ª) | **54,38** | 49,8 | 58,2 | 60,2 | 46,6 |
-| F1 seed53 | 0,004718 (1ª) | 53,4 | 46,3 | 57,2 | 59,2 | 48,5 |
-| F3 ensemble top5 | — | 52,4 | 47,0 | 56,4 | 57,3 | 46,9 |
-| seed42 (E036) | 0,006130 (4ª) | 51,04 | 45,5 | 54,7 | 56,2 | 45,5 |
-| seed45 (E040) | 0,007368 (13ª) | 51,0 | 45,0 | 54,9 | 56,2 | 46,0 |
-| F2 ensemble 24 | — | 50,0 | 44,9 | 53,4 | 54,8 | 45,0 |
-| seed44 (E040) | 0,009119 (21ª) | 49,1 | 44,5 | 52,4 | 53,9 | 43,7 |
-
-**Conclusão.**
-
-- **H1 apoiada.** Nos 5 checkpoints com score, a ordem da val loss quase reproduz a do LB (Spearman 0,90; única inversão é 53↔43, ambos no topo). Previsão pré-registrada no E040: seed44 < 51 confirmada (49,1); seed45 < 51 ficou no limite (51,0, empate com seed42), não estritamente confirmada.
-- **H2 refutada para a média de todas as seeds.** O ensemble de 24 (50,0) fica abaixo da seed típica; o top5 (52,4) fica abaixo das duas melhores seeds isoladas. Média de estados entre checkpoints dilui o deslocamento dos centros (coerente com ρ=0,94 entre val loss e distância ao consenso: seeds boas não são "o consenso").
-- **Decisão.** Regra de seleção de checkpoint: menor val loss entre seeds. Candidatas atuais: seed43 (54,38) e seed53 (53,4). Próximos passos propostos: tornar a val loss menos ruidosa (várias subamostras de validação) antes de ampliar o número de seeds, e testar γ=1,25 nas seeds do topo.
-
-- **LB e043_seed53_g1_beta0.01** (2026-10-21T00:42:53+00:00, submissão `cc86c05ea5274713bf479716f480de12`): status `scored`; total **54.0126** (DE 46.216, direção 56.8009, MMD 59.2491, variograma 52.4184); rank 134/367; referência 56.81 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-- **LB e043_seed53_g1_beta0.01** (2026-10-21 00:42 UTC, submissão `cc86c05ea5274713bf479716f480de12`, anotado manualmente): checkpoint F1 seed53 com β=0,01, γ=1, arquivo `E043/files/F1_seed53_beta0.01/e10_5_small_zero_0.01_1500.h5ad` (SHA-256 `343d4b1a…`). Total **54,01** (DE 46,22, direção 56,80, MMD 59,25, variograma 52,42) vs 53,4 com β=0,1 (+0,6; previsão do NEXT_STEPS ~54,2) e vs 55,21 do seed43 β=0,01 (abaixo).
-
-### E044 — Treino com reamostragem, zero-init e validação multi-subamostra (base E036)
-
-**Hipótese (pré-registrada em `outputs/population_transformer/E044/config.json`, antes do treino).** As seeds divergem porque o modelo é ajustado a uma única amostra fixa (memoriza seu ruído amostral) e a inicialização escolhe a solução. Reamostrar a transição a cada época, partir de copy-last e validar em várias subamostras deveria (a) reduzir a dispersão entre seeds e (b) baixar a val loss rumo ao nível da seed 43. Variante única (as três mudanças juntas, sem ablação, decisão do responsável).
-
-**Código/estado:** árvore de trabalho sobre `b916e67` (sem commit). `src/scripts/run_e044_resampled_training.py` (setup/config/train/evaluate/sanity/build); `tests/test_e044_resampled.py` (6 passam: zero-init dá centro = centro de entrada e não altera os outros parâmetros; pools disjuntos; reamostrador determinístico e restrito ao pool de treino; validação multi-subamostra determinística; `state_from_labels` = `group_state`). Mudança default-preservante: `GroupTransitionTransformer(..., zero_init_center=False)` em `nonlinear_pca.py`.
-
-**Desenho.** Encoder, K-means (K=32), genes e pool-fonte E10.5 (5.000 células E9.5) idênticos ao E036 (verificado: estado de entrada difere de `E043/states/seed42.npz` em ≤1,5e-8). Pools por estágio (`setup_checks.json`): *local_test* = partição 3 do E029/E035 (E8.5 2.048 / E9.5 512); *val* = 2.000 células sorteadas (RNG 2129/2139) entre as que não estão em {treino antigo 1.024, val antiga 256, local_test}; *treino* = todas as demais (E8.5 12.739, E9.5 14.545; inclui as células de treino/val antigas). Cada época: nova subamostra de 1.024 células por estágio (sem reposição; `default_rng(seed+10000)`), `group_state` com o K-means fixo, 1 passo AdamW (lr 1e-3, wd 1e-4, dropout 0,05, arquitetura small), `center_delta` inicializado em zero. Val loss = média de `state_loss` em R=10 pares fixos de subamostras de 256 células (RNG 2044, iguais para todas as seeds); usada para early stopping (250 ép., pac. 25) e ranking. Os 24 checkpoints antigos (E035/E040/E043) foram reavaliados com a mesma métrica (sem retreino). Estados E10.5 antigos reproduzidos a ≤1,5e-4 dos npz do E043. Sanidade: estado da seed 42 antiga regenera o arquivo E036 bit a bit (SHA `481f0dae…`).
-
-**Resultado pré-registrado (250 épocas, paciência 25).** Val loss na mesma métrica de 10 subamostras:
-
-| | média | mediana | sd | mín | IQR |
-|---|---|---|---|---|---|
-| antigos (24 ckpts E043) | 0,002772 | 0,002757 | 0,000161 | 0,002507 | 0,000213 |
-| novos (24, 250/25) | 0,001777 | 0,001870 | 0,000271 | 0,001240 | 0,000319 |
-| novos suplemento (500/100) | 0,000931 | 0,000927 | 0,000020 | 0,000891 | 0,000028 |
-
-Dispersão entre seeds dos estados E10.5 previstos (24 seeds por conjunto):
-
-| | RMS par-a-par dos centros | L1 par-a-par das proporções | dist. média ao consenso (centros RMS / L1 prop.) |
-|---|---|---|---|
-| antigos | 0,525 | 0,152 | 0,363 / 0,105 |
-| novos 250/25 | 0,130 | 0,374 | 0,088 / 0,261 |
-| novos 500/100 | 0,043 | 0,076 | 0,030 / 0,053 |
-
-Consenso antigo vs consenso novo: centros RMS 0,113 (250) / 0,111 (500); L1 prop. 0,237 / 0,142.
-
-**Critérios pré-registrados (todos exigidos):** (1) sd novo < sd antigo: **FALHOU** (2,71e-4 vs 1,61e-4); (2) dispersão par-a-par de centros novo < antigo: atendido (0,130 < 0,525); (3) mediana nova ≤ 0,0055: atendido (0,00187). **Resultado: NÃO atendido.** Causa do (1): bimodalidade — 18 de 24 seeds param na época 18–25 (platô perto de copy-last, paciência 25 se esgota), val ≈ 0,0019; 6 seeds escapam e chegam a 0,0012–0,0014 batendo no teto (best_epoch 248–249). Teto: 6/24 (não "a maioria"), logo a contingência pré-registrada de 500 épocas não foi acionada.
-
-**Suplemento post hoc (NÃO pré-registrado; 500 épocas, paciência 100).** Rodado por ser barato, dado o platô. As 24 seeds batem no teto (best_epoch ≥ 476; ainda melhorando), val 0,00089–0,00097, sd 2,0e-5, dispersão de centros 0,043; os três critérios seriam atendidos (sd 2,0e-5 < 1,6e-4; 0,043 < 0,525; 0,00093 ≤ 0,0055), mas isso é leitura post hoc e o treino não convergiu. Para esse suplemento, proporções passam a concordar mais (L1 0,076 vs 0,152 antigo).
-
-**Antigas seeds sob a nova métrica vs LB.**
-
-| seed | LB | val original (1 subamostra) | val nova (10 subamostras) | posto novo em 24 antigos |
-|---|---|---|---|---|
-| 43 | 54,38 | 0,004889 | 0,002679 | 8 |
-| 53 | 53,4 | 0,004718 | 0,002801 | 16 |
-| 42 | 51,04 | 0,006130 | 0,002545 | 2 |
-| 45 | 51,0 | 0,007368 | 0,002637 | 6 |
-| 44 | 49,1 | 0,009119 | 0,002811 | 17 |
-
-Spearman(LB, −val): 0,90 com a val original → **0,20** com a nova métrica (n=5). A faixa da val loss antiga colapsa (0,0025–0,0030, sd 1,6e-4) sob 10 subamostras: a ordenação antiga, que correlacionava com o LB, não se reproduz — o sinal "val loss ordena o LB" do E043 era, ao menos em parte, específico da subamostra única (ou o LB depende de algo que a val E8.5→E9.5 não mede). Spearman val vs distância ao consenso na nova métrica: antigos 0,56 (era 0,94 com a val original), novos 0,82 (250) / 0,39 (500).
-
-**Arquivos E10.5 (1.500×32.285, γ=1, validados por `validate_task1_output`; critérios gerais: NÃO atendidos para os da execução pré-registrada).**
-
-| arquivo | seed | val nova | SHA-256 | critérios |
-|---|---|---|---|---|
-| N1 `files/N1_seed48/…` | 48 | 0,001240 | 00e313a1774202858f61e9bf77ddb299414c04518b56cce8c223d485e19e6759 | não atendidos |
-| N2 `files/N2_seed63/…` | 63 | 0,001343 | ac7319a108a7a4ce907599983393211bd15df9dc11bd7b10a0eb38589411a398 | não atendidos |
-| S1 `files/N1_seed55_500/…` | 55 | 0,000891 | 82806a7de12bfad63bf9fd1f3d0f8916282a6059c4be3c5730229d4b875c0fb6 | atendidos (post hoc) |
-| S2 `files/N2_seed52_500/…` | 52 | 0,000900 | fd0f2abd63f644f9d4636efb03c3d1e8af6c13ab8a1d450f21b7287e22a9d322 | atendidos (post hoc) |
-
-Caminhos: `outputs/population_transformer/E044/files/<nome>/e10_5_small_zero_0.1_1500.h5ad`; `manifest.json`, `manifest_500.json`.
-
-**Limitações.** Sem ablação (não se sabe qual das três mudanças atua); a val loss mede a transição E8.5→E9.5 e não o E10.5, e a nova métrica não reproduz a ordem do LB nas 5 seeds antigas; early stopping com paciência 25 pára cedo em platô na maioria das seeds; o suplemento 500 não convergiu; o estado de entrada E10.5 (5.000 células) difere em tamanho das entradas de treino (1.024); modelos novos podem estar muito próximos de copy-last + deslocamento médio (consenso novo dista só 0,11 do antigo), o que o LB dirá. Custos: setup 1 min, treino 24 seeds 55 s (250) / ≈4 min (500), pico ≈1,6 GB RSS (cache latentes lidos por coluna dos 512 genes, sem matriz densa completa); E044 ocupa ≈340 MB. **Status:** aguardando leaderboard.
-
-**Leaderboard E10.5 do E044 (2026-10-19, informado pelo responsável).**
-
-| Arquivo | Treino | Val loss (10 subamostras) | Total | DE | Direção | MMD | Variograma |
-|---|---|---|---|---|---|---|---|
-| N1_seed55_500 | 500 ép./pac. 100 | 0,000891 | 47,1 | 42,3 | 52,1 | 49,4 | 43,4 |
-| N2_seed52_500 | 500 ép./pac. 100 | 0,000900 | 48,0 | 44,1 | 52,9 | 50,0 | 43,6 |
-| N1_seed48 | 250 ép./pac. 25 | 0,001240 | 45,0 | 38,6 | 50,1 | 47,0 | 43,3 |
-| *ref.* seed43 (E040) | antigo | 0,002679 | 54,38 | 49,8 | 58,2 | 60,2 | 46,6 |
-| *ref.* E036 (seed42) | antigo | 0,002545 | 51,04 | 45,5 | 54,7 | 56,2 | 45,5 |
-
-**Conclusão.**
-
-- A convergência entre seeds se confirma no LB (seeds 55 e 52 de 500 épocas: 47,1 e 48,0), mas para uma solução **pior** que a média dos checkpoints antigos e que o copy_last.
-- Ajustar melhor a transição E8.5→E9.5 (val loss 3× menor) piora a extrapolação E9.5→E10.5 em todos os componentes. É o mesmo padrão de E028 (mais capacidade piora): o early stopping precoce do treino antigo funcionava como regularização em direção ao copy_last.
-- Junto com a reavaliação das seeds antigas (Spearman val loss × LB caiu de 0,90 para 0,20 com a métrica robusta), isto **invalida a regra "menor val loss" adotada no E043**: nenhuma validação sobre E8.5→E9.5 mede a qualidade da extrapolação para E10.5. O 0,90 anterior é provavelmente acaso de uma subamostra (n=5).
-- **Decisão.** Abandonar o treino reamostrado/longo. Melhor resultado segue seed43 (54,38). O único seletor confiável de checkpoint para E10.5 é o leaderboard (variar parâmetros e escolher pelo score é permitido pelas regras).
-
-### E045 — Loss de direção no espaço gênico (base E036/E043)
-
-**Hipótese (de `docs/NEXT_STEPS.md`).** A `state_loss` mede o deslocamento dos centros no espaço PCA32, onde cada coordenada pesa igual, mas o avaliador trabalha nos genes. Somar um termo de direção nos 32.285 genes deve alinhar os deslocamentos previstos com os genes que realmente mudam e melhorar DE/direção no E10.5. Critério pré-declarado: média do LB das seeds 42, 43, 44, 45, 53 com a loss nova vs. antiga (51,8).
-
-**Implementação (código no estado b916e67 + diff não versionado).**
-
-- `src/approaches/population_transformer/gene_space_loss.py`: `group_pseudobulk_delta` (média de expressão por grupo K-means em E9.5 − em E8.5, só grupos presentes nos dois estágios; sem pareamento celular), `group_weights` (proporção E9.5 dos grupos presentes, renormalizada) e `gene_direction_loss` = Σ_k w_k (1 − cos(Δz_k W, Δg_k)), com W = linhas do decoder linear (`encoder.decoder_[:-1]`, 32 × 32.285; o intercepto cancela no delta; o ReLU do decoder é ignorado).
-- `src/scripts/run_e029_grouped_official.py`: `--gene-direction-weight λ` (padrão 0). Loss de treino = `state_loss + λ·gene`; early stopping/checkpoint continuam usando só a `state_loss` da validação (decisão do responsável em 2026-10-19; a sondagem abaixo usou a soma). Com λ>0 o histórico registra `*_state_loss`, `*_gene_loss` e `validation_total_loss`. Com λ=0 nenhum cálculo novo é executado.
-- Testes: `tests/test_gene_space_loss.py` (4 testes: deltas por grupo e grupos ausentes, pesos, invariância de escala / oposto = 2, grupos com peso 0 ignorados, gradiente finito).
-
-**Sanidade (aprovada).** λ=0, seed de modelo 43: mesma época (242), mesma val loss (0,004889453), state_dict e histórico idênticos ao `E040/train_modelseed43`.
-
-**Sondagem de escala (diagnóstico, não seleção; `outputs/population_transformer/E045/probe/`).**
-
-| Execução | Época | state treino | gene treino | state val | gene val |
-|---|---|---|---|---|---|
-| λ≈0 (1e-9), seed 42, época 0 | 0 | 0,996 | 1,002 | 0,903 | 0,993 |
-| λ≈0 (1e-9), seed 42, fim | 249 | 0,00619 | 0,828 | 0,00630 | 0,835 |
-| λ≈0 (1e-9), seed 43, fim | 249 | 0,00517 | 0,785 | 0,00502 | 0,811 |
-| λ=0,01, seed 42 (checkpoint) | 145 | 0,00872 | 0,706 | 0,00872 | 0,766 |
-| λ=0,1, seed 42 (checkpoint) | 245 | 0,00860 | 0,501 | 0,01131 | 0,743 |
-| λ=1, seed 42 (checkpoint) | 200 | 0,02475 | 0,447 | 0,03045 | 0,731 |
-
-Tetos (`src/scripts/diagnose_e045_gene_ceiling.py`, `probe/ceiling.txt`): delta latente oráculo decodificado 1−cos = 0,445 (treino, 30 grupos, ~30 células/grupo) e 0,654 (validação, 24 grupos, ~7 células/grupo); melhor possível no espaço gerado por W: 0,420 / 0,628; concordância entre metades do treino dos deltas reais 0,766 (ruído amostral alto).
-
-**Leitura.** Os modelos antigos quase não se alinham aos deltas gênicos reais por grupo (cos ≈ 0,17–0,21), embora a loss latente caia 160×. O termo novo tem espaço para melhorar, mas troca por pior ajuste latente; com λ=1 o treino atinge o teto in-sample (sobreajuste ao ruído dos grupos) e a val state sobe 5×. Os dois termos valem ≈1 na inicialização, mas no fim a `state_loss` é ~100× menor que o termo gênico.
-
-**Decisão do responsável (2026-10-19, antes do treino).** λ = 0,01 (regra: razão state/gene no fim do treino antigo da seed 42, 0,0062/0,83 ≈ 0,0075, arredondada); checkpoint pela menor `state_loss` de validação. Pré-registro em `outputs/population_transformer/E045/config.json`.
-
-**Execução.** `uv run python -m src.scripts.run_e045_gene_direction_loss {config,train,build}` (treino 94 s, 3 em paralelo; build 201 s). Geração idêntica ao E043: `run_e031_selective_activation`, β 0,10, γ 1, 1.500 células, pool 5.000, seed de dados/geração 42.
-
-| Seed | Época | state val nova | state val antiga | gene val nova (1−cos) | gene treino nova | Zeros novo / antigo | \|Δpseudobulk\| vs antigo | LB antigo |
+- O proxy não exibe a patologia, então não valida o benefício de A ou B.
+- Os tetos usam o E9.5 (proxy) ou o E10.5 (produção); se o E12.5 real tiver globinas mais altas, A corta demais.
+- A ataca só o sintoma de magnitude.
+- O limiar de 5% e o γ=1 do B são escolhas a priori, sem ajuste.
+
+**Comandos** (sob `systemd-run --user --scope -q -p MemoryMax=20G`):
+```
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E078/check_e075_default --load-checkpoint outputs/population_transformer/E077/e075_small_checkpoint_used.pt   # SHA = E075; .h5ad apagados
+uv run --no-sync python -m src.scripts.run_e078_globin_proxy --output-dir outputs/population_transformer/E078/proxy
+uv run --no-sync python -m src.scripts.score_e105_local --out-dir outputs/population_transformer/E078/scores <run>=outputs/population_transformer/E078/proxy/<run>.h5ad ...
+HOLDOUT_OUT=outputs/population_transformer/E078/holdout PYTHONPATH=src/scripts:src:. uv run --no-sync python outputs/population_transformer/E072/holdout_score.py <run>=<arquivo> ...
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E078/g3_g2_AB --load-checkpoint outputs/population_transformer/E077/e075_small_checkpoint_used.pt --step-gammas 3 2 --clip-gene-max data/E105.h5ad --erythroid-gamma per_step   # e análogos: A = só --clip-gene-max; B = só --erythroid-gamma per_step; *_ids = step1_ids
+uv run --no-sync python -m src.scripts.analyze_e078_production
+```
+
+**Artefatos (git-ignored):** `outputs/population_transformer/E078/` (`proxy/` com 22 `.h5ad` e `report.json`; `scores/`; `holdout/`; 15 pastas `<combo>_<fix>/`; `production_report.json`; `proxy_table.txt`; `production_table.txt`; `logs/`).
+
+**Decisão:** nenhuma; escolha do responsável. A inflação eritroide vem do passo 1 e não do γ dos grupos eritroides, e nenhuma das duas correções a resolve.
+
+## E079 — γ separado em centros/proporções (γ_center × γ_prop) e teto de proporção por grupo (2026-11-10, só inferência)
+
+**Motivação:** `scale_prediction` aplica o mesmo γ aos centros (`latent_mean`) e às log-proporções (nova = origem·(prev/origem)^γ, renormalizada). Com γ>1, grupos sem células de origem (proporção de origem no piso 1e-8) recebem quase toda a massa; o gerador os zera e renormaliza, então a composição usada sai de um resíduo elevado a γ. Aprovado pelo responsável. Sem retreino, submissão ou commit.
+
+**Hipótese:** o γ ajuda pelos centros e é destrutivo nas proporções. Logo, γ_prop=1 e/ou um teto de 0,15–0,20 por grupo (prior do responsável: nenhum grupo real passa de ~15–20%) reduziriam a inflação de sangue do rollout.
+
+**Adendo do responsável (durante a execução):** no E12.5, o critério é a plausibilidade biológica das células, o mais perto possível da estratégia atual. O score do proxy E10.5 é secundário, só como referência de custo. O **scoring do proxy (LB e hold-out) foi cancelado a pedido do responsável** no meio da execução: há LB para 6 dos 16 braços distintos e nenhum hold-out.
+
+**Código (padrão inalterado):**
+- Novo `src/scripts/e079_composition.py`:
+  - `split_scale_prediction(pred, src, γ_center, γ_prop)`: com γ_prop=None, chama `scale_prediction` (bit a bit); senão, centros com γ_center e proporções com γ_prop.
+  - `supported_composition`: zera grupos sem origem e renormaliza, como no gerador; devolve também a massa perdida.
+  - `cap_water_fill`: teto c; o excesso vai proporcionalmente para os grupos não limitados, em iterações. Se (#grupos com massa)·c < 1, é inviável: a função marca `feasible=False` e usa a uniforme.
+  - `top_groups`.
+- `rollout_step` (em `run_e075_rollout_e125.py`) ganhou `prop_gamma=None`, `prop_cap=None` e `composition_diag=False`. O teto é aplicado à composição já zerada e renormalizada, isto é, à que vai para o amostrador.
+- `run_e075_rollout_e125.py` ganhou `--prop-gammas P1 P2`, `--prop-cap C` e `--composition-diag`. O último só acrescenta campos ao `report.json`. O passo in-sample não é afetado.
+- Novos: `run_e079_prop_proxy.py` e `analyze_e079_production.py`.
+
+**Sanidade (SHA-256):**
+- `run_e075_rollout_e125 --load-checkpoint` sem as flags novas: os 3 `.h5ad` são idênticos ao E075 (`db7b407d…`, `ed6ebbf6…`, `2b73bedf…`).
+- `run_e076_gamma_rollout_proxy` padrão: os 8 `.h5ad` são idênticos ao E076.
+- No proxy, os braços same/none dão matriz idêntica ao E076 (passo único, 3/2 e 2/2). Os LB medidos antes do cancelamento: 64,94 (passo único) e 59,01 (3/2); o 2/2 não foi pontuado, mas a matriz é idêntica, logo é 59,25.
+- Na produção, 3/2 same/none e 2/2 same/none (com `--composition-diag`) têm E11.5 e E12.5 com SHA idêntico ao E077 (`16813590…` e `b39f37d3…`).
+
+**Configuração:** `--seed 42`, β=0, `--device auto` (CUDA), pools e seeds do E076/E077. Proxy: checkpoint do 64,94 (`E069/train/ae_p48_h256_e200_s53`). Produção: `E077/e075_small_checkpoint_used.pt` com `--load-checkpoint`, E10.5 real (pool de 16.667) → 5.000 E11.5 → 1.500 E12.5. Grade: γ_prop ∈ {same, 1, 2} × teto ∈ {none, 0,20, 0,15}, aplicada nos dois passos do rollout.
+
+**Composição real (K-means de cada pipeline):**
+- K-means do proxy (E8.5+E9.5):
+  - E8.5: máx 0,094 (treino 1.024) e 0,090 (pool 16.667);
+  - E9.5: máx 0,080 (treino) e 0,074 (pool 5.000);
+  - E10.5 (5.000, seed 2077): máx 0,161; top-3 0,161/0,119/0,115; 1 grupo >0,15 e nenhum >0,20.
+- K-means do E075 (E8.5+E9.5+E10.5):
+  - E8.5 treino: máx 0,178 (top-3 0,178/0,114/0,096);
+  - E9.5 treino: 0,118;
+  - E10.5 (5.000): 0,177 (0,177/0,118/0,102).
+- Grupos com >1% das células / entropia de Shannon: E8.5 19/2,75; E9.5 18/2,95; E10.5 20/2,82.
+- Um teto de 0,20 é compatível com todos os estágios reais. Um teto de 0,15 fica abaixo do maior grupo real do E10.5 em ambos os K-means e do E8.5 no K-means do E075.
+
+**Achado estrutural: o teto quase não morde na composição realizada.** O amostrador (`weighted_population_without_replacement`, `choice` sem reposição) esgota as âncoras de um grupo quando o alvo excede as células disponíveis. Por isso, mesmo com alvo máximo de 0,29–0,92, a fração realizada do maior grupo de âncoras fica em 0,06–0,15 em todos os braços, com ou sem teto. Ao reclassificar as células geradas no K-means, o maior grupo fica em 0,17–0,27 com ou sem teto, porque as células se deslocam no latente. A "massa em grupos sem origem" varia entre 0 e 100% de um braço a outro. Ela vem do piso 1e-8: qualquer grupo vazio na origem com proporção prevista não desprezível absorve toda a massa quando γ_prop>1. Com γ_prop=1, ela fica em 2–15%. Nenhum braço foi inviável para o teto (30–32 grupos com suporte).
+
+### Proxy (checkpoint do 64,94; diagnósticos no E10.5 previsto; sangue = % de células com fração de globinas ≥5% / ≥20% das contagens expm1)
+
+E10.5 real (5.000, seed 2077): sangue 14,7% / 5,2%, dominante 1,8% / 7,2%, 0% acima do máximo (7,84). "Alvo máx" = maior proporção da composição com suporte, antes → depois do teto (último passo). "Âncoras máx" = fração realizada do maior grupo de origem. "Reclass. máx" = maior grupo ao reclassificar as células geradas. "Massa sem origem" = % da massa prevista em grupos sem células de origem (passo 1 / passo 2).
+
+| Braço | Sangue ≥5 / ≥20 % | Alvo máx | Âncoras máx | Reclass. máx | Massa sem origem % | > máx % | Dominante med / p90 % | SHA (8) |
 |---|---|---|---|---|---|---|---|---|
-| 42 | 245 | 0,00697 | 0,00613 | 0,753 | 0,635 | 0,721 / 0,731 | 0,0079 | 51,04 |
-| 43 | 239 | 0,00572 | 0,00489 | 0,755 | 0,664 | 0,726 / 0,731 | 0,0106 | 54,38 |
-| 44 | 243 | 0,00989 | 0,00912 | 0,761 | 0,658 | 0,725 / 0,720 | 0,0079 | 49,1 |
-| 45 | 247 | 0,00829 | 0,00737 | 0,755 | 0,620 | 0,727 / 0,737 | 0,0101 | 51,0 |
-| 53 | 192 | 0,00542 | 0,00472 | 0,763 | 0,656 | 0,729 / 0,742 | 0,0090 | 53,4 |
+| single_g3_same_none | 3,2 / 0,9 | 0,29 → 0,29 | 0,080 | 0,087 | 100 | 5,1 | 2,2 / 14,9 | `640c3582` |
+| single_g3_same_c20 | 3,2 / 0,9 | 0,29 → 0,20 | 0,077 | 0,085 | 100 | 4,8 | 2,1 / 13,9 | `8c0f0b45` |
+| single_g3_same_c15 | 3,2 / 0,9 | 0,29 → 0,15 | 0,078 | 0,088 | 100 | 4,4 | 2,1 / 13,9 | `463d1293` |
+| single_g3_p1_none | 2,1 / 0,6 | 0,05 → 0,05 | 0,065 | 0,100 | 4 | 3,3 | 2,1 / 13,9 | `c6a2930b` |
+| single_g3_p1_c20 | 2,1 / 0,6 | 0,05 → 0,05 | 0,065 | 0,100 | 4 | 3,3 | 2,1 / 13,9 | `c6a2930b` |
+| single_g3_p1_c15 | 2,1 / 0,6 | 0,05 → 0,05 | 0,065 | 0,100 | 4 | 3,3 | 2,1 / 13,9 | `c6a2930b` |
+| single_g3_p2_none | 3,1 / 0,9 | 0,13 → 0,13 | 0,065 | 0,085 | 100 | 4,9 | 2,1 / 16,7 | `b0c3f095` |
+| single_g3_p2_c20 | 3,1 / 0,9 | 0,13 → 0,13 | 0,065 | 0,085 | 100 | 4,9 | 2,1 / 16,7 | `b0c3f095` |
+| single_g3_p2_c15 | 3,1 / 0,9 | 0,13 → 0,13 | 0,065 | 0,085 | 100 | 4,9 | 2,1 / 16,7 | `b0c3f095` |
+| roll_g3_g2_same_none | 5,4 / 0,5 | 0,53 → 0,53 | 0,069 | 0,088 | 0 / 0 | 4,7 | 3,1 / 15,4 | `f94e50bb` |
+| roll_g3_g2_same_c20 | 5,9 / 1,1 | 0,67 → 0,20 | 0,074 | 0,093 | 0 / 0 | 4,8 | 2,9 / 15,8 | `d0750849` |
+| roll_g3_g2_same_c15 | 6,0 / 1,1 | 0,50 → 0,15 | 0,069 | 0,083 | 0 / 0 | 3,9 | 2,9 / 13,2 | `3ce8cecf` |
+| roll_g3_g2_p1_none | 4,5 / 1,5 | 0,05 → 0,05 | 0,066 | 0,082 | 0 / 2 | 3,8 | 2,7 / 14,4 | `0f1f2ddc` |
+| roll_g3_g2_p1_c20 | 4,5 / 1,5 | 0,05 → 0,05 | 0,066 | 0,082 | 0 / 2 | 3,8 | 2,7 / 14,4 | `0f1f2ddc` |
+| roll_g3_g2_p1_c15 | 4,5 / 1,5 | 0,05 → 0,05 | 0,066 | 0,082 | 0 / 2 | 3,8 | 2,7 / 14,4 | `0f1f2ddc` |
+| roll_g3_g2_p2_none | 5,9 / 1,1 | 0,37 → 0,37 | 0,069 | 0,076 | 0 / 100 | 4,0 | 2,9 / 14,8 | `eb1a94b1` |
+| roll_g3_g2_p2_c20 | 4,7 / 0,5 | 0,82 → 0,20 | 0,067 | 0,087 | 0 / 100 | 4,2 | 2,8 / 15,9 | `945e9d1a` |
+| roll_g3_g2_p2_c15 | 6,4 / 1,5 | 0,64 → 0,15 | 0,072 | 0,081 | 0 / 100 | 4,6 | 2,8 / 15,8 | `ab914dc9` |
+| roll_g2_g2_same_none | 4,3 / 0,5 | 0,39 → 0,39 | 0,064 | 0,090 | 0 / 0 | 4,3 | 2,3 / 11,9 | `d7f69516` |
+| roll_g2_g2_same_c20 | 3,8 / 0,9 | 0,41 → 0,20 | 0,068 | 0,093 | 0 / 0 | 4,1 | 2,3 / 13,0 | `f7fd66e9` |
+| roll_g2_g2_same_c15 | 4,3 / 1,0 | 0,09 → 0,09 | 0,063 | 0,085 | 0 / 100 | 4,1 | 2,3 / 12,3 | `b36e8949` |
+| roll_g2_g2_p1_none | 3,7 / 0,9 | 0,05 → 0,05 | 0,062 | 0,093 | 0 / 2 | 3,1 | 2,1 / 10,9 | `96feff00` |
+| roll_g2_g2_p1_c20 | 3,7 / 0,9 | 0,05 → 0,05 | 0,062 | 0,093 | 0 / 2 | 3,1 | 2,1 / 10,9 | `96feff00` |
+| roll_g2_g2_p1_c15 | 3,7 / 0,9 | 0,05 → 0,05 | 0,062 | 0,093 | 0 / 2 | 3,1 | 2,1 / 10,9 | `96feff00` |
+| roll_g2_g2_p2_none | 4,3 / 0,5 | 0,39 → 0,39 | 0,064 | 0,090 | 0 / 0 | 4,3 | 2,3 / 11,9 | `d7f69516` |
+| roll_g2_g2_p2_c20 | 3,8 / 0,9 | 0,41 → 0,20 | 0,068 | 0,093 | 0 / 0 | 4,1 | 2,3 / 13,0 | `f7fd66e9` |
+| roll_g2_g2_p2_c15 | 4,3 / 1,0 | 0,09 → 0,09 | 0,063 | 0,085 | 0 / 100 | 4,1 | 2,3 / 12,3 | `b36e8949` |
 
-Referência antiga de gene val (sondagem λ≈0): seed 42 0,835, seed 43 0,811. A `state_loss` de validação piora 11–17% em todas as seeds; o 1−cos gênico de validação cai ~0,06–0,08. A ordem das seeds pela state val se mantém (53 < 43 < 42 < 45 < 44).
+LB parcial, antes do cancelamento (DE/Dir/MMD/Vario; sem hold-out): passo único same/none **64,94** (52,9/63,8/75,7/65,3); same/c20 64,78 (52,0/63,6/75,5/66,1); same/c15 64,27 (52,0/63,7/74,1/65,7); γ_prop=1 62,62 (51,4/60,9/72,4/64,2); γ_prop=2 64,71 (52,2/63,2/74,3/67,9); 3/2 same/none **59,01** (48,9/57,0/66,6/62,9). Os demais braços não foram pontuados. Braços com o mesmo SHA são idênticos: com γ_prop=1 o teto não atua (alvo máx ≤0,06), e em 2/2 γ_prop=2 = same.
 
-Arquivos (contrato Task 1 aprovado: 1.500 × 32.285, float32, finitos, ≥ 0): `outputs/population_transformer/E045/files/seed{42,43,44,45,53}/e10_5_small_zero_0.1_1500.h5ad`; SHA-256 em `E045/manifest.json`.
+**Leitura do proxy:** γ_prop=1 custa 2,3 pontos no passo único, quase todo o custo em DE direction e MMD. O teto custa 0,2–0,7. No proxy, o sangue continua subestimado (2–6% contra 14,7% real) em todos os braços.
 
-**Métricas locais (diagnóstico, não seleção; E039: não preveem o LB).** veckit T1, seed 0, 512 células, E8.5→E9.5 com referência/alvo do E035 (`run_e045_gene_direction_loss local`, `E045/diagnostics_local.json`). Antigas das seeds 42–45 vêm de `E040/diagnostics_local.json`; a seed 53 antiga foi pontuada agora pela primeira vez (`E045/local/old_seed53`).
+### Produção E12.5 (checkpoint do E075; E10.5 real → E11.5 → E12.5)
 
-| Métrica (média de 5 seeds) | Antiga | Nova | Seeds em que melhora |
+**Validação:** os 18 E12.5 têm 1.500 × 32.285, float32, finitos, não negativos, ordem de genes oficial e contagem dentro do T1:test (638–5.118). Os E11.5 têm 5.000 células. Os SHA-256 dos E11.5 estão em `E079/production_report.json`.
+
+Referências (5.000 células, seed 2077): sangue ≥5% / ≥20% no E8.5 = 0,7 / 0,0; no E9.5 = 0,9 / 0,02; no E10.5 = 14,7 / 5,2. "> máx" = % de células com algum gene acima de 7,84. "Alvo máx" = passo 2. "K-means reclass." = maior grupo das células geradas no K-means do E075 (E10.5 real 0,177). "L1 linhagens" = distância L1 (em pontos percentuais) do vetor de linhagens ao E10.5 real; só descreve a mudança, **não é alvo**.
+
+| Braço | E11.5 sangue ≥5/≥20 % | E12.5 sangue ≥5/≥20 % | E12.5 dominante med/p90 % | E12.5 > máx % | Passo 2: alvo máx antes→depois do teto | Âncoras máx (realizado) | K-means reclass. máx E11.5/E12.5 | Grupos >1% / entropia E12.5 | L1 linhagens E11.5/E12.5 | SHA-256 E12.5 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| g2_g2_p1_c15 | 38,3/12,0 | 63,7/41,4 | 12,5/64,3 | 33,1 | 0.06→0.06 | 0.097 | 0.243/0.216 | 16 / 2.63 | 37,9/77,0 | `bcbf947db2b0df798ba3e0a020e470a3d008aee1a3517e6e85c7ff19f182011c` |
+| g2_g2_p1_c20 | 38,3/12,0 | 63,7/41,4 | 12,5/64,3 | 33,1 | 0.06→0.06 | 0.097 | 0.243/0.216 | 16 / 2.63 | 37,9/77,0 | `dc7301ca54a9342d5b342fea2fec70279c862b4c59bb9f9944370172ce33f15c` |
+| g2_g2_p1_none | 38,3/12,0 | 63,7/41,4 | 12,5/64,3 | 33,1 | 0.06→0.06 | 0.097 | 0.243/0.216 | 16 / 2.63 | 37,9/77,0 | `15dbdfc5507cb5fcdd32c4b124554b199d97d743da8b23d12b96852ee46e5c28` |
+| g2_g2_p2_c15 | 34,9/7,6 | 64,1/40,7 | 11,3/64,2 | 32,5 | 0.35→0.15 | 0.089 | 0.243/0.213 | 17 / 2.70 | 36,1/75,6 | `a28d571b0f546cf6064f4671e729461b7930887a8626393aa811af3110ddc03c` |
+| g2_g2_p2_c20 | 35,7/7,8 | 66,2/42,5 | 12,4/64,8 | 33,1 | 0.21→0.20 | 0.097 | 0.245/0.229 | 17 / 2.65 | 36,2/79,0 | `9ed7ccc9d52a9287e1fb8b506fc9583c2e181dfc80615f1d80e4e8494b97d3d6` |
+| g2_g2_p2_none | 35,0/7,9 | 63,8/42,9 | 12,5/67,3 | 33,8 | 0.35→0.35 | 0.094 | 0.243/0.235 | 16 / 2.64 | 34,9/79,7 | `90ee0d9707fe41718425780a4a852f4145a4c1cd21244117d28846f6564cc3b6` |
+| g2_g2_same_c15 | 34,9/7,6 | 64,1/40,7 | 11,3/64,2 | 32,5 | 0.35→0.15 | 0.089 | 0.243/0.213 | 17 / 2.70 | 36,1/75,6 | `7ec31cc5ecb687ebda59543f8ff15d497469ca13413820936365956da40b7eaa` |
+| g2_g2_same_c20 | 35,7/7,8 | 66,2/42,5 | 12,4/64,8 | 33,1 | 0.21→0.20 | 0.097 | 0.245/0.229 | 17 / 2.65 | 36,2/79,0 | `4503b3ba2f1172ea8014b4520b76af83e10169382ddb819a6c66d0bead831d6d` |
+| g2_g2_same_none | 35,0/7,9 | 63,8/42,9 | 12,5/67,3 | 33,8 | 0.35→0.35 | 0.094 | 0.243/0.235 | 16 / 2.64 | 34,9/79,7 | `b39f37d3ebd99640094a56a99c1689b712d92aaf3c243e89b54b2a86249de6f8` |
+| g3_g2_p1_c15 | 57,4/32,9 | 63,4/38,4 | 15,5/62,9 | 36,9 | 0.08→0.08 | 0.125 | 0.256/0.189 | 15 / 2.58 | 68,6/84,9 | `67dd44444124879e1f71daae92bc1a26bdf156b0068d6c18c6dd6d7b49c36c28` |
+| g3_g2_p1_c20 | 57,4/32,9 | 63,4/38,4 | 15,5/62,9 | 36,9 | 0.08→0.08 | 0.125 | 0.256/0.189 | 15 / 2.58 | 68,6/84,9 | `3e43f6775a5e63b9dac5e05f2ecc78d69b4eef58c79dabf2b8b7a26c4c40cb5f` |
+| g3_g2_p1_none | 57,4/32,9 | 63,4/38,4 | 15,5/62,9 | 36,9 | 0.08→0.08 | 0.125 | 0.256/0.189 | 15 / 2.58 | 68,6/84,9 | `56d366fe77dd81a405949be6b5401b0f2974f898c9d976b563178e59deb88bcd` |
+| g3_g2_p2_c15 | 56,5/28,0 | 61,0/37,5 | 14,4/65,1 | 34,3 | 0.35→0.15 | 0.139 | 0.265/0.206 | 16 / 2.60 | 62,7/82,1 | `08facdba6d1bac116e940a3efe8db28515396dab187753398d8c53f06bb3cff0` |
+| g3_g2_p2_c20 | 57,7/30,2 | 57,1/34,9 | 14,0/64,9 | 30,9 | 0.33→0.20 | 0.145 | 0.257/0.171 | 15 / 2.63 | 65,8/80,9 | `83828053385e2a37df807bbaf5ba0b9aabe96c29fdd343670666165578ebe5d2` |
+| g3_g2_p2_none | 56,8/28,5 | 56,9/35,6 | 15,2/58,0 | 34,1 | 0.33→0.33 | 0.147 | 0.264/0.187 | 15 / 2.58 | 62,0/84,4 | `74d604afdc64e9af5003f74958d04176fe54f314417a09a275920ed3b9a407a8` |
+| g3_g2_same_c15 | 57,2/29,5 | 61,5/38,3 | 15,5/66,2 | 33,2 | 0.35→0.15 | 0.133 | 0.266/0.191 | 15 / 2.61 | 63,9/77,7 | `0b3c744c2b55db7a7904c211aaa1a6567aeb6968b10ab67c1eb26fcbbb4ba648` |
+| g3_g2_same_c20 | 57,9/30,6 | 59,3/37,5 | 15,0/67,2 | 35,3 | 0.26→0.20 | 0.131 | 0.262/0.197 | 15 / 2.64 | 65,8/79,2 | `e9ce9efc1c78987f6abd6286e84b5ea823f4dc29a502dc77b1c44809bc53197f` |
+| g3_g2_same_none | 56,8/28,5 | 64,3/39,1 | 14,4/66,3 | 34,0 | 0.34→0.34 | 0.133 | 0.269/0.211 | 15 / 2.61 | 61,9/78,9 | `16813590c0f6c7aa245230c551592996eaa1da8c61b5b10f6febd92404e68a8b` |
+
+**Composição por marcadores (adendo do responsável).** Para cada linhagem, o limiar é fixo: o p90 da fração de contagens expm1 dos marcadores no E10.5 real (5.000 células, seed 2077), definido antes de olhar as previsões. A tabela mostra o % de células com fração **acima** do limiar. Todos os marcadores pedidos existem no painel. Para endoderme/fígado, o p90 é 0 (mais de 90% das células reais têm zero), então o critério vira "fração > 0" e o E10.5 real dá 5,5%, não 10%. Os limiares neural, epitélio e endotélio são muito baixos (≈1e-4 a 1e-3), então esses % medem presença mais que alta expressão. L1 ao E10.5 real: E8.5 60,9; E9.5 58,6.
+
+| Linhagem (limiar p90 E10.5) | E8.5 | E9.5 | E10.5 | E11.5 3/2 same | E12.5 3/2 same | E11.5 2/2 same | E12.5 2/2 same | E12.5 3/2 p1 | E12.5 2/2 p1 |
+|---|---|---|---|---|---|---|---|---|---|
+| blood (0.14828) | 0,0 | 0,1 | 10,0 | 34,7 | 44,4 | 12,3 | 47,4 | 43,1 | 45,5 |
+| neural (0.00014) | 10,4 | 7,0 | 10,0 | 9,7 | 11,5 | 11,3 | 11,3 | 5,1 | 7,3 |
+| mesenchyme (0.00202) | 2,5 | 3,1 | 10,0 | 27,9 | 37,5 | 26,3 | 30,9 | 42,6 | 34,8 |
+| cardiac_muscle (0.00799) | 20,3 | 23,8 | 10,0 | 18,4 | 9,3 | 18,9 | 15,1 | 9,8 | 12,4 |
+| endoderm_liver (0.00000) | 9,0 | 16,4 | 5,5 | 7,6 | 10,2 | 6,6 | 7,2 | 7,1 | 6,4 |
+| endothelium (0.00107) | 5,7 | 6,5 | 10,0 | 11,2 | 10,3 | 11,6 | 5,7 | 7,1 | 8,4 |
+| epithelium_ectoderm (0.00053) | 34,9 | 20,6 | 10,0 | 2,7 | 0,3 | 6,7 | 1,0 | 0,3 | 0,9 |
+
+**Leitura da produção:**
+- **A hipótese não se confirma para o sangue.** γ_prop e o teto quase não mudam o sangue no E12.5: 57–66% (≥5%) e 35–43% (≥20%) em todos os braços, contra 14,7% / 5,2% no E10.5 real.
+- γ_prop=1 **não reduz** o sangue no E11.5: 57,4 contra 56,8 em 3/2, e 38,3 contra 35,0 em 2/2. Com γ_center=3 e γ_prop=1, o ≥20% sobe de 28,5 para 32,9.
+- O teto no alvo (0,92 → 0,15) não muda a composição realizada (âncoras máx 0,09–0,15), pelo esgotamento de âncoras descrito acima.
+- No K-means do E075, a composição das células geradas é razoavelmente equilibrada: maior grupo 0,17–0,24 no E12.5 e 0,24–0,27 no E11.5, contra 0,18 no E10.5 real. A diversidade cai pouco: 15–17 grupos >1% e entropia 2,58–2,70 no E12.5, contra 20 e 2,82 no real.
+- **Achado-chave (medido pelo coordenador):** o sinal de sangue vem de um aumento amplo de globinas em **todas** as células, via deslocamento dos centros, e não da composição de grupos. Mediana por célula da fração de globinas: E9.5 real 0,007%; E10.5 real 0,30%; E10.5 previsto (64,94) 0,005%; E11.5 previsto (2/2, γ_prop 1) 2,9%; E12.5 previsto 10,9%.
+- O E10.5 real já tem uma elevação ampla e baixa de globinas: 95% das células têm globina > 0, provavelmente RNA de hemoglobina ambiente. O modelo aprende "todo grupo ganha globina" na transição E9.5→E10.5 e a composta no rollout.
+- Composição por marcadores no E12.5: excesso de sangue (≈43–47% acima do p90 contra 10%) e de mesênquima (≈31–45% contra 10%); epitélio/ectoderme quase some (0,3–1,8% contra 10%; E8.5/E9.5 têm 35%/21%). L1 ao E10.5 real: 76–85 no E12.5 e 35–69 no E11.5, maior que a distância E8.5/E9.5 → E10.5 (≈59–61). Os braços diferem pouco entre si.
+
+**Limitações:**
+- Proxy com um checkpoint e uma seed. O scoring foi cancelado: 6 de 16 braços com LB e nenhum hold-out.
+- Os limiares p90 por linhagem fazem o E10.5 real valer 10% por construção. Limiares ≈1e-4 medem presença.
+- Os achados sobre a mediana de globinas foram medidos pelo coordenador, não por este script.
+- Não há verdade para E11.5/E12.5.
+
+**Comandos** (sob `systemd-run --user --scope -q -p MemoryMax=20G`):
+```
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E079/check_e075_default --load-checkpoint outputs/population_transformer/E077/e075_small_checkpoint_used.pt   # SHA = E075; .h5ad apagados
+uv run --no-sync python -m src.scripts.run_e076_gamma_rollout_proxy --output-dir outputs/population_transformer/E079/check_e076_default   # SHA = E076; .h5ad apagados
+uv run --no-sync python -m src.scripts.run_e079_prop_proxy --output-dir outputs/population_transformer/E079/proxy
+uv run --no-sync python -m src.scripts.score_e105_local --out-dir outputs/population_transformer/E079/scores <braço>=outputs/population_transformer/E079/proxy/<braço>.h5ad ...   # interrompido a pedido (6/16)
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E079/prod_g3_g2_p1_c20 --load-checkpoint outputs/population_transformer/E077/e075_small_checkpoint_used.pt --step-gammas 3 2 --device auto --composition-diag --prop-gammas 1 1 --prop-cap 0.20   # análogos para os 18 braços; same = sem --prop-gammas; none = sem --prop-cap
+uv run --no-sync python -m src.scripts.analyze_e079_production
+```
+
+**Artefatos (git-ignored):** `outputs/population_transformer/E079/`:
+- `proxy/`: 27 `.h5ad`, `report.json` e `config.json`;
+- `scores/`: 6 JSON (parcial);
+- `prod_g{3,2}_g2_{same,p1,p2}_{none,c20,c15}/`: E11.5 e E12.5, `report.json`, `config.json` (in-sample apagado);
+- `production_report.json`;
+- `check_e075_default/`, `check_e076_default/` (só JSON);
+- `logs/`.
+
+**Decisão:** nenhuma; a escolha é do responsável. γ_prop e o teto não corrigem a inflação de sangue, porque ela vem dos centros e não da composição.
+
+## E080 — γ_center=1 com γ_prop=1,5 no rollout E12.5 (2026-11-10, só inferência)
+
+**Hipótese:** γ_center=1 remove a deriva cumulativa de globinas/mesênquima causada pela amplificação do deslocamento dos centros, e γ_prop=1,5 preserva parte do ganho de composição.
+
+**Critérios declarados antes de rodar:** sangue no E12.5 mais perto de uma faixa plausível (E10.5 real: 14,7% com globina ≥5%, 5,2% ≥20%); grupo máximo ≤~0,20; diversidade perto de 20 grupos >1% (E10.5 real: 20 grupos, máx. 0,177, entropia 2,82). Sem score E10.5, sem treino e sem submissão.
+
+**Código/estado:** branch `togs` sobre `c9f5f11`, com mudanças não commitadas. `analyze_e079_production.py` foi estendido de forma retrocompatível. Agora aceita um diretório de experimento e braços extras como argumentos, e registra `median_cell_globin_share_pct`. O padrão sem argumentos é o E079.
+
+**Configuração:** checkpoint `outputs/population_transformer/E077/e075_small_checkpoint_used.pt`; `--device auto` (CUDA); seeds padrão (seed 42, model_seed 53, iguais ao E079); `--composition-diag`; sem teto.
+Braços: `prod_g1_g1_p15_none` (principal, γ_center 1/1, γ_prop 1,5/1,5); `prod_g15_g15_p15_none` (1,5/1,5 nos dois); `prod_g1_g1_p1_none` (1/1 nos dois); referência `E079/prod_g3_g2_same_none` (3/2, reaproveitada sem regenerar).
+
+**Resultados** (`outputs/population_transformer/E080/comparison.md`; linhagens = % de células acima do p90 do E10.5 real, em que o E10.5 real dá ≈10% por construção):
+
+| braço | estágio | sangue≥5% | sangue≥20% | mediana glob% | máx grupo | grupos>1% | entropia | top gene mediana% | %>max real | blood | neural | mesenchyme | cardiac_muscle | endoderm_liver | endothelium | epithelium_ectoderm | L1 vs E10.5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| prod_g15_g15_p15_none | E11.5 | 20.4 | 4.5 | 1.61 | 0.203 | 21 | 2.89 | 2.50 | 3.3 | 6.0 | 11.7 | 25.3 | 16.7 | 6.6 | 11.9 | 8.0 | 32.7 |
+| prod_g15_g15_p15_none | E12.5 | 54.2 | 30.1 | 6.31 | 0.160 | 19 | 2.82 | 6.05 | 20.7 | 34.5 | 10.5 | 31.9 | 15.7 | 8.7 | 10.3 | 3.1 | 63.0 |
+| prod_g1_g1_p15_none | E11.5 | 9.1 | 3.5 | 0.91 | 0.165 | 25 | 3.03 | 2.10 | 2.4 | 3.8 | 11.6 | 21.1 | 17.1 | 6.7 | 12.2 | 9.4 | 30.0 |
+| prod_g1_g1_p15_none | E12.5 | 35.6 | 10.1 | 2.63 | 0.201 | 22 | 2.98 | 3.22 | 5.3 | 13.7 | 11.8 | 26.0 | 15.5 | 7.5 | 8.9 | 5.3 | 34.9 |
+| prod_g1_g1_p1_none | E11.5 | 11.3 | 6.3 | 0.96 | 0.175 | 25 | 2.98 | 2.12 | 5.0 | 6.6 | 10.8 | 22.5 | 15.6 | 6.2 | 11.3 | 9.1 | 25.3 |
+| prod_g1_g1_p1_none | E12.5 | 35.6 | 9.9 | 2.64 | 0.191 | 23 | 2.95 | 3.18 | 5.6 | 13.9 | 11.0 | 30.5 | 14.5 | 6.4 | 10.1 | 6.4 | 34.5 |
+| prod_g3_g2_same_none | E11.5 | 56.8 | 28.5 | 6.91 | 0.269 | 17 | 2.41 | 6.29 | 16.2 | 34.7 | 9.7 | 27.9 | 18.4 | 7.6 | 11.2 | 2.7 | 61.9 |
+| prod_g3_g2_same_none | E12.5 | 64.3 | 39.1 | 10.83 | 0.211 | 15 | 2.61 | 14.40 | 34.0 | 44.4 | 11.5 | 37.5 | 9.3 | 10.2 | 10.3 | 0.3 | 78.9 |
+
+**Validação estrutural do E12.5:** os 4 arquivos têm 1500×32285, float32, valores finitos e não negativos, e a ordem oficial de genes.
+SHA-256:
+- principal: `282384fc63a99cad0d2c89a9dd06a1c821c6b1aad87c5ae6cfc3d548d99cd0a6`;
+- 1,5/1,5: `91bd85d5a7f45efdaeeccbe593528b1a4f0516971104aec0a9204e40d1ae9e5e`;
+- 1/1: `01cf6d9905685b41c55e0b169a099f6aaf2b0e19f726ac36fd0533cafeade8fb`;
+- referência 3/2: `16813590c0f6c7aa245230c551592996eaa1da8c61b5b10f6febd92404e68a8b`.
+
+**Leitura em relação aos critérios:**
+- **Sangue:** γ_center=1 reduz o sangue no E12.5 de 64%/39% (≥5%/≥20%, braço 3/2) para 36%/10%. A faixa de linhagem "blood" cai de 44% para 14%. Ainda fica acima do E10.5 real, como seria de esperar no E12.5, mas muito mais perto. O braço 1,5/1,5 fica no meio (54%/30%).
+- **Grupo máximo:** 0,201 (principal), 0,191 (1/1), 0,160 (1,5/1,5) e 0,211 (3/2). Os três novos braços ficam no limite ≤~0,20 ou abaixo dele.
+- **Diversidade:** 22, 23 e 19 grupos contra 15 na referência.
+- **Gene dominante e genes acima do máximo real:** a mediana do gene dominante cai de 14,4% para cerca de 3,2%, e as células com algum gene acima do máximo real caem de 34% para cerca de 5%.
+- **γ_prop:** entre 1,5 e 1 com γ_center=1, as diferenças são pequenas (máx. 0,201 vs 0,191; mesênquima 26% vs 30,5%). O ganho de composição de γ_prop=1,5 é marginal nessas métricas.
+
+**Comandos:**
+```
+uv run --no-sync python -m src.scripts.run_e075_rollout_e125 --output-dir outputs/population_transformer/E080/prod_g1_g1_p15_none --load-checkpoint outputs/population_transformer/E077/e075_small_checkpoint_used.pt --device auto --composition-diag --step-gammas 1 1 --prop-gammas 1.5 1.5   # análogos: g15_g15_p15 (--step-gammas 1.5 1.5 --prop-gammas 1.5 1.5), g1_g1_p1 (--step-gammas 1 1 --prop-gammas 1 1)
+uv run --no-sync python -m src.scripts.analyze_e079_production E080 E079/prod_g3_g2_same_none
+```
+
+**Artefatos (git-ignored):** `outputs/population_transformer/E080/`:
+- `prod_*/`: E11.5, E12.5, `report.json` e `config.json`;
+- `production_report.json`;
+- `comparison.md`;
+- `logs/`.
+
+**Incidente:** uma chamada `analyze_e079_production.py --help` (antes da extensão) executou a análise padrão e regravou `E079/production_report.json`. A análise é determinística sobre os mesmos arquivos, então o conteúdo deve ser equivalente.
+
+**Decisão:** nenhuma; a escolha da submissão é do responsável.
+
+**Submissão oficial E12.5 (1ª de 2; informada pelo responsável em 2026-11-10):** arquivo `outputs/population_transformer/E080/prod_g1_g1_p15_none/e12_5_rollout_small_zero_0_1500.h5ad` (braço principal, γ_center 1/1, γ_prop 1,5/1,5; SHA-256 `282384fc…d0a6`, conferido no disco). **LB T1:test: 68,93** — DE 65,8 / direção 73,5 / MMD 68,0 / variograma 68,5 (soma ponderada 0,25/0,25/0,30/0,20 = 68,925). Para referência, o melhor E10.5 local (passo único, γ3) é 64,94 = 52,9/63,8/75,7/65,3; os componentes **não são diretamente comparáveis** entre painéis, porque o skill usa âncoras próprias de cada painel. Não há outro braço E12.5 submetido, então o efeito de γ no E12.5 não é identificável a partir deste resultado. Resta **1 submissão oficial**.
+
+## E081 — Proxy de 2 passos no regime de produção em 11 seeds de modelo (2026-11-10, só inferência)
+
+**Motivação:** as comparações de γ e a escolha da seed 53 vinham de uma seed só e do passo único com γ3, que não é o regime em que o E12.5 é gerado. Aprovado pelo responsável ("pode tentar").
+
+**Hipóteses (declaradas antes de rodar):** (1) γ move sobretudo MMD/variograma e pouco DE/direção; (2) a ordem das seeds no passo único pode não se manter em 2 passos; (3) medir o ruído de seed por componente no regime de produção, para servir de limiar às próximas candidatas.
+
+**Regra de decisão para candidatas futuras (pareada por seed contra `prod`):** DE + direção sobem mais que 2 erros-padrão da diferença pareada; MMD não cai mais que 2 pontos (limite sugerido pelo agente, não fixado pelo responsável); sangue/maior grupo/gene dominante não pioram; sinal repetido no hold-out.
+
+**Estado do código:** branch `togs` sobre `c9f5f11`, com mudanças não commitadas; novos `src/scripts/run_e081_seed_proxy.py` e `src/scripts/analyze_e081_seed_proxy.py` (reusam `build_original_pipeline` do E076, `rollout_step` do E075, diagnósticos do E078/E079).
+
+**Configuração:** checkpoints `ae_p48_h256_e200_s{42,43,53}` (E069) e `s{44–51}` (E073), todos treinados só em E8.5→E9.5 com `--seed 42` (encoder/K-means idênticos; só `--model-seed` muda). `--seed 42`, β=0, CUDA, 1.500 células. Braços por seed: `prod` (E8.5 real → E9.5 previsto 5.000 → E10.5; γ_center 1/1, γ_prop 1,5/1,5, regime do arquivo submetido no E080); `g2` (rollout γ 2/2); `single` (E9.5 real → E10.5, γ3). Avaliação: `score_e105_local` e hold-out do E072 (3 folds).
+
+**Sanidade:** na seed 53, `single` e `g2` são bit a bit idênticos a `E076/run/ref_single_g3` e `roll_g2_g2` (64,94 e 59,25 reproduzidos). Os 33 arquivos passam `validate_task1_output`.
+
+**Resultados** (`outputs/population_transformer/E081/summary.md`; média ± dp entre 11 seeds, LB local; hold-out entre parênteses no total):
+
+| braço | DE | Dir | MMD | Vario | Total |
+|---|---|---|---|---|---|
+| single | 49,57 ± 2,44 | 58,64 ± 3,11 | 68,85 ± 5,11 | 63,87 ± 3,34 | 60,48 ± 3,45 (60,03) |
+| g2 | 48,09 ± 1,85 | 54,68 ± 1,76 | 64,65 ± 3,37 | 60,86 ± 2,04 | 57,26 ± 2,12 (57,43) |
+| prod | 45,77 ± 1,94 | 53,45 ± 1,91 | 54,81 ± 2,16 | 51,65 ± 1,87 | 51,58 ± 1,90 (51,91) |
+
+Diferença pareada `prod − g2` (média ± erro-padrão): DE −2,32 ± 0,42; direção −1,23 ± 0,30; MMD −9,85 ± 0,61; variograma −9,21 ± 0,38; total −5,68 ± 0,34 (hold-out −5,52). Spearman entre seeds, passo único × `prod`: total 0,98; DE 0,96; direção 0,98; MMD 0,96; variograma 0,65. Spearman LB × hold-out (total, `prod`): 1,00. Seed 53 é a melhor nos braços `single` (64,94) e `prod` (55,14); em `g2` a melhor é a 47 (60,96). Sangue ≥5% no E10.5 previsto: 0,4–4,3% em todos os braços (E10.5 real 14,7%), ou seja, o proxy segue sem exibir a inflação de sangue.
+
+**Conclusão:** (1) confirmada com n=11: baixar γ de 2/2 para o regime de produção custa ~10 pontos de MMD e ~9 de variograma e só ~1–2 de DE/direção, e **não** eleva DE/direção; o ganho de DE/direção visto no E12.5 oficial não é explicado por γ. (2) refutada: a ordem das seeds do passo único se mantém em 2 passos; a escolha da seed 53 continua válida. (3) ruído de seed no regime de produção ≈ 1,9 ponto (dp) em cada componente e no total; erro-padrão de diferenças pareadas ≈ 0,3–0,6.
+
+**Limitações:** o nível absoluto do proxy em `prod` (51,6, perto do copy_last = 50) não prevê o nível do E12.5 oficial (68,93 com a mesma receita): os painéis têm âncoras próprias e o modelo de produção viu duas transições. O proxy não reproduz a inflação de sangue, que foi o motivo de baixar γ_center. Seleção ainda sobre o E10.5.
+
+**Comandos** (sob `systemd-run --user --scope -q -p MemoryMax=20G`):
+```
+uv run --no-sync python -m src.scripts.run_e081_seed_proxy --output-dir outputs/population_transformer/E081/run
+uv run --no-sync python -m src.scripts.score_e105_local --out-dir outputs/population_transformer/E081/scores <nome>=<E081/run/*.h5ad> ...
+HOLDOUT_OUT=outputs/population_transformer/E081/holdout PYTHONPATH=src/scripts:src:. uv run --no-sync python outputs/population_transformer/E072/holdout_score.py <nome>=<arquivo> ...
+uv run --no-sync python -m src.scripts.analyze_e081_seed_proxy
+```
+
+**Artefatos (git-ignored):** `outputs/population_transformer/E081/` (`run/` com 33 `.h5ad`, `report.json`, `config.json`; `scores/`; `holdout/`; `summary.md`; `logs/`).
+
+**Decisão:** nenhuma submissão. A bancada (`prod` em 11 seeds) fica como referência pareada para as próximas candidatas; próximos passos dependem do responsável.
+
+## E082 — Ensemble de seeds de modelo na bancada do E081 (2026-11-10, só inferência)
+
+**Hipótese:** a média das saídas de vários Transformers (mesma configuração, seeds diferentes) cancela ruído de sinal e eleva DE/direção no regime de produção, com custo de MMD ≤ 2 pontos (regra do E081). Aprovado pelo responsável.
+
+**Estado do código:** branch `togs` sobre `c9f5f11`, mudanças não commitadas; novo `src/scripts/run_e082_ensemble_proxy.py` (classe `Ensemble`: média aritmética de proporção, centros e dispersões antes de γ; `rollout_step` inalterado).
+
+**Configuração:** checkpoints, pipeline, seeds e braços do E081 (`prod`, `g2`, `single`). Conjuntos: `all` (11 seeds); `top5` (53, 47, 44, 48, 42 = 5 melhores no passo único do E081, **seleção no alvo E10.5**); `rest6` (43, 45, 46, 49, 50, 51). `--seed 42`, β=0, CUDA.
+
+**Sanidade:** conjunto de 1 seed (53) reproduz os três arquivos do E081 bit a bit.
+
+**Resultados** (LB local; DE/Dir/MMD/Vario/total; hold-out do total):
+
+| conjunto | single | g2 | prod |
 |---|---|---|---|
-| de_score ↑ | 0,4194 | 0,4387 | 3/5 |
-| de_direction ↑ | 0,4158 | 0,4095 | 3/5 |
-| mmd_u ↓ | 0,0191 | 0,0191 | 3/5 |
-| energy_distance ↓ | 0,2748 | 0,4345 | 0/5 |
-| variogram ↓ | 0,00090 | 0,00102 | 0/5 |
-| pb_rel_err ↓ | 0,0851 | 0,0976 | 0/5 |
-| composition_JSD ↓ | 0,0184 | 0,0179 | 3/5 |
+| média das 11 seeds isoladas (E081) | 49,6/58,6/68,9/63,9 = 60,48 | 48,1/54,7/64,7/60,9 = 57,26 | 45,8/53,5/54,8/51,7 = 51,58 |
+| seed 53 isolada (E081) | 52,9/63,8/75,7/65,3 = 64,94 | 47,8/57,3/67,2/64,1 = 59,25 | 48,8/57,0/59,1/54,7 = 55,14 |
+| all | 50,6/61,2/73,2/66,3 = 63,17 (62,56) | 47,0/54,8/63,5/60,1 = 56,50 (56,77) | 45,4/53,2/54,9/51,6 = 51,44 (51,78) |
+| top5 | 52,9/63,5/76,9/67,5 = 65,66 (64,93) | 49,0/56,8/67,9/62,7 = 59,38 (59,60) | 47,1/54,0/54,4/51,9 = 51,98 (52,22) |
+| rest6 | 47,6/56,0/66,5/62,5 = 58,33 (58,19) | 47,5/53,5/63,1/60,0 = 56,17 (56,39) | 44,1/51,7/52,7/49,8 = 49,71 (49,99) |
 
-Leitura: DE, direção, MMD e composição ficam praticamente iguais (mudanças dentro da variação entre seeds); energy distance, variograma e erro de pseudobulk pioram em todas as seeds, coerente com a piora da `state_loss`. Localmente, o termo gênico não melhorou a direção, que era o objetivo.
+Deslocamento médio dos centros no último passo (latente): seed 53 3,49 / 7,22 / 10,43 (prod/g2/single); `all` 3,03 / 5,92 / 8,95: a média encolhe o deslocamento em ~14–18%.
 
-**Critério (pré-registrado).** Média do total do LB dos 5 arquivos novos vs. 51,8 (mesmas seeds, loss antiga); comparação pareada por seed. **Status:** aguardando leaderboard.
+**Conclusão: NEGATIVO no regime de produção.** No passo único o ensemble de 11 vale +2,7 sobre a média das seeds isoladas (63,17 vs 60,48), mas fica abaixo da seed 53 (64,94); `top5` supera a seed 53 por 0,7 (65,66), com seleção no alvo. Em 2 passos o ganho some: `all` empata com a média das seeds em `prod` (51,44 vs 51,58; DE 45,4 vs 45,8; direção 53,2 vs 53,5) e perde em `g2`; `top5` em `prod` (51,98) fica 3,2 abaixo da seed 53 isolada (55,14). O critério do E081 (DE + direção acima de 2 erros-padrão) não é atendido.
 
-**Leaderboard E10.5 (2026-10-19, informado pelo responsável).** Só a seed 43 foi submetida (melhor seed antiga), para economizar submissões.
+**Limitações:** checkpoints treinados em uma transição; média aritmética apenas (não testada média em log-proporção nem pesos); uma seed de geração.
 
-| Arquivo | Total | DE | Direção | MMD | Variograma |
-|---|---|---|---|---|---|
-| E045 seed43 (λ=0,01) | **52,1** | 49,1 | 54,3 | 59,9 | 41,4 |
-| *ref.* seed43 antiga (E040) | 54,38 | 49,8 | 58,2 | 60,2 | 46,6 |
-| Δ | −2,3 | −0,7 | −3,9 | −0,3 | −5,2 |
+**Comandos:** `uv run --no-sync python -m src.scripts.run_e082_ensemble_proxy --output-dir outputs/population_transformer/E082/run`; pontuação e hold-out como no E081.
 
-**Conclusão.** A loss gênica piorou os quatro componentes no par seed 43. A maior perda foi na direção (−3,9), justamente o alvo do termo, e no variograma (−5,2), o que é coerente com a piora local do variograma nas 5 seeds. Continua acima do copy_last (50) e da média antiga (51,8), mas o critério pré-registrado era pareado e o único par disponível é claramente negativo. Hipótese provável: o termo aprende ruído amostral dos deltas por grupo (concordância entre metades 1−cos ≈ 0,77) e desvia os centros do que extrapola bem. n=1 par: não exclui efeito de checkpoint, mas não justifica gastar as outras 4 submissões.
+**Artefatos (git-ignored):** `outputs/population_transformer/E082/` (`run/` com 12 `.h5ad` e `report.json`; `scores/`; `holdout/`; `logs/`).
 
-**Decisão.** Encerrar o E045 como negativo, sem submeter as seeds 42/44/45/53. Manter `--gene-direction-weight` no código (padrão 0, bit a bit idêntico). O melhor resultado continua sendo a seed43 antiga (54,38).
+**Decisão:** ensemble não adotado para o rollout; não retreinar o E075 em outras seeds por este motivo.
 
-### E046 — Calibração do score local (escala do LB e ruído)
+## E083 — Origem da inflação de sangue e de outras linhagens no rollout E12.5 (2026-11-10, só inferência)
 
-**Hipóteses (pré-registradas em `outputs/analysis/E046/config.json`, antes de qualquer pontuação).** H1: o total local na escala do LB tem ICC entre checkpoints >= 0,5 (medida única). H2: a média sobre R alvos x G seeds de geração tem Spearman >= 0,7 com o total do LB (n = 8). H3: a média de réplicas melhora o Spearman frente ao protocolo de alvo único. Critério: "utilizável" se ICC(total) >= 0,5 E Spearman(total) >= 0,7; "só com réplicas" se a confiabilidade da média >= 0,5 e Spearman >= 0,7, mas ICC único < 0,5; caso contrário NEGATIVO.
+**Pergunta (pedido do responsável):** de onde vem o excesso de células de sangue no rollout, e o mesmo ocorre com outros tipos? Hipóteses herdadas do E078: (a) massa de proporção em grupos vazios/composição; (b) decoder somando globina às âncoras; acrescentada (c) reancoragem: a célula copiada é o vizinho mais próximo do latente previsto, não a célula sorteada.
 
-**Código/estado:** árvore de trabalho sobre `b916e67` (sem commit). `src/scripts/run_e046_local_calibration.py` (config/targets/generate/score/analyze, retomável); flag opt-in `--generation-seed` em `run_e031_selective_activation.py` (semente só da amostragem/decodificação; padrão = `--seed`); testes `tests/test_e046_calibration.py` e `tests/test_e046_generation_seed.py` (6 passam). Nenhuma parte do código veio do opencode/DeepSeek.
+**Método:** `src/scripts/analyze_e083_blood_origin.py` refaz o pipeline do E075 (checkpoint `E077/e075_small_checkpoint_used.pt`, seed 42) e mede, em cada passo, a fração de cada linhagem (marcadores do E079; limiar = p90 no pool E10.5 real; sangue também por globina ≥5%) em: pool de origem → células sorteadas pela composição prevista → âncoras (vizinho mais próximo) → saída. Braços: submetido (γ_center 1/1, γ_prop 1,5/1,5) e 3/2. A saída de cada passo vem do `rollout_step` inalterado e é **bit a bit idêntica** aos arquivos do E080/E079.
 
-**Sanidade da flag.** Sem a flag, a saída local do checkpoint seed 53 tem SHA-256 `09174498...c8033c7`, idêntico ao arquivo existente `E045/local/old_seed53/small_zero_0.1.h5ad`; com `--generation-seed 42` também (teste automático); com 43 muda (`a273c9cb...`).
+**Resultados, braço submetido** (% de células):
 
-**Passo 1 — mapeamento (achado oficial, não suposição).** virtualembryo.ai/challenge/evaluation?task=1&section=scoring (lido em 2026-10-19): skill = min(d_floor / (d_floor + d(m)), 1), nota = 100 x (0,25 DES + 0,25 DCS + 0,30 MMD + 0,20 CSS); piso (copy_last) = 50, teto = 100. Âncoras oficiais (alvos de validação ocultos): DES teto 0,8464 (piso 0); DCS teto 0,7901 (piso 0); MMD piso 0,08359/teto 0,00406; CSS piso 0,005219/teto 0,000158. **Suposição local:** DE e direção usam os tetos oficiais (piso copy_last = 0 localmente, confirmado); para MMD (`mmd_u`) e variograma o piso é o copy_last do mesmo alvo e o teto mantém a razão teto/piso oficial (0,0486 e 0,0303). Sanidade: copy_last local = 50,0. Os totais locais ficam em 58-69 (alvo local é mais fácil, como já se sabia).
+| passo | população | sangue ≥5% | blood | neural | mesênquima | cardíaco | endoderma | endotélio | epitélio |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | pool E10.5 real | 15,2 | 10,0 | 10,0 | 10,0 | 10,0 | 5,7 | 10,0 | 10,0 |
+| 1 | sorteio | 3,4 | 2,1 | 11,0 | 9,3 | 17,2 | 6,7 | 12,2 | 12,6 |
+| 1 | âncora | 3,4 | 2,1 | 11,0 | 9,3 | 17,2 | 6,6 | 12,2 | 12,6 |
+| 1 | saída E11.5 | 9,1 | 3,8 | 11,3 | 21,2 | 16,8 | 6,7 | 12,2 | 10,1 |
+| 2 | sorteio | 8,8 | 3,7 | 11,7 | 19,1 | 16,0 | 7,4 | 9,7 | 9,3 |
+| 2 | âncora | 8,8 | 3,7 | 11,7 | 19,1 | 16,0 | 7,4 | 9,7 | 9,2 |
+| 2 | saída E12.5 | 35,6 | 13,5 | 11,3 | 26,3 | 14,9 | 7,5 | 8,9 | 6,2 |
 
-**Passo 2 — desenho.** Alvos: o do E035 (alvo 0, conferido bit a bit com `read_partition`) + 7 amostras disjuntas de 512 células E9.5 fora da partição de 1.792 células (rng 46001, `celltype` preservado; disjunção verificada). Referência fixa (primeiras 512 do pool E8.5). Geração local 512 células, seeds de geração 42/101/102 (modelo/encoder/K-means em 42). 13 pontos: s42, s43, s44, s45, s53, três E044 (seed55_500, seed52_500, seed48; geração a partir do checkpoint, conferida contra os `states/*.npz` usados nos arquivos submetidos, diferença máxima 1,3e-7) e cinco E045 (sem LB). 320 pontuações (8 alvos x (39 + copy_last)), ~35 s cada com 2 processos. Modelo de variância: efeitos aleatórios cruzados checkpoint x alvo x geração (EMS, negativos truncados em 0).
+Braço 3/2: passo 1 sorteio 0,7% → âncora 3,0% → saída 56,8% de sangue; mesênquima 7,5 → 10,2 → 28,1; epitélio 14,1 → 10,7 → 3,2 (0,3 no E12.5); cardíaco sobe no sorteio (10 → 23,4).
+Outras medidas: mudança decodificada média nas globinas (log) em âncoras **não** sanguíneas +0,75 por passo no braço submetido (+2,04 no passo 1 do 3/2); em âncoras sanguíneas +1,5 a +2,0. Células de saída com sangue ≥5% cuja âncora não era sangue: 5,7% (passo 1) e 26,8% (passo 2) no submetido; 54,3% no passo 1 do 3/2. Âncora ≠ célula sorteada: 0,5% / 2,3% no submetido; 44% no 3/2 (grupo diferente em 20% / 7%), com até 105 reutilizações da mesma âncora. Marcadores presentes nos 512 genes de entrada: globinas 6/7, cardíaco 4/4, epitélio 3/3, mesênquima 2/4, neural 0/5, endoderma 0/4, endotélio 0/3.
 
-**Comandos.** `uv run python -m src.scripts.run_e046_local_calibration {config,targets,generate}`; `score --shard 0/2` e `--shard 1/2` em paralelo; `analyze`. Artefatos: `outputs/analysis/E046/{config.json,results.json,scores_shard*.jsonl,commands.jsonl,targets/,gen/}` (2 GB, não versionar).
+**Conclusão:**
+- **(b) confirmada: a inflação de sangue vem do decoder.** A mudança decodificada soma ~+0,75 log (×2,1 em contagens) por passo às globinas de qualquer célula que já tenha alguma leitura de globina, inclusive células não sanguíneas; isso as leva acima do limiar. Com γ=3 o acréscimo é +2,0 log (×7,7).
+- **(a) refutada:** a composição prevista **reduz** o sangue (15,2% → 3,4% no sorteio do passo 1).
+- **(c) irrelevante no braço submetido** (âncora = sorteada em >97%); relevante só com γ alto, onde 44% das células trocam de âncora, mas a troca explica só +2 pontos de sangue.
+- **Outras linhagens:** o mesênquima infla pelo mesmo mecanismo (9,3% → 21,2% → 26,3%, sem mudança de composição). O epitélio é esvaziado pelo decoder (12,6 → 10,1; 9,3 → 6,2). O cardíaco sobe pela composição (10 → 17,2%), não pelo decoder. Neural, endoderma e endotélio ficam estáveis (nenhum marcador deles está nos 512 genes de entrada).
 
-**Resultados — variância e ICC (13 checkpoints).**
+**Limitações:** o contrafactual `sem_troca` e a reimplementação da decodificação no script não são bit a bit iguais à saída do passo (perfis diferem ≤0,1 ponto no braço submetido); as conclusões usam a saída real. Linhagens definidas por poucos marcadores e limiar p90. Por que o decoder linear soma globina de forma global não foi testado (interpretação do agente: a direção "tempo" no latente é correlacionada com globina nos três estágios de treino). Não se sabe a fração real de cada linhagem no E12.5.
 
-| Métrica (escala LB) | ICC única | Confiab. R=8,G=3 | dp entre ckpts | dif. típica | R p/ separar dif. típica (G=1 / G=3) |
-|---|---|---|---|---|---|
-| DE | 0,77 | 0,95 | 3,52 | 3,87 | 4 / 1 |
-| Direção | 0,89 | 0,97 | 1,89 | 1,55 | 5 / 1 |
-| MMD | 0,91 | 0,98 | 5,02 | 3,88 | 2 / 1 |
-| Variograma | 0,91 | 0,98 | 3,90 | 4,04 | 1 / 1 |
-| **Total** | **0,88** | **0,97** | 2,83 | 2,00 | 7 / 2 |
+**Comando:** `uv run --no-sync python -m src.scripts.analyze_e083_blood_origin` (sob `systemd-run ... MemoryMax=22G`). **Artefatos (git-ignored):** `outputs/population_transformer/E083/report.json`, `run.log`.
 
-Para total: 83% da variância é entre checkpoints, 6% alvo (comum a todos, não afeta ranking), 5% checkpoint x alvo, 4,5% checkpoint x geração, ~1% resíduo. Para a diferença típica (2,0 pontos, IC unilateral 95%): G=1 exige R=7 alvos, G=3 exige R=2. Para metade dela (1,0 ponto) só G=10 com R=6 funciona (o ruído checkpoint x geração impõe um piso). **Sensibilidade sem os 3 E044** (10 checkpoints; alvos novos são in-sample para o E044): ICC total 0,74, confiabilidade 0,93; ou seja, a dispersão entre checkpoints inflada pelo E044 explica parte do ICC alto, mas não todo.
+**Decisão:** nenhuma; correções a propor ao responsável (restringir a mudança decodificada de genes marcadores às células da própria linhagem).
 
-**Resultados — Spearman local x LB (n = 8; IC95 bootstrap sobre checkpoints; p de permutação).**
+## E084 — Gate de linhagem na mudança decodificada: proxy E10.5 e produção E12.5 (2026-11-10, só inferência)
 
-| Protocolo | DE | Direção | MMD | Variograma | Total |
-|---|---|---|---|---|---|
-| Atual (alvo 0, geração 42) | -0,29 | -0,21 | 0,54 | -0,19 | **0,02** [-1,00; 0,82], p 0,98 |
-| Média de 3 gerações (alvo 0) | -0,24 | -0,29 | 0,55 | -0,21 | 0,10 |
-| Média de 8 alvos (geração 42) | -0,24 | -0,24 | 0,56 | -0,26 | 0,05 |
-| **Média 8 alvos x 3 gerações** | -0,26 | -0,26 | 0,51 | -0,29 | **0,02** [-1,00; 0,82], p 0,98 |
+**Hipótese (do E083; aprovada pelo responsável):** aplicar a mudança decodificada dos genes marcadores só às células da própria linhagem remove a inflação de sangue/mesênquima e permite subir γ (alavanca de MMD/variograma) sem quebrar a biologia. Proporções dos grupos continuam vindo do modelo.
 
-Todos os ICs cobrem [-0,8; +0,6] ou mais (n = 8, muito baixo poder). Post hoc: nos 5 checkpoints com LB fora do E044, Spearman do total local x LB = **-1,0** (n = 5, não inferencial). Total local médio: s43 (melhor LB, 54,4) = 64,4 (pior local); s42 = 67,9; s44 (LB 49,1) = 68,6; E044 seed48 (LB 45,0) = 58,3.
+**Critérios declarados antes de rodar:** proxy: custo no LB local por braço de γ (regra do E081); produção: sangue, linhagens, maior grupo, diversidade, gene dominante, zeros, comparados ao E10.5 real e ao arquivo submetido.
 
-**Conclusão.** NEGATIVO pelo critério pré-registrado: ICC (0,88) passa, Spearman (0,02) falha. O score local não é ruidoso; é **preciso mas mede outra coisa**: ajuste à transição E8.5→E9.5 do treino (E044: melhor ajuste, pior E10.5). Réplicas não corrigem isso (H3 refutada), apenas reduziriam um ruído que já é pequeno (G=3, R=2 bastam para diferenças de ~2 pontos). O mapeamento oficial pode, no entanto, ser reutilizado.
+**Código (autoria: o módulo do gate, o parâmetro `change_gate` e a flag do E075 foram escritos pelo agente principal; `run_e084_gate_proxy.py` e o teste, por um agente Sonnet; tudo revisado pelo agente principal):** `src/scripts/e084_lineage_gate.py` (`make_gate`), parâmetro `change_gate=None` em `decode_zero_weighted_change`, `generate_zero_weighted` e `rollout_step` (padrão inalterado), flag `--lineage-gate {none,blood,all}` em `run_e075_rollout_e125.py`, `src/scripts/run_e084_gate_proxy.py`, `tests/test_e084_lineage_gate.py` (23 testes passam com `test_encoders.py`). Branch `togs` sobre `c9f5f11`, não commitado.
 
-**Limitações.** n = 8 com LB; alvos novos são in-sample para os 3 E044; a escala local usa piso por alvo e teto por razão (suposição); alvos E9.5 não são extrapolação; ICC depende da dispersão dos 13 checkpoints escolhidos (inclui outliers E044).
+**Gate:** para cada célula gerada, linhagem decidida pela âncora (fração das contagens nos marcadores): sangue = globinas ≥5%; mesênquima (Prrx1, Col1a1, Col3a1, Twist1) e epitélio (Krt8, Krt18, Epcam) = acima do p90 da população real de partida. A mudança decodificada dos marcadores da linhagem L é zerada nas células fora de L; demais genes intocados. `blood` = só globinas; `all` = as três. Mesmo gate nos dois passos.
 
-**Decisão.** Não selecionar checkpoint pelo score local, mesmo com réplicas. Próximo: passo 3, backtest de extrapolação na série D003-D011 (ver `docs/NEXT_STEPS.md`). O item antigo "E046 — penalidade de magnitude" foi renumerado E047.
+**Sanidade:** sem gate, `s53_prod`, `s53_g2` e `s53_single` são bit a bit iguais ao E081.
 
-### E048 — Viabilidade do backtest de extrapolação na série `_ex`
+**Proxy (seed 53; E8.5 real → E9.5 previsto → E10.5; LB local total, DE/Dir/MMD/Vario):**
 
-**Data:** 2026-10-19. **Análise sem treino**, executada por agente Haiku a pedido do responsável e conferida pelo agente principal (plataforma 0,2051, oficial 0,0056, continuidade da janela 5 r = −0,008 reproduzidos de forma independente). Script `src/scripts/audit_e048_ex_series.py` (seed 0); saídas `outputs/analysis/E048/feasibility/{summary.json,README.md}`.
+| braço γ | sem gate | gate blood | gate all |
+|---|---|---|---|
+| single (γ3, 1 passo) | 64,94 (52,9/63,8/75,7/65,3) | 64,95 | 64,90 |
+| prod (1/1, prop 1,5) | 55,14 (48,8/57,0/59,1/54,7) | 53,83 (47,0/56,5/57,4/53,6) | 53,62 |
+| 1,5/1,5 | 58,37 (48,7/58,4/65,8/59,4) | 57,92 | 57,44 |
+| 2/2 | 59,25 (47,8/57,3/67,2/64,1) | 59,46 (47,9/57,6/67,8/63,7) | 59,41 |
+| 3/2 | 59,01 (48,9/57,0/66,6/62,9) | 59,28 (49,2/57,1/66,4/63,9) | 58,48 |
 
-**Hipótese.** Treinar em A→B, aplicar em B e pontuar contra C na série D004–D011 reproduz a estrutura do LB (extrapolação de um passo) e pode julgar métodos localmente.
+Diagnósticos do proxy: sangue ≥5% previsto 1,1–5,4% em todos os braços (E10.5 real 14,7%); zeros 0,880–0,887 e 3.650–3.870 genes detectados por célula nas previsões, contra 0,909 e 2.932 no E10.5 real (as previsões herdam a profundidade do E8.5/E9.5: 0,879/0,878 de zeros, 3.895/3.942 genes).
 
-**Resultados.**
-- Formato compatível: 32.285 genes na ordem oficial, `log1p(CP10k)` exato (soma expm1 = 10.000). E6.5 tem 4 células e E6.75 158: inutilizáveis.
-- **Plataforma:** 1−r de pseudobulk entre E8.5_ex e o E8.5 oficial = 0,205, 37× a mudança oficial E8.5→E9.5 (0,0056). Restringir o oficial a rótulos cardíacos/faríngeos mantém 0,204. Genes de alta detecção diferem (por exemplo mt-Atp6 em 99,9% das células oficiais e 0,2% das `_ex`), o que indica processamento distinto.
-- **Tempo:** a distância cresce com o intervalo (Spearman 0,91, 28 pares). Um passo de 0,25 dia `_ex` (0,0074) já é maior que o passo de 1 dia oficial; a escala não é proporcional.
-- **Continuidade:** r(Δ1, Δ2) por janela −0,60 / +0,08 / −0,17 / −0,46 / −0,01. Em nenhuma janela B + Δ1 ou B + 0,5·Δ1 fica mais perto de C que copy_last nas duas métricas (L2 e 1−r).
-- **Composição:** troca forte de linhagens entre estágios (TV até 0,56); só 1–2 tipos com ≥ 20 células nas três etapas.
-- **Tamanho:** nenhuma janela comporta 1.024/256/512; seria preciso reduzir para ~60/15/25% do menor estágio.
+**Sangue real por estágio (globina ≥5% / ≥20%):** E8.5 0,8% / 0,0%; E9.5 0,7% / 0,0%; E10.5 15,3% / 5,3%.
 
-**Conclusão.** No LB, os modelos que seguem a tendência E8.5→E9.5 ganham direção (54–58 > 50), ou seja, a continuidade vale no alvo oficial. Na série `_ex` ela é nula ou negativa. Um backtest ali premiaria o oposto do que o LB premia, além de estar em outra plataforma e outro tecido. A primeira versão do critério temporal comparava contra a distância entre plataformas e foi corrigida para o piso de ruído; o veredito não muda.
+**Produção E12.5 (checkpoint do E075; % de células; linhagens = acima do p90 do E10.5 real, que vale 10% por construção):**
 
-**Decisão.** Não montar o backtest com `_ex`. Com E046 (local in-sample não prediz o LB) e E048, não há juiz local de extrapolação disponível só com dados permitidos; o leaderboard E10.5 é o único seletor.
+| braço | sangue ≥5% | mesênquima | cardíaco | epitélio | neural | maior grupo | grupos >1% | dominante med/p90 | > máx real | zeros |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1/1 p1,5 sem gate (**submetido, 68,93**) | 35,6 | 26,0 | 15,5 | 5,3 | 11,8 | 0,201 | 22 | 3,2/14,2 | 5,3 | 0,901 |
+| 1/1 p1,5 blood | 4,1 | 28,0 | 15,3 | 6,7 | 10,7 | 0,179 | 25 | 2,5/5,0 | 3,7 | 0,903 |
+| 1/1 p1,5 all | 4,1 | 10,6 | 16,3 | 7,3 | 11,7 | 0,163 | 26 | 2,6/5,0 | 3,8 | — |
+| 1,5/1,5 sem gate | 54,2 | 31,9 | 15,7 | 3,1 | 10,5 | 0,160 | 19 | 6,1/43,0 | 20,7 | — |
+| 1,5/1,5 blood | 3,6 | 34,3 | 15,7 | 5,7 | 11,1 | 0,173 | 20 | 3,3/8,0 | 3,7 | 0,902 |
+| 1,5/1,5 all | 3,5 | 10,3 | 15,0 | 4,8 | 12,8 | 0,159 | 22 | 3,3/8,3 | 3,6 | — |
+| 2/2 sem gate | 63,8 | 30,9 | 15,1 | 1,0 | 11,3 | 0,235 | 16 | 12,5/67,3 | 33,8 | — |
+| 2/2 blood | 4,9 | 39,5 | 15,0 | 3,9 | 12,5 | 0,141 | 19 | 4,2/17,3 | 3,9 | 0,903 |
+| 2/2 all | 5,2 | 11,1 | 16,7 | 3,8 | 12,5 | 0,128 | 19 | 4,2/17,7 | 4,0 | 0,902 |
+| 3/2 sem gate | 64,3 | 37,5 | 9,3 | 0,3 | 11,5 | 0,211 | 15 | 14,4/66,3 | 34,0 | — |
+| 3/2 blood | 2,8 | 41,4 | 12,3 | 3,7 | 15,1 | 0,107 | 19 | 5,2/23,9 | 8,3 | 0,908 |
+| 3/2 all | 2,8 | 8,3 | 11,7 | 3,8 | 14,4 | 0,108 | 19 | 5,0/24,5 | 9,4 | — |
 
-## Errata e decisões de 2026-10-15
+**Conclusão: PARCIAL.**
+- O gate elimina o mecanismo do E083: sem ele o sangue vai a 36–64%; com ele fica em 3–5% em qualquer γ, e as células com gene acima do máximo real caem de até 34% para ~4% (8–9% em 3/2).
+- **Mas corrige demais:** 3–5% de sangue no E12.5 é menos que os 15,3% do E10.5 real de partida. A composição prevista pelo modelo encolhe os grupos de sangue; o aumento de sangue que o modelo "sabia" fazer vinha justamente da mudança decodificada. Nos dados reais o sangue saltou de 0,7% (E9.5) para 15,3% (E10.5), logo não há base para afirmar que 36% (arquivo que pontuou 68,93) está errado nem que 4% está certo.
+- No proxy o gate é neutro no LB com γ ≥ 1,5 (±0,5) e custa 1,3 no regime de produção; **não eleva o variograma**. O variograma segue dependendo de γ (54,7 em `prod` → 64,1 em 2/2).
+- O proxy não julga o sangue: prevê 1–5% com ou sem gate contra 14,7% reais.
+- O gate `all` segura o mesênquima em ~10% (por construção do critério p90) e não recupera o epitélio.
 
-**E034 — candidata de 2.500 células existe e checkpoint difere de E035.** Investigação somente leitura constatou que `outputs/population_transformer/E034/final_pca32_k32_seed42_n2500/e10_5_e034_small_pca32_k32_beta0.2_2500.h5ad` foi gerado em 2026-09-29 08:33 por um comando ad hoc não versionado (schema de `generation.json` não escrito por nenhum script em `src/`), a partir de `E034/pca32_k32_seed42_n512/small_checkpoint.pt` (época 247, val 0,006229; seed 42, beta 0,20, pool 5.000, 73,65% zeros). O registro original "candidata final ainda não gerada" está desatualizado. Esse checkpoint é um treino distinto do E029/E032/E035 (época 246, val 0,006130; reproduzido exatamente por E035), embora entradas, seeds, beta e alvo/referência locais sejam idênticos; o treino E034 usou `run_e033_ex_grid.py --official-only`, possivelmente antes do commit b916e67 (não verificado). Leaderboard informado na apresentação: E034 47,3 contra E035 50,62 — a variação entre treinos equivalentes (~3 pontos) excede o ganho total sobre copy_last (+1,0). Seed do scorer E034 não registrada (provavelmente 0, não confirmado). Somente 2 dos 9 pontos da grade E034 existem em `outputs/`.
+**Limitações:** proxy em uma seed (53); gate definido por poucos marcadores e limiares a priori; para mesênquima/epitélio o diagnóstico usa o mesmo limiar do gate (circular); fração real de cada linhagem no E12.5 desconhecida.
 
-**D-ENC-001 — encoder efetivo.** E028–E038 usam `ApproximateKernelPCA` (Nyström-RBF 256 landmarks + PCA 32D, 512 genes), não scGPT; a troca não tinha registro (E027 a rejeitou). O responsável formalizou: Nyström+PCA é o encoder do pipeline de submissão; scGPT (M001) fica como histórico/ablação e fora de submissão sem nova decisão. Ver `docs/ARCHITECTURE.md` §2.0.
+**Comandos:** `uv run --no-sync python -m src.scripts.run_e084_gate_proxy --output-dir <dir> --model-seeds 53`; `score_e105_local` como no E081; produção: `run_e075_rollout_e125 --load-checkpoint outputs/population_transformer/E077/e075_small_checkpoint_used.pt --device auto --composition-diag --step-gammas G1 G2 [--prop-gammas 1.5 1.5] --lineage-gate {blood,all}`; `analyze_e079_production E084 <braços de referência>`.
 
-**Planejamento.** E040 (varredura γ + ruído entre checkpoints) foi desenhado e adiado pelo responsável; ver `docs/NEXT_STEPS.md`.
+**Artefatos (git-ignored):** `outputs/population_transformer/E084/` (`run_s53/` com 15 `.h5ad` e `report.json`, gerados pelo agente Sonnet numa pasta temporária e movidos; `scores/`; 8 pastas `prod_*`; `production_report.json`; `logs/`).
 
-### E049 — Geração em três classes por entrada e regressão por correlação (base seed43 β=0,01)
+**Decisão:** nenhuma; nenhum arquivo do E084 é recomendado como segunda submissão no estado atual.
 
-**Hipótese (proposta do responsável, 2026-10-20).** O variograma oficial sorteia pares de genes uniformemente entre os 32.285 (≈97% dos pares não tocam os 512 genes do encoder), e hoje toda entrada expressa fora dos 512 recebe integralmente a mudança decodificada de posto 32. Copiar a âncora nessas entradas, ou ajustá-las por regressão sobre os genes mais correlacionados dos 512 (preservando a relação gene–gene medida em E8.5/E9.5), deve melhorar o variograma sem perder DE/direção.
+## E085 — Gate de linhagem parcial (fator 0,25 / 0,5 fora da linhagem) (2026-11-10, só inferência)
 
-**Regra por entrada (célula × gene):** (1) gene nos 512: âncora + mudança decodificada, β=0,01 nos zeros suportados (inalterado); (2) fora dos 512 e âncora = 0: `beta` (atual) ou `copy` (0); (3) fora dos 512 e âncora > 0: `decoder` (atual), `copy` (âncora) ou `correlation` = max(âncora + Δ₅₁₂ · W_g, 0), com W_g = ridge sobre os k=10 genes dos 512 de maior |Pearson|, ajustada só nas células de treino E8.5+E9.5 em que g > 0 (mín. 20), multiplicada por clip(R² de validação, 0, 1).
+**Hipótese (proposta do responsável):** zerar a mudança dos marcadores fora da linhagem (E084) é rígido demais, porque globinas também aparecem em outras células e células em transição ficam presas. Multiplicar essa mudança por um fator parcial permite subir γ sem a explosão de sangue, com sangue intermediário. Fator escolhido a priori (0,25 e 0,5). Fator × γ = γ efetivo das globinas nas células não sanguíneas.
 
-**Braços (checkpoint `E040/train_modelseed43`, γ=1, β=0,01, seed 42, 1.500 células, pool 5.000):**
+**Código (agente Sonnet, revisado pelo agente principal):** `make_gate(..., factor=0.0)` em `e084_lineage_gate.py` (`= 0` original mantido para fator 0; senão `*= factor`); flag `--lineage-gate-factor` em `run_e075_rollout_e125.py`; `--arms/--gates/--gate-factor` em `run_e084_gate_proxy.py`; novo teste (4 testes do E084 passam; 24 com `test_encoders.py`). Padrão bit a bit: `--lineage-gate blood` γ 2/2 com fator 0 reproduz `E084/prod_g2_g2_blood`.
 
-| Braço | zeros fora dos 512 | expressos fora dos 512 |
+**Produção E12.5** (checkpoint do E075; % de células):
+
+| braço | sangue ≥5% (E11.5 → E12.5) | sangue ≥20% | mesênquima | cardíaco | epitélio | maior grupo | grupos >1% | dominante med/p90 | > máx real |
+|---|---|---|---|---|---|---|---|---|---|
+| **submetido** (γ 1/1, prop 1,5, sem gate; 68,93) | 9,1 → 35,6 | 10,1 | 26,0 | 15,5 | 5,3 | 0,201 | 22 | 3,2/14,2 | 5,3 |
+| 1,5 blood f0,25 | 3,9 → 5,4 | 3,5 | 34,1 | 16,8 | 5,7 | 0,169 | 22 | 3,3/7,9 | 3,6 |
+| 1,5 blood f0,5 | 5,6 → 19,7 | 5,2 | 34,5 | 17,0 | 4,7 | 0,170 | 20 | 3,5/9,8 | 4,9 |
+| 1,5 all f0,25 | 3,9 → 5,1 | 3,7 | 15,0 | 14,9 | 5,5 | 0,175 | 21 | 3,3/7,9 | 3,9 |
+| 1,5 all f0,5 | 5,6 → 19,9 | 5,6 | 22,1 | 15,3 | 5,6 | 0,179 | 21 | 3,5/9,5 | 5,4 |
+| 2 blood f0,25 | 2,6 → 8,9 | 4,9 | 38,7 | 16,1 | 4,1 | 0,139 | 19 | 4,2/16,8 | 3,9 |
+| 2 blood f0,5 | 6,9 → 33,5 | 11,4 | 38,1 | 16,3 | 3,1 | 0,127 | 19 | 5,2/24,7 | 8,2 |
+| 2 all f0,25 | 2,6 → 8,7 | 5,7 | 15,3 | 15,7 | 3,5 | 0,139 | 19 | 4,2/17,0 | 4,3 |
+| 2 all f0,5 | 6,9 → 33,4 | 11,5 | 25,1 | 17,2 | 2,8 | 0,117 | 19 | 5,0/24,6 | 7,7 |
+| 2/2 sem gate (E079) | 35,0 → 63,8 | 42,9 | 30,9 | 15,1 | 1,0 | 0,235 | 16 | 12,5/67,3 | 33,8 |
+
+**Proxy E10.5 (seed 53; total, DE/Dir/MMD/Vario):** referências E084 sem gate: 1,5/1,5 = 58,37 (48,7/58,4/65,8/59,4); 2/2 = 59,25 (47,8/57,3/67,2/64,1); regime de produção = 55,14 (48,8/57,0/59,1/54,7).
+
+| braço | f0,25 | f0,5 |
 |---|---|---|
-| A0 | beta | decoder (= seed43 β0,01, LB 55,21; deve reproduzir bit a bit) |
-| A1 | beta | copy |
-| A2 | beta | correlation |
-| A3 | copy | correlation |
+| 1,5 blood | 58,85 (49,2/58,5/66,1/60,5) | 57,51 (48,0/57,6/64,0/59,6) |
+| 1,5 all | 57,71 (48,5/58,1/64,0/59,4) | 58,48 (48,6/58,3/65,8/60,1) |
+| 2 blood | 59,00 (47,6/57,6/66,6/63,6) | 59,12 (47,7/57,5/66,8/63,9) |
+| 2 all | 60,14 (48,2/58,3/68,4/65,0) | 59,04 (47,4/57,3/67,1/63,6) |
 
-**Verificações e gates declarados antes da execução.** Sanidade: A0 idêntico ao arquivo `E040/seed43_g1_beta0.01` (SHA-256). Diagnósticos: distribuição do R² de validação; estabilidade das inclinações ajustadas só em E8.5 vs só em E9.5 (correlação e concordância de sinal); preservação da correlação gene–top-k na saída vs E9.5 treino (mediana |Δcorr|). Local (E8.5→E9.5, mesma configuração do teste de β; usado só para sinal com checkpoint fixo): A2 é candidata a submissão se variograma local < A0 e DE e direção locais ≥ 95% de A0. A1 serve de controle; A3 isola o efeito dos zeros. Contrato: 1.500 × 32.285, ordem oficial, float32, finito, ≥ 0, células únicas. Decisão final de submissão pelo responsável; o LB decide.
+**Leitura:**
+- O fator controla o sangue de forma graduada: no E12.5, f0 → f0,25 → f0,5 dá ~4% → 5–9% → 20% (γ 1,5) ou 33% (γ 2). Com γ 2 e f0,5 o sangue fica igual ao do arquivo submetido (33% vs 36%), com γ efetivo 1 nas globinas fora do sangue, como previsto.
+- No proxy, os 8 braços ficam entre 57,5 e 60,1, todos dentro de ~1 ponto da referência sem gate do mesmo γ (uma seed; ruído pareado ~0,3–0,6 no E081). O fator não muda a nota no E10.5; o variograma acompanha o γ (≈60 com 1,5, ≈64 com 2) e fica 5–10 pontos acima do regime de produção (54,7).
+- Custos no E12.5 com γ 2: epitélio 2,8–4,1% (submetido 5,3%), cauda do gene dominante p90 17–25% (submetido 14%), células acima do máximo real até 8%. O gate `all` contém o mesênquima (15–25% vs 34–39% com só `blood`).
 
-**Código/estado:** árvore de trabalho sobre `b916e67` (sem commit). Implementação delegada a subagente Sonnet e revisada pelo agente principal (exploração do fluxo via opencode/DeepSeek, somente leitura de código). Módulo novo `src/approaches/population_transformer/gene_correlation_decoder.py` (`fit_correlation_slopes[_full]`, `correlation_preservation`); `decode_three_class` em `nonlinear_pca.py`; `generate_zero_weighted(..., three_class=None)` em `run_e029_grouped_official.py`; flags `--nonhvg-zero-mode`, `--nonhvg-expressed-mode`, `--corr-k`, `--corr-ridge`, `--corr-min-cells` em `run_e031_selective_activation.py` (defaults = caminho antigo). Testes `tests/test_e049_three_class.py` + E043/E046: 9 passam (defaults ≡ regra atual bit a bit; copy preserva âncora; g=2A → coef≈2, R²>0,99; gene independente → coef≈0; float32/finito/≥0).
+**Limitações:** uma seed no proxy; o proxy não reproduz o sangue (1,6–3,6% em todos os braços); fator escolhido a priori; a fração real de sangue/mesênquima no E12.5 é desconhecida.
 
-**Comandos:** `outputs/population_transformer/E049/run_local.sh` (4 braços, `run_e031_selective_activation` local com checkpoint `E040/train_modelseed43`, `--zero-change-scales 0.01 --magnitude-gamma 1.0 --latent-dim 32 --groups 32 --seed 42 --threads 4`) e `uv run --no-sync python outputs/population_transformer/E049/score_local.py` (veckit T1, seed 0, alvo/referência E035 train, 512 células). Resultados em `outputs/population_transformer/E049/scores_local.json` e `local/*/metrics.json`.
+**Artefatos (git-ignored):** `outputs/population_transformer/E085/` (8 pastas `prod_g{γ}_{gate}_f{F}`, `production_report.json`, `proxy/` com 8 `.h5ad` e `report_f0.25.json`/`report.json` (f0,5), `scores/`, `logs/`). Falha registrada: as duas execuções do proxy usaram o mesmo diretório e o `report.json`/`config.json` de f0,25 foi sobrescrito; o `report.json` foi copiado antes, o `config.json` não.
 
-**Ajuste de W (dados reais):** 31.773 genes fora dos 512; 14.288 ajustados (≥20 células expressas); R² de validação q05/q25/q50/q75/q95 = −0,746/−0,003/0,066/0,145/0,306; 7.995 genes com R²>0,05 e 1.969 com R²>0,2; estabilidade só E8.5 × só E9.5 (7.579 genes) correlação dos coeficientes 0,416, concordância de sinal 0,670; 102.535 entradas não nulas em W; 47 s, pico 2,3 GB.
+**Decisão:** nenhuma; escolha da segunda submissão é do responsável.
 
-**Sanidade:** A0 idêntico (np.array_equal) a `E040/local/seed43_g1_beta0.01/small_zero_0.01.h5ad`. Todos os braços 512 células únicas, contrato válido.
+## E086 — Tipos celulares oficiais nas previsões e filtro de dissecção do E12.5 (2026-11-10, só inferência)
 
-| Braço | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ | energia ↓ | zeros |
-|---|---|---|---|---|---|---|
-| A0 beta/decoder | 0,371 | **0,382** | **0,02129** | **0,000975** | **0,388** | 0,738 |
-| A1 beta/copy | 0,371 | 0,325 | 0,02304 | 0,001049 | 0,414 | 0,738 |
-| A2 beta/correlation | 0,371 | 0,328 | 0,02273 | 0,001038 | 0,405 | 0,738 |
-| A3 copy/correlation | 0,371 | 0,322 | 0,02272 | 0,001156 | 0,406 | 0,881 |
+**Motivação:** a página de protocolo da competição (verificada) diz que E8.5–E10.5 foram coletados com tecido ao redor e o E12.5 com "most of the surrounding tissue removed". Hipótese: as previsões E12.5 carregam tecido não cardíaco que o alvo não tem; removê-lo por reamostragem aproxima a composição. Desenho aprovado pelo responsável (classificador com os três estágios, sugestão dele).
 
-Preservação de correlação gene–top-k vs E9.5 treino (500 genes com R²>0,05, mediana |Δcorr|): decoder 0,0528; correlation 0,0532 (beta) / 0,0533 (zcopy) — sem diferença.
+**Decisões declaradas antes de rodar:** mapa de rótulos oficiais (`obs['celltype']`) → classes: cardiac (todos os `-CM`, endocárdios, Epicardium, Proepicardium, Early VIC, JCF); blood; surrounding (Foregut, Gut Endoderm, Hepatocyte, Surface Ectoderm, Epithelium, Paraxial Mesoderm, Neural Tube, EXEM, ST, pPHM, aPHM); ambiguous (pSHF, aSHF, Pericardium, NCC, NCC-derived, BEC, Macrophage, Endothelium). Gate: acurácia de classe ≥ 0,80 em teste. Pesos dos braços: control 1/1/1/1; partial surrounding 0,25; strong surrounding 0 e ambiguous 0,5 (cardiac e blood sempre 1).
 
-**Conclusão:** hipótese rejeitada localmente. Remover a mudança decodificada nas entradas expressas fora dos 512 (A1) piora variograma (+7,6%), direção (−15%) e MMD (+8%); a regressão por correlação (A2) recupera só uma fração mínima disso (variograma +6,5% vs A0, direção 86% de A0) e não altera a preservação de correlação. Logo, a mudança de posto 32 do decoder nesses genes carrega sinal útil, inclusive para a covariação; o R² baixo (mediana 0,066) e instável entre estágios explica por que a regressão gene a gene fica perto da cópia. A3 confirma de novo que zerar as ativações fora dos 512 piora o variograma (como β=0 no E040). Ressalva: local só orienta sinal com checkpoint fixo (n=2 confirmações no E040); não houve submissão.
+**Código (agente Sonnet, revisado pelo agente principal):** `src/scripts/e086_celltype_knn.py` (2.000 genes de maior variância nos 3 estágios, padronização, PCA 50, kNN k=15 ponderado por distância, rótulo fino), `src/scripts/run_e086_dissection_filter.py`, `tests/test_e086_celltype_knn.py` (3 passam). Rótulos usados só para decidir o sorteio; não aparecem nos arquivos (`obs` só com `group_id`).
 
-**Decisão:** pelo gate pré-registrado, A2 não é candidata e nenhum E10.5 foi gerado. Melhor segue seed43 β=0,01 (55,21). Código mantido (defaults inalterados) para eventual reuso.
+**Classificador:** 5.000 células por estágio (seed 42), 80/20 estratificado. Acurácia em teste (fino / classe): E8.5 0,866/0,946; E9.5 0,830/0,938; E10.5 0,839/0,905; global 0,845/**0,930** (gate atendido). Confusão principal: ambiguous ↔ surrounding (66 e 49 de ~1.600). Classificador final treinado com 100% das células; a linha "E10.5 com rótulos previstos" é trivialmente igual à verdadeira (células do treino) e não é evidência.
 
-### E050 — Análise da correlação gene–gene entre estágios e na predição (sem alterar o gerador)
+**Composição por classe (%):**
 
-**Pergunta (responsável, 2026-10-20):** a correlação dos genes fora dos 512 com os 512 do encoder corresponde entre E8.5 e E9.5? Onde a predição atual (A0 = seed43 β=0,01) a preserva ou quebra? Somente análise; qualquer ajuste manual decorrente será um experimento novo e pré-registrado.
-
-**Medidas declaradas:** por gene (≥20 células expressas em cada estágio): Pearson do vetor de correlações com os 512 entre E8.5 e E9.5; Jaccard dos top-10 parceiros; concordância de sinal nas correlações |r|>0,2. O mesmo dentro de cada grupo K-means com ≥30 células em ambos os estágios (correlação intra-grupo). Na predição: o mesmo vetor na saída local A0 vs alvo real E9.5 (E035 train target), e classificação dos genes em estável-e-preservado / estável-e-quebrado / instável. Estratificar por expressão média e pelo R² do E049.
-
-**Código/comandos:** `src/scripts/analyze_e050_gene_correlation.py` (Sonnet, revisado) e `tests/test_e050_correlation.py` (2 passam). `uv run --no-sync python -m src.scripts.analyze_e050_gene_correlation` (A0) e, como controles adicionados pelo agente principal após ver o resultado, o mesmo com `--pred` = copy_last (`E035/.../train/reference.h5ad`, células E8.5 reais), β=0,1, β=0, A1 (E049) e decoder cru, saídas em `outputs/population_transformer/E050/{analysis.json,per_gene.csv,controls/*}`. Seeds 42/43; 60 s; 2,3 GB.
-
-**Resultados:** 12.219 genes candidatos. stage_r (E8.5 vs E9.5, 1.024 células cada) q25/q50/q75 = 0,335/0,573/0,757; copy_r (E9.5 treino vs alvo E9.5 de 512) 0,322/0,576/0,777; Jaccard top-10 mediano 0,053; concordância de sinal (|r|>0,2) mediana 1,0. Intra-grupo (grupos ≥30 células): stage_r mediano 0,028; |r| médio 0,131 intra vs 0,052 global. Predição vs alvo (512 × 512 células), mediana de pred_r: copy_last 0,416; decoder cru 0,417; β=0 0,402; β=0,1 0,401; **A0 (β=0,01) 0,399**; A1 0,385. "Estável-quebrado" (stage_r ≥0,5, pred_r <0,5): A0 2.647; copy_last 2.436. Estratificação: o gap stage_r − pred_r aparece em todos os quintis de expressão e faixas de R².
-
-**Leitura:** (1) a correlação gene–512 é tão estável entre E8.5 e E9.5 quanto entre duas amostras de E9.5 — mudança de estágio não é detectável acima do ruído amostral. (2) Ela é estrutura entre grupos: dentro dos grupos não se repete (0,028) e o |r| intra maior é o esperado por ruído com n≈30–100 (≈1/√n). (3) A queda de stage_r 0,57 para pred_r 0,40 é sobretudo tamanho de amostra (512 vs 512): células E8.5 reais sem modificação (copy_last) já ficam em 0,416. O gerador perde só ~0,017 frente ao copy_last; a maior parte das 2.647 "quebradas" ocorre também no copy_last. A ordem A1 < A0 repete o E049 (mudança do decoder ajuda). A leitura do subagente de que "dentro do grupo as correlações são mais fortes" foi corrigida: é ruído de amostra pequena.
-
-**Decisão:** não há margem relevante para ajuste manual por correlação gene–gene; o déficit de variograma provavelmente está em níveis/marginais (|x_i − x_j|^0,5 depende de nível e fração de zeros, não só de correlação). Nenhuma mudança no gerador.
-
-### E051 — Decomposição do erro de variograma (análise, sem alterar o gerador)
-
-**Pergunta:** de onde vem o erro de variograma local de A0 (seed43 β=0,01)? Hipótese: níveis/marginais e fração de zeros, não a correlação (E050 mostrou correlação gene–gene quase intacta).
-
-**Medidas declaradas:** replicar exatamente `common.core_metrics.variogram_score` (seed 0, 20.000 pares, p=0,5) e conferir igualdade com o scorer. Para cada par (i,j): d = va − vb. Decompor (1) a soma de d² por categoria de gene (nível de expressão média no alvo em quintis + "nunca expresso"; pertence ou não aos 512) do par; (2) va e vb em contribuições por tipo de entrada célula a célula (zero/zero, zero/expresso, expresso/expresso) e o d resultante de cada tipo; (3) sinal de d (predição com mais ou menos dispersão que o alvo). Contrafactual oráculo (só diagnóstico local, E9.5, nunca para E10.5): mapear por quantis a marginal de cada gene da predição para a marginal do alvo, preservando o posto das células, e recalcular o variograma; se cair perto de zero, o erro é de marginais. Controles: copy_last, β=0,1, β=0, A1.
-
-**Código/comandos:** `src/scripts/analyze_e051_variogram.py` + `tests/test_e051_variogram.py` (Sonnet, revisado; 5 passam). `PYTHONPATH=.venv/lib/python3.11/site-packages:. uv run --no-sync python -m src.scripts.analyze_e051_variogram` (seed 0, 20.000 pares, p=0,5, igual ao `T1/metrics_v2.py`); saída `outputs/population_transformer/E051/analysis.json`. VS replicado = oficial (|Δ|<1e-12) nas 5 predições. Verificação independente pelo agente principal: A0 0,000975 e oráculo 0,0000613 reproduzidos; piso real adicionado: 512 células reais E9.5 de treino vs alvo = **0,000349**.
-
-**Resultados:**
-
-| predição | VS | oráculo de marginais | só fração de zeros (versão do subagente) |
-|---|---|---|---|
-| copy_last | 0,001341 | 0,000068 | 0,000388 |
-| **A0 (β=0,01)** | **0,000975** | 0,000061 | 0,000818 |
-| β=0,1 | 0,001041 | 0,000061 | 0,000718 |
-| β=0 | 0,001057 | 0,000064 | 0,000535 |
-| A1 | 0,001049 | 0,000060 | 0,000891 |
-
-Tipos de entrada (fração de pares-célula; alvo 0,774 ambos zero / 0,210 um zero / 0,016 ambos >0): A0/β0,1/A1 0,548/0,381/0,071; β=0 0,783/0,202/0,015; copy_last 0,772/0,212/0,016. Em A0, d médio "um zero" −0,035 e "ambos >0" +0,032 (se compensam). Zeros por quintil de expressão (alvo vs A0): q2 0,983/0,800; q3 0,908/0,541; q4 0,729/0,388; q5 0,389/0,218; β=0 e copy_last acompanham o alvo. Valores não nulos de A0 em q1 têm média x^0,5 0,050 (alvo 0,753): ativações minúsculas. Categorias: pares com 0 genes dos 512 = 79–86% do VS; zero|q5 (gene nunca expresso no alvo × gene muito expresso) 25–29%, com d médio negativo em A0/β=0 e positivo em copy_last. Top pares (mesmos em todas): Gm35438–Tpm3-rs7, Arid3c–BC004004 (va 0,5–0,7 vs vb 0,1–0,2).
-
-**Leitura:** (1) Trocar só as marginais por gene pelas do alvo, mantendo o posto das células da predição, leva o VS de 0,000975 a 0,000061 — abaixo até do piso de duas amostras reais (0,000349, porque o oráculo copia a amostra-alvo). A estrutura conjunta da predição é, portanto, suficiente; o erro reducível (~0,00063) é de marginais por gene, coerente com o E050. (2) O ganho de β=0,01 não vem de "zeros corretos": A0 tem bem menos zeros exatos que o alvo; as ativações minúsculas transformam pares "um zero" em "ambos >0" e funcionam como piso de ruído que compensa sub-dispersão em pares de genes pouco expressos. β=0 e copy_last acertam os zeros e têm VS pior, logo o erro deles está nos níveis dos valores expressos (genes que mudam de expressão entre estágios). (3) O contrafactual "só zeros" é uma definição do subagente e não deve ser interpretado com rigor. Ressalva: o oráculo usa o alvo, é limite otimista e não pode ser aplicado a E10.5.
-
-**Decisão:** o alvo de melhoria do variograma é prever as marginais por gene (nível e forma) em E10.5, aplicadas por mapeamento de quantis com posto preservado. Próximo experimento a definir com o responsável; nenhuma mudança no gerador.
-
-### E052 — Arquiteturas menores que o small (base seed43 β=0,01)
-
-**Hipótese (pedido do responsável):** com o resto do pipeline do melhor LB (55,21: checkpoint small seed43, γ=1, β=0,01) fixo, Transformers menores que o small generalizam melhor para E10.5. E028/E029 já indicavam que aumentar o modelo piora; nunca se testou reduzir.
-
-**Código/estado:** árvore de trabalho sobre `b916e67` (sem commit). Flag default-preservante `--small-architecture MODEL_DIM HEADS LAYERS` em `run_e029_grouped_official.py` e `run_e031_selective_activation.py` (sem ela, comportamento idêntico; o `metrics.json` do treino passa a reportar a arquitetura efetiva). Driver `src/scripts/run_e052_small_architectures.py` (sanity/train/summary/build/diagnose); teste `tests/test_e052_architecture.py` (3 passam, junto com `test_e040_gamma.py`). Código escrito por subagente Sonnet, revisado pelo agente principal.
-
-**Desenho pré-registrado:** arquiteturas d32_h4_l2 (32/4/2), d64_h4_l1 (64/4/1), d32_h4_l1 (32/4/1), d16_h2_l1 (16/2/1); seeds de modelo 42–51 (dados, encoder Nyström/PCA32 e K-means em seed 42), treino idêntico ao E040 (250 épocas, paciência 25, dropout 0,05, lr 1e-3). Referência small: mesmas seeds de E035/E040/E043. Regra de escolha por arquitetura: menor val loss (apoiada por E043, Spearman 0,90; ressalva E044). Geração igual ao 55,21: β=0,01, γ=1, 1.500 células, pool 5.000, seed 42. Local E8.5→E9.5 só diagnóstico (E039/E046).
-
-**Sanidade:** `--small-architecture 64 4 2` no checkpoint seed43 reproduz o arquivo 55,21 bit a bit (SHA-256 `b13b86e5…7daf17`; `E052/sanity.json`).
-
-**Comandos:** `uv run --no-sync python -m src.scripts.run_e052_small_architectures {sanity,train --jobs 3,summary,build,diagnose}`. Tempos: treino 40 execuções 467 s; build 124 s; diagnose 198 s.
-
-**Val loss por arquitetura (10 seeds; `E052/summary.json`):**
-
-| arquitetura | parâmetros | mín | mediana | média | máx | melhor seed |
-|---|---|---|---|---|---|---|
-| small 64/4/2 (ref.) | 77.505 | 0,00489 | 0,0069 | 0,0072 | 0,0102 | 43 |
-| d32_h4_l2 | 22.401 | 0,00452 | 0,0053 | 0,0059 | 0,0108 | 51 |
-| d64_h4_l1 | 44.033 | 0,00479 | 0,0069 | 0,0071 | 0,0097 | 43 |
-| d32_h4_l1 | 13.857 | 0,00468 | 0,0052 | 0,0056 | 0,0099 | 51 |
-| d16_h2_l1 | 4.913 | 0,00708 | 0,0078 | 0,0078 | 0,0087 | 50 |
-
-As duas variantes d32 têm val loss mediana ~25% menor que o small e 9/10 seeds abaixo da mediana do small; uma seed de cada (50) é outlier (~0,010). d64_h4_l1 empata com o small; d16 é pior. As variantes d32 e d16 param quase sempre nas épocas 247–249: ainda melhoravam no teto de 250 épocas (não convergidas).
-
-**Arquivos E10.5 (`E052/final/<arch>_seed<S>/e10_5_small_zero_0.01_1500.h5ad`, `E052/manifest.json`; todos passam `validate_task1_output`, 1500×32285, float32, ≥0):**
-
-| arquivo | época | val loss | SHA-256 (prefixo) |
-|---|---|---|---|
-| d32_h4_l2_seed51 | 249 | 0,004517 | 467886c002d4 |
-| d64_h4_l1_seed43 | 247 | 0,004789 | ca10eef6bcbe |
-| d32_h4_l1_seed51 | 249 | 0,004680 | e4d9c0aaa350 |
-| d16_h2_l1_seed50 | 249 | 0,007085 | de269c4d48ac |
-
-**Local E8.5→E9.5 (diagnóstico, veckit T1 seed 0, alvo/referência E035 train, 512 células; `E052/diagnostics_local.json`):**
-
-| ponto | DE | direção | MMD | variograma | energy |
+| população | cardiac | blood (rótulo) | surrounding | ambiguous | sangue por globina ≥5% |
 |---|---|---|---|---|---|
-| small seed43 (55,21) | 0,3710 | 0,3823 | 0,0213 | 0,0010 | 0,3877 |
-| d32_h4_l2 seed51 | 0,4194 | 0,4189 | 0,0195 | 0,0008 | 0,2849 |
-| d64_h4_l1 seed43 | 0,3387 | 0,3943 | 0,0231 | 0,0009 | 0,2785 |
-| d32_h4_l1 seed51 | 0,3548 | 0,4137 | 0,0178 | 0,0009 | 0,2890 |
-| d16_h2_l1 seed50 | 0,3387 | 0,3468 | 0,0215 | 0,0010 | 0,3789 |
+| E10.5 real | 48,2 | 15,0 | 21,9 | 14,9 | 15,3 |
+| 1ª submissão E12.5 (68,93) | 46,0 | 4,1 | 29,2 | 20,7 | 35,6 |
+| 2ª submissão E12.5 (escolhida) | 47,8 | 4,5 | 26,8 | 20,9 | 19,9 |
+| gen5000 (receita da 2ª, 5.000 células) | 50,8 | 4,2 | 28,8 | 16,2 | 21,0 |
+| control | 49,9 | 3,9 | 29,8 | 16,3 | 20,3 |
+| partial | 64,5 | 4,4 | 11,3 | 19,8 | 15,3 |
+| strong | 79,3 | 6,6 | 0,0 | 14,1 | 13,7 |
 
-**Leitura:** reduzir a largura para 32 baixa e estreita a distribuição de val loss entre seeds; reduzir só a profundidade (64/4/1) não muda nada; 16 dims subajusta. Localmente d32_h4_l2 supera o small seed43 nas cinco métricas, mas o local não ordena o LB entre checkpoints (E040/E046), então só o LB decide. **Limitações:** uma seed de dados/K-means; val loss em 256 células; teto de 250 épocas trunca os modelos menores; regra de val loss parcialmente contestada pelo E044. **Status:** aguardando leaderboard dos 4 arquivos (prioridade sugerida: d32_h4_l2, d32_h4_l1).
+Rótulos finos principais (strong): Endocardium-2 13,1; Epicardium 9,8; RV-CM 9,5; LV-CM 9,3; Endocardium-1 8,3; OFT-CM 7,7; Early VIC 7,4; pSHF 7,4; Blood 6,6. Na 2ª submissão: pSHF 8,6; Surface Ectoderm 8,2; pPHM 6,9; aPHM 6,3; ST/Hepatocyte presentes.
 
-- **LB e052_d32_h4_l2_seed51** (2026-10-21T00:04:54+00:00, submissão `6a71ba6e53724274a0dcad018abe4a59`): status `scored`; total **51.4142** (DE 44.7523, direção 54.0979, MMD 55.8458, variograma 49.7396); rank 152/367; referência 55.21 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
+Diagnósticos dos braços (zeros / genes por célula mediana / gene dominante med e p90): control 0,902/3.220/3,6%/9,1%; partial 0,897/3.421/3,5%/8,9%; strong 0,894/3.566/3,6%/9,9%; 2ª submissão 0,902/3.194/3,5%/9,5%. Linhagem por marcadores (strong vs 2ª submissão): cardíaco 23,6 vs 13,6; epitélio/ectoderma 1,7 vs 6,2; mesênquima 28,5 vs 22,1.
 
-- **LB e052_d32_h4_l1_seed51_forced** (2026-10-21T12:42:43+00:00, submissão `94c853d3cf1144df8957b9b72423888c`): status `scored`; total **52.9571** (DE 45.2911, direção 56.4639, MMD 57.8148, variograma 50.8694); rank 136/368; referência 56.81 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
+**Achados:**
+1. O modelo **aumenta** o tecido ao redor (21,9% no E10.5 real → 27–30% nas previsões E12.5), na direção oposta à do protocolo do E12.5.
+2. O sangue das previsões é quase todo **globina em células de outros tipos**: o classificador vê 4–5% de células de sangue, mas 20–36% têm globina ≥5%. No E10.5 real as duas medidas coincidem (15,0 vs 15,3). A composição prevista encolhe o sangue verdadeiro (como no E083); o "sangue" restante é contaminação vinda do decoder, mesmo com o gate parcial.
+3. Os braços partial/strong elevam o cardíaco para 65/79% sem degradar zeros, gene dominante ou diversidade de forma relevante.
 
-### E053 — Marginais por gene previstas e mapeamento de quantis (base seed43 β=0,01)
+**Validação:** os 3 braços: 1.500 × 32.285, float32, finitos, não negativos, ordem de genes igual, `validate_task1_output` com limites do T1:test. SHA-256: control `38ad579f…abfd8`; partial `64b07f35…a73c3`; strong `f5275513…3f24b`.
 
-(Numeração: E052 foi usado por outro agente em paralelo, `run_e052_small_architectures.py`.)
+**Limitações:** classificador treinado em E8.5–E10.5 aplicado a células previstas (mudança de distribuição); alguns rótulos "ao redor" podem contribuir ao coração mais tarde (aPHM/pPHM → polo arterial); pesos não calibrados; sorteio sem reposição do numpy não é exatamente ∝ peso; nenhuma métrica local mede E12.5.
 
-**Motivação:** E051 mostrou que o erro de variograma local é de marginais por gene (oráculo 0,000975 → 0,000061) e que a estrutura conjunta da predição basta. O Transformer não é alterado nem retreinado; é pós-processamento da saída do gerador atual.
+**Artefatos (git-ignored):** `outputs/population_transformer/E086/` (`gen5000/`, `arms/{control,partial,strong}/`, `report.json`, `summary.md`, `phase1.joblib`, `logs/`).
 
-**Construção da marginal prevista por gene:** para cada grupo g da fonte (local: pool E8.5; final: pool E9.5): distribuição empírica real do gene no grupo (fração expressa π, valores expressos). Mudança média prevista Δμ[g] = decode(centro previsto_g) − decode(centro fonte_g) (decoder linear, todos os genes). Regra de divisão calibrada em E8.5→E9.5 treino por (gene, grupo): Δμ_frac = (π95−π85)·m85, Δμ_nível = π95·(m95−m85); α por quintil de expressão = Σ Δμ_frac·Δμ / Σ Δμ² (fração da mudança carregada pela fração expressa). Previsto: π' = clip(π + α·Δμ/m), nível dos expressos deslocado aditivamente para m' tal que π'·m' = π·m + Δμ (m' ≥ 0). Mistura dos grupos com as proporções previstas (as mesmas usadas na geração). Mapeamento: valores de cada gene na saída A0 substituídos pelos quantis da marginal prevista, mantendo o posto das células (empates com desempate aleatório semeado); depois a normalização CP10k usual.
+**Decisão:** nenhuma; o responsável decide se troca a 2ª submissão.
 
-**Braços:** A0 (atual); M0 = só composição (Δμ=0); M1 = composição + deslocamento; M1f = M1, mas entradas que mapeiam para 0 e eram ativações β em A0 mantêm o valor de A0 (preserva o piso de ruído que o E051 indicou útil).
+### E086b — Braço intermediário do filtro (tecido ao redor com peso 0,15) (2026-11-10)
+Pedido do responsável. Mira a extrapolação linear da fração de tecido ao redor nos rótulos oficiais (38% → 30% → 22% em E8.5/E9.5/E10.5; ≈ 6% em E12.5). Script `src/scripts/run_e086b_mid_arm.py` (classificador em cache do E086, mesmas 5.000 células de `gen5000`, `draw_arm` seed 42; demais braços intocados). Pesos: surrounding 0,15; ambiguous, cardiac e blood 1.
+Resultado `arms/mid15/e12_5_dissection_mid15_1500.h5ad`: coração 66,0%, sangue (rótulo) 5,5%, ao redor 6,5%, ambíguos 22,1%; globina ≥5% 16,1% (≥20%: 6,2%); 18 tipos >1%; zeros 0,897; genes detectados (mediana) 3.377; gene dominante mediana 3,6% e p90 10,0%. Válido para T1:test (1.500 × 32.285, float32, finito, não negativo, ordem de genes igual, `obs` só `group_id`). SHA-256 `0adf78f66be292cfb90e48064a5216b6fed3324519d0763ec3cb5deb5f717257`. Relatório: `outputs/population_transformer/E086/report_mid15.json`.
 
-**Gate (mesmo do E049):** braço candidato se variograma local < A0 e DE e direção locais ≥ 95% de A0; MMD reportado. Contrato válido, células únicas. Ressalva declarada: no local a regra α é calibrada na mesma transição E8.5→E9.5 (partição treino) avaliada no alvo (partição teste) — M1 local é otimista; M0 não depende de α. Com checkpoint fixo, o local só orienta sinal; submissão decidida pelo responsável.
+## E087 — Ensaio de dissecção: 3 γ × 4 filtros × 4 gabaritos E10.5 (2026-11-11, só inferência)
+**Hipótese:** sem saber o nível de dissecção do E12.5, medir qual filtro de previsão é mais seguro contra gabaritos E10.5 com 4 níveis de tecido ao redor (orig 20,7%, 15%, 5%, 0%).
+**Configuração:** `src/scripts/run_e087_dissection_assay.py --phase all`; proxy 2 passos E8.5→E9.5→E10.5, modelo seed 53, gate `all` f0,5, γ ∈ {1; 1,5; 2}, 5.000 células geradas por γ; cota exata de ao redor por sorteio (seed 42) com classificador kNN do E086; gabaritos = 1.249 células do placar T1:val com remoção aninhada de ao redor (seed 0).
+**Validação:** geração γ1,5 de 1.500 células bit-idêntica ao arquivo do E085; esse arquivo pontua 58,48 no gabarito orig (igual ao E085).
+**Resultados (total, linhas = previsão, colunas = gabarito orig/s15/s05/s00):** g1 50,1–51,9; g1,5 54,1–56,0; g2 orig 58,73/58,39/57,33/56,81; g2 s05 58,58/58,43/58,17/57,97 (melhor pior-caso).
+**Achados:** γ domina (~3 pontos por degrau); filtro vale ≤ ~1,5 ponto e fica dentro do ruído do sorteio (1.500 de 5.000 vs 1.500 gerados diretamente: 55,79 vs 58,48); o filtro sobe MMD e baixa variograma.
+**Artefatos (git-ignored):** `outputs/population_transformer/E087/`.
+**Decisão do responsável:** manter a candidata mid15 (E086b) para a 2ª submissão; atacar o variograma pelo modelo (E088).
 
-**Código/estado:** Sonnet, revisado. Novo `src/approaches/population_transformer/marginal_mapping.py` (`calibrate_split_alpha`, `predict_group_marginals`, `map_marginals`); `tests/test_e053_marginal_mapping.py`; adições com default inalterado: `decode_zero_weighted_change(..., return_anchor_zero=False)`, `generate_zero_weighted(..., return_anchor_zero=False)`, flags `--marginal-mode {none,composition,shift,shift_floor}`, `--marginal-bins 5`, `--marginal-min-cells 10` em `run_e031_selective_activation.py`. 11 testes passam (E053+E049+E046). Braço `none` de ponta a ponta idêntico ao A0 do E049. Comandos em `outputs/population_transformer/E053/local/run_arms.sh` e `E053/score_local.py`; métricas em `E053/scores_local.json`. Mapeamento aplicado antes da normalização CP10k; 11–17 s por braço.
+## E088 — Diagnóstico do variograma no proxy E10.5 (2026-11-11, só inferência)
+**Hipótese:** descobrir o que no variograma vale atacar: estrutura conjunta gene-gene, fração de zeros ou intensidade.
+**Configuração:** `src/scripts/run_e088_variogram_diag.py` (seed 88 nas cirurgias; variograma em 20 seeds de pares). Previsões do E087; gabarito principal = metade A do placar com 5% de ao redor (1.043 células); teto = metade B (mesmo filtro, seed 1); piso = E9.5 do placar. Reprodução do E087: 0,003633 = 0,003633.
+**Resultados (variograma em escala LB, seed 0 / média de 20 seeds de pares ± dp):**
+| comparação | LB s0 | média ± dp |
+|---|---|---|
+| teto: metade B vs A (s05) | 99,4 | 99,4 ± 0,1 |
+| teto com genes embaralhados independentemente | 97,7 | 97,7 ± 0,1 |
+| piso: E9.5 | 50,8 | 50,2 ± 0,6 |
+| g1 orig / g1,5 orig / g2 orig / g2 s05 | 51,7 / 56,3 / 60,7 / 59,3 | ±0,6–0,8 |
+| g2 s05 com marginais trocadas pelas do gabarito (quantile map) | 100 | 100 |
+| idem, depois embaralhada | 100 | 100 |
+| g2 s05 só com fração de detecção por gene corrigida | 90,5 | 89,9 ± 0,4 |
+| g2 s05 só com intensidade (média dos não-zeros) corrigida | 45,7 | 45,5 ± 0,4 |
+**Achados:**
+1. O variograma, nesta escala, mede quase só as marginais por gene: embaralhar cada gene entre células (destrói toda coexpressão) custa 1,7 ponto no teto, e marginais corretas sobre a ordem das células prevista dão 100.
+2. O erro é a **fração de detecção**: a previsão detecta cada gene em ~26% mais células (mediana, genes >1%) e tem 3.867 genes por célula vs 3.169 no gabarito; a intensidade dos não-zeros fica 23% abaixo. Corrigir só os zeros leva a ~90; corrigir só a intensidade piora.
+3. 98% do erro vem de pares com algum gene detectado em >5% das células; viés positivo (previsão com |x_i − x_j| maior). Pares com gene que mais mudou E9.5→E10.5 (6% dos pares) carregam 41% do erro (teto: 14%).
+4. A detecção vem do estágio de partida: E8.5 3.847, E9.5 3.906, E10.5 2.803 genes/célula (mediana, 1.500 células por arquivo). A queda no E10.5 é um salto técnico (profundidade/lote), não uma tendência; um modelo treinado em E8.5–E9.5 não tem como prevê-la. O piso E9.5 já tem a mesma detecção da previsão.
+5. Filtro: o s05 detecta um pouco mais (3.867 vs 3.807 genes/célula, razão 1,264 vs 1,229), o que explica a perda de ~1 ponto de variograma.
+6. Candidata mid15 (E12.5): 3.377 genes/célula, acima dos 2.803 do E10.5 de partida. O E12.5 é de núcleos (protocolo diferente); a detecção dele é desconhecida.
+**Limitações:** cirurgias usam o gabarito (contrafactuais, não candidatos); um único modelo (seed 53) e uma γ por linha.
+**Artefatos (git-ignored):** `outputs/population_transformer/E088/results.json`, `logs/diag.log`.
+**Decisão:** pendente do responsável (ver STATUS).
 
-**α calibrado (E8.5→E9.5 treino):** bordas de μ 0,005/0,038/0,104/0,223/0,456/5,18; α = 0,821/0,876/0,837/0,787/0,553 (fração da mudança média carregada pela fração expressa; cai nos genes mais expressos); pares com μ85=0: α=1 (472.220 de 774.840).
+## E089 — Filtro de valores pequenos (x < t → 0) na previsão de passo único 64,94 (2026-11-11, só inferência)
+**Hipótese (do responsável):** zerar valores pequenos da previsão (resíduo do decoder) melhora o variograma sem custo nos outros componentes.
+**Configuração:** `src/scripts/run_e089_threshold.py`; previsão `E072/gen/ae256_s53_mg3/e10_5_small_zero_0_1500.h5ad`; gabarito = placar T1:val (1.249); t ∈ {0; 0,05; 0,1; 0,2; 0,3; 0,4; 0,5; 0,64; 0,8}, com e sem renormalização; variograma também em 10 seeds de pares.
+**Fato dos dados reais:** os valores são log(1 + 10⁴·k/N) com k inteiro; zeros = 88–91% das entradas. O menor valor não-zero por célula tem mediana 0,65 (E8.5/E9.5) e 0,93 (E10.5); <0,3 em só 0,5–2,5% das células. A previsão tem valores mínimos ~0,005 (fora da grade de contagens).
+**Resultados (total / variograma / genes por célula mediana; sem renormalização):** t0 64,94 / 65,3 / 3.918; t0,1 65,11 / 66,3 / 3.832; t0,2 65,38 / 67,5 / 3.771; **t0,3 65,64 / 69,2 / 3.585**; t0,4 65,48 / 70,1 / 3.370; t0,5 64,14 / 67,5 / 3.032; t0,64 59,21 / 54,1 / 2.451; t0,8 51,33 / 35,9 / 1.845. DE, direção e MMD ficam estáveis até 0,3–0,4 e caem a partir de 0,5. Renormalizar não muda nada relevante.
+**Conclusão:** ganho real porém pequeno (+0,7 no total, +4 no variograma em 0,3); acima de ~0,4 o corte apaga genes de verdade. Um corte duro tira os mesmos valores de todas as células, enquanto os zeros reais dependem da profundidade de cada célula, por isso fica longe do oráculo do E088 (~90).
+**Artefatos:** `outputs/population_transformer/E089/results.json`.
+**Decisão:** pendente do responsável (aplicar t≈0,2–0,3 na candidata E12.5).
 
-| Braço | DE ↑ | direção ↑ | MMD ↓ | variograma ↓ | energia ↓ | zeros |
+## E090 — Arredondar a previsão para contagens inteiras (2026-11-11, só inferência)
+**Hipótese (do responsável):** arredondar cada célula prevista para a grade de contagens (k inteiro, N por célula) melhora mais que o corte do E089.
+**Configuração:** `src/scripts/run_e090_count_rounding.py`; previsão 64,94 (E072 ae256_s53_mg3); c = round(expm1(x)·N/1e4), x' = log1p(1e4·c/Σc). N real por célula = 1e4/expm1(menor não-zero): E9.5 mediana 10.837 (p10 6.043, p90 20.929); E10.5 metade B 6.607 (2.578–14.850). Gabarito = metade A do placar (2.947 genes/célula mediana).
+**Resultados (total / variograma s0 / variograma 10 seeds / genes por célula):** controle 64,94 / 65,3 / 64,7 / 3.918; corte 0,3 65,64 / 69,2 / 68,4 / 3.585; a) N fixo E9.5 65,86 / 70,1 / 69,2 / 3.416; b) N sorteado E9.5 (3 seeds) 65,79–65,91 / 70,7–70,8 / 69,8–69,9 / 3.220–3.270; c) oráculo N E10.5 (3 seeds) 61,59–62,02 / 57,8–59,1 / 57,1–58,4 / 2.420–2.490.
+**Achados:** arredondar ganha só ~0,2 do corte 0,3 (empate prático). Com o N verdadeiro do alvo piora 3 pontos: o arredondamento determinístico zera todo gene abaixo de meia molécula, enquanto a amostragem real dá 1 molécula a parte deles, e a detecção cai abaixo da real (2.450 vs 2.947).
+**Decisão:** pela regra declarada, empate → corte simples. Aplicado na mid15 (E090b).
+
+### E090b — Corte na candidata mid15 (2026-11-11)
+`src/scripts/run_e090b_mid15_cut.py`; mid15 original intacta. Genes/célula 3.377 → 3.333 (t0,2) / 3.270 (t0,3); zeros 0,897 → 0,902 / 0,906; massa removida mediana 4,6 / 18,5 de 10.000. Arquivos válidos (1.500 × 32.285, float32, não negativos, `validate_task1_output`): `outputs/population_transformer/E090/mid15_cut/e12_5_mid15_cut02_1500.h5ad` (SHA-256 `65217fd1…3ec5`), `…cut03_1500.h5ad` (`f928cb7c…4b78`). Efeito na mid15 bem menor que no proxy (−107 vs −333 genes/célula em 0,3): a mid15 tem pouco resíduo abaixo de 0,3. Decisão do responsável pendente.
+
+## E091 — Diagnóstico do variograma após o corte 0,3 (passo único 64,94) (2026-11-11, só inferência)
+**Configuração:** `src/scripts/run_e091_variogram_diag_cut.py` (funções do E088; seed 91); previsão E072 ae256_s53_mg3 com x<0,3→0; gabarito = metade A do placar (1.249, orig); variograma em 20 seeds de pares.
+**Variograma (LB média):** controle 64,6; corte 68,2; corte + zeros por gene corrigidos 91,2; corte + intensidade 64,7; corte + zeros + intensidade 100; teto 100; piso 49,7.
+**Achados:**
+1. Ainda é a detecção gene a gene: entre genes >5%, 41% são detectados >1,2× o real e 8% <0,8×; intensidade dos não-zeros 17% abaixo (só importa depois de acertar os zeros).
+2. Genes que mais mudaram E9.5→E10.5 (5% maiores |Δmédia|; 6% dos pares) carregam 40% do erro (teto 15%). Dos 1.067: 192 sobem, 875 descem. A previsão percorre **23%** do caminho nos que sobem e **80%** nos que descem (mediana); 9% andam na direção errada. O modelo desliga bem e liga mal.
+3. Maiores contribuições: globinas embrionárias (Hbb-bh1, Hbb-y, Hba-x, Hba-a1/a2: detecção real 48–82% vs prevista 9–29%; salto do sangue no E10.5), genes de cardiomiócito altos demais (Myl4, Ttn, Actc1, Acta2: ~2× a detecção real; queda de CM no E10.5), Xist/Uty (proporção de sexo da amostra, não previsível). O erro é espalhado: 1.000 genes = 37%.
+4. Limitação: atribuição por gene divide o erro do par entre os dois genes, então genes nunca expressos aparecem no topo por tabela (Gm*, Cd70); ignorar.
+**Leitura:** o erro restante é composição/programas novos do E10.5 (sangue que surge, CM que cai) e a incapacidade de ligar genes. Hipótese mecânica a testar: as células previstas herdam os zeros da célula âncora real, então um gene ausente nas âncoras não consegue ligar.
+**Artefatos:** `outputs/population_transformer/E091/results.json`. **Decisão:** pendente do responsável.
+
+## E092 — γ por grupo × gene (top 20% por grupo) no proxy de 2 passos (2026-11-11, só inferência)
+**Hipótese (do responsável):** em cada grupo K-means, γ maior nos top 20% genes e menor no resto melhora o proxy, sobretudo o variograma.
+**Código:** gancho opcional `group_hook(anchor, change, groups) -> (change, allow)` em `decode_zero_weighted_change` (`nonlinear_pca.py`), repassado por `generate_zero_weighted` e `rollout_step`; None = inalterado (controle s42 bit-idêntico ao arquivo do E085). Script `src/scripts/run_e092_group_gene_weights.py`.
+**Configuração:** proxy 2 passos E8.5→E10.5, modelo seed 53, γ latente 1,5, gate all f0,5; pesos na mudança decodificada w = γ_alvo/1,5, aplicados depois do gate, por grupo da âncora. Top = 20% dos genes detectados em ≥1% das âncoras do grupo (~2.600 genes), ranqueados por |mudança média| ("mud") ou expressão média ("exp"). "lig" = genes top podem ligar a partir de zero na âncora (com β=0 é impossível: achado no código). Corte 0,3 em todas as saídas. Gerações seeds 42/43/44. Gabarito = metade A do placar (orig).
+**Resultados (média de 3 seeds):**
+| braço | total ± dp | DE | dir | MMD | vario | genes/cél | caminho sobem | caminho descem | dominante p90 |
+|---|---|---|---|---|---|---|---|---|---|
+| ctl γ1,5 | 58,96 ± 0,50 | 48,1 | 58,1 | 65,8 | 63,4 | 3.665 | 0,03 | 0,45 | 0,078 |
+| ctl γ2 | 59,30 ± 0,27 | 47,2 | 57,5 | 66,1 | 66,5 | 3.500 | −0,03 | 0,64 | 0,131 |
+| mud top1,5 resto0,75 / 1 | 58,40 / 58,50 | | | | | | | | |
+| **mud top2 resto0,75** | **60,38 ± 0,12** | 48,6 | 58,5 | 67,6 | 66,7 | 3.550 | 0,00 | 0,61 | 0,121 |
+| **mud top2 resto1** | **60,56 ± 0,68** | 48,6 | 58,6 | 67,9 | 67,0 | 3.528 | 0,00 | 0,63 | 0,125 |
+| exp top1,5 resto0,75 / 1 | 58,21 / 58,31 | | | | | | | | |
+| exp top2 resto0,75 / 1 | 59,92 / 59,86 | 47,8 | 58,3 | 67,5 | 65,8 | ~3.560 | −0,01 | 0,60 | 0,124 |
+| mud top2 resto0,75 +lig | 59,73 ± 0,43 | 48,4 | 59,4 | 68,9 | 60,5 | 3.800 | **0,14** | 0,64 | 0,125 |
+| mud top2 resto1 +lig | 59,65 ± 0,37 | 48,4 | 59,1 | 68,8 | 60,6 | 3.778 | **0,14** | 0,64 | 0,128 |
+Referência dominante p90: E10.5 real 0,074; E9.5 0,022.
+**Achados:**
+1. γ2 só nos top genes por mudança, γ ≤1 no resto, supera γ2 em tudo (+1,1 a +1,3) e γ1,5 (+1,4 a +1,6), acima do ruído entre seeds. Ranquear por mudança > por expressão (+0,5).
+2. Reduzir só o resto (top 1,5) piora levemente: o ganho vem do γ2 nos top.
+3. Nenhum braço sem "lig" faz os genes que sobem andarem (caminho ≈ 0); o ganho vem dos genes que descem (0,45 → 0,63) e de MMD/variograma.
+4. "lig" é o único que liga genes (caminho dos que sobem 0,03 → 0,14) e sobe direção e MMD, mas acende detecção (3.800 genes/cél) e derruba o variograma em ~6.
+5. γ2 nos top infla o gene dominante (p90 0,12–0,13 vs 0,074 real), como no E076.
+**Regra declarada:** vencer γ1,5 além do ruído **e** fazer os genes que sobem andarem. mud top2 cumpre só a primeira; +lig cumpre só a segunda (+0,8 no total, ~2 dp). Nenhum braço cumpre as duas.
+**Artefatos:** `outputs/population_transformer/E092/` (`config.json`, `results.json`, `run.log`). **Decisão:** pendente do responsável.
+
+## E093 — Top 10% vs 20%, ligar subconjunto dos top, γ1,75 e β>0 (2026-11-11, só inferência)
+**Configuração:** `src/scripts/run_e093_top10_activation.py`; igual ao E092 (proxy 2 passos, seed 53, γ latente 1,5, gate all f0,5, corte 0,3, seeds 42/43/44). Top por |mudança média| no grupo; "lig X" = só os top X% podem ligar a partir de zero; β = ativação global existente. Controles reproduzem o E092 exatamente.
+**Resultados (média de 3 seeds):**
+| braço | total ± dp | dir | MMD | vario | genes/cél | caminho sobem | det. sobem | dominante p90 |
+|---|---|---|---|---|---|---|---|---|
+| ctl γ1,5 | 58,96 ± 0,50 | 58,1 | 65,8 | 63,4 | 3.665 | 0,03 | 0,356 | 0,078 |
+| top20 γ2/1 | 60,56 ± 0,68 | 58,6 | 67,9 | 67,0 | 3.528 | 0,00 | 0,346 | 0,125 |
+| top10 γ2/1 | 60,17 ± 0,18 | 58,5 | 67,4 | 66,0 | 3.593 | 0,00 | 0,349 | 0,123 |
+| top10 γ1,75/1 | 59,68 ± 0,65 | 58,4 | 66,8 | 64,8 | 3.634 | 0,00 | 0,353 | 0,101 |
+| top10 γ2/1 lig10 | 59,82 ± 1,24 | 59,0 | 68,7 | 61,2 | 3.758 | 0,13 | 0,441 | 0,128 |
+| top20 γ2/1 lig10 | 59,94 ± 0,54 | 59,2 | 69,0 | 61,5 | 3.725 | 0,14 | 0,439 | 0,124 |
+| **top20 γ2/1 lig5** | **60,66 ± 0,46** | 59,4 | 69,8 | 63,4 | 3.640 | **0,13** | 0,419 | 0,125 |
+| top20 γ2/1 β0,5 | 60,36 ± 0,57 | 59,0 | 68,5 | 64,4 | 3.644 | 0,09 | 0,413 | 0,120 |
+| top20 γ2/1 β1 | 59,92 ± 0,17 | 59,1 | 69,2 | 61,5 | 3.749 | 0,11 | 0,443 | 0,127 |
+Referências: detecção média dos genes que sobem, E10.5 real 0,461 e E9.5 0,387. Dominante p90 real 0,074.
+**Achados:**
+1. Top 10% ≈ top 20% (dentro do ruído); 20% fica.
+2. γ1,75 nos top segura o gene dominante (0,101) mas perde ~0,9 no total.
+3. **top20 γ2/1 lig5 cumpre a regra do E092**: +1,7 sobre γ1,5 (acima do ruído) e os genes que sobem andam (0,03 → 0,13). É o melhor total, empatado com top20 sem ligar.
+4. Ligar ajuda direção e MMD, mas custa variograma (ativação liga em células demais ou com valores pequenos); quanto mais genes ligam, maior o custo. β global é pior que ligar só os top.
+5. O gene dominante continua inflado (~0,125) em todos os braços γ2.
+**Artefatos:** `outputs/population_transformer/E093/`. **Decisão:** pendente; próximo passo proposto = ativação probabilística (E094).
+
+## E094 — Classificador kNN retreinado com todas as células (2026-11-11)
+**Configuração:** `src/scripts/run_e094_knn_full.py`; mesmo método do E086 (2.000 genes de maior variância do E086, padronização, PCA 50, kNN k=15 por distância, seed 42), só muda o nº de células de referência: 58.823 (E8.5 16.787, E9.5 17.057, E10.5 24.979; leitura só das 2.000 colunas).
+**Validação** (teste comum = 20% de todas as células, estratificado por rótulo, 11.766 células): (a) treino 4.000/estágio (≈ E086): fino 0,838, classe 0,924 (coração 0,958, sangue 0,998, ao redor 0,905, ambíguos 0,857); (b) treino com todo o restante (47 mil): **fino 0,881, classe 0,944** (0,966 / 0,997 / 0,938 / 0,894). Mais células melhora sobretudo ao redor e ambíguos.
+**Modelo final:** 100% das células; salvo em `outputs/population_transformer/E094/knn_full.joblib` (`{"classifier", "genes_oficiais", "n_treino", "seed"}`).
+**Reclassificação das 5.000 E12.5 da mid15 (gen5000):** 6,9% mudam de classe, quase tudo entre ao redor e ambíguos (119 ao redor → ambíguos, 84 ambíguos → ao redor); composição praticamente igual (coração 50,8 → 50,9; sangue 4,2 → 3,9; ao redor 28,8 → 28,1; ambíguos 16,2 → 17,2).
+**Nova candidata** (regra declarada: ≥3% de mudança → refazer sorteio): pesos e seed do E086b + corte 0,3 → `outputs/population_transformer/E094/e12_5_mid15_knnfull_cut03_1500.h5ad` (válida; SHA-256 `8b7fb9ff…7f3b`). Composição coração 64,8 / sangue 5,2 / ao redor 7,1 / ambíguos 22,9 (mid15: 66,0 / 5,5 / 6,5 / 22,1). Só 583 das 1.500 células coincidem com a mid15: a pequena mudança de classes reembaralha o sorteio.
+**Limitação:** as duas candidatas são sorteios equivalentes das mesmas 5.000 células; a diferença entre elas é sobretudo ruído de sorteio (no E087, ~2,7 pontos no proxy), não qualidade do classificador.
+**Decisão:** pendente do responsável (mid15 + corte ou nova candidata).
+
+
+## E096 — Dinâmicas simples (sem Transformer) no proxy E10.5 de passo único (2026-11-11, só inferência)
+**Hipótese:** se dinâmicas simples empatarem (≤ ~2 pontos) com o Transformer de grupos (64,94), é alerta sobre o Transformer. Critério declarado antes de rodar.
+**Código:** `src/scripts/run_e096_simple_baselines.py` (escrito por subagente Sonnet, revisado pelo agente principal); teste `tests/test_e096_simple_baselines.py` (4 passam). Comando: `uv run --no-sync python -m src.scripts.run_e096_simple_baselines` (~4 min).
+**Desenho:** mesmo encoder AE 512/48/256, K-means 32 e decoder de `build_original_pipeline` (E076; ajuste só em E8.5+E9.5, seed 42); troca só a dinâmica no latente: A copy-last (E9.5 real); B deslocamento médio E8.5→E9.5; C deslocamento por grupo (KMeans K=32, seed 42); D OT entrópico (Sinkhorn numpy, ε=0,05×custo médio, 300 it., 3.000 células/estágio) + média dos 10 vizinhos E8.5. Posição = z + γ·deslocamento, `decode_zero_weighted_change` β=0, γ ∈ {3, 1}. Âncoras: 1.500 de um pool E9.5 de 5.000 (seed de dados 1042), seeds de âncora 42/43/44. E10.5 só no score (`score_local`); referência reproduzida: 64,9413.
+**Resultados** (escala LB, média ± dp em 3 seeds de âncora):
+
+| braço | DE | direção | MMD | variograma | total |
+|---|---|---|---|---|---|
+| Transformer (ref., 1 seed) | 52,93 | 63,79 | 75,66 | 65,32 | 64,94 |
+| A copy-last | 38,26 | 51,85 | 48,97 | 49,30 | 47,08 ± 0,38 |
+| B γ3 | 45,59 | 54,20 | 52,19 | 49,56 | 50,52 ± 0,42 |
+| B γ1 | 44,11 | 53,53 | 50,85 | 49,22 | 49,51 ± 0,43 |
+| C γ3 | 45,91 | 53,97 | 57,44 | 52,44 | **52,69 ± 0,44** |
+| C γ1 | 43,74 | 53,19 | 51,31 | 49,22 | 49,47 ± 0,50 |
+| D γ3 | 46,19 | 54,41 | 49,96 | 44,76 | 49,09 ± 0,58 |
+| D γ1 | 45,51 | 54,22 | 50,44 | 49,23 | 49,91 ± 0,56 |
+
+**Conclusão:** nenhuma dinâmica simples chega perto: melhor (C γ3) 52,69, 12,3 pontos abaixo; o Transformer ganha 17,9 sobre copy-last, os simples 2–5,6. A maior diferença é MMD (75,7 vs ≤57) e variograma.
+**Limitações:** os baselines não mudam proporções de grupo nem dispersão (o Transformer muda), então parte da diferença é estrutural; uma seed de encoder; ε/iterações do OT e γ não varridos; só passo único (o salto de 2 dias não foi testado).
+**Decisão:** alerta não disparado; Transformer mantido.
+
+## E097 — Diagnóstico da queda de ribossomais na candidata E12.5 (2026-11-11, só leitura)
+**Pergunta:** a % de Rpl/Rps na candidata (6,9–7,0%) vs real (12,9 / 12,9 / 10,8% em E8.5/E9.5/E10.5) é tendência real seguida pelo modelo ou artefato de um passo? Critérios declarados antes: (a) tendência = proxy de passo único dentro de ±1 de 10,9 e queda por passo na produção ≈ real (~2/dia); (b) artefato = proxy < 9,9 ou queda concentrada num passo/filtro.
+**Código:** `src/scripts/run_e097_ribo_diag.py` (Sonnet, revisado; conferência independente na candidata E094: ribo 7,02%, mt 8,15%); teste `tests/test_e097_ribo_diag.py` (3 passam). Comando `uv run --no-sync python -m src.scripts.run_e097_ribo_diag` (40 s). Genes: prefixo `^Rp[ls]` = 101 (reproduz o levantamento; versão estrita de 84 muda ≤0,2), mt- = 13. Real: 3.000 células/estágio, seed 0; classes do real = rótulos oficiais, do previsto = kNN do E094. Saídas `outputs/population_transformer/E097/`.
+**Resultados (mediana % ribo / genes por célula):** real E8.5 12,9 / 3.842; E9.5 12,9 / 3.876; E10.5 10,8 / 2.898. Proxy 1 passo 11,2. Proxy 2 passos 13,2–14,5 (γ 1,5/1,5, 2/2, prod). Produção: E10.5 in-sample 11,8 → E11.5 9,6 → E12.5 7,2 → mid15 6,9 → corte 6,9 → E094 7,0. mt- fica 8,7–8,9 na produção (real E10.5 7,6).
+**Decomposição (média):** real E9.5→E10.5 −2,32 (composição −0,70, dentro da classe −1,62); E10.5→E11.5 previsto −2,14 (−0,23 / −1,91); E11.5→E12.5 −2,27 (+0,04 / −2,31); filtro mid15 −0,46; corte e kNN ≈ 0.
+**Por classe:** queda dentro de todas as classes (coração 12,5 → 9,4 → 7,2). Sangue previsto no E12.5 tem ribo 0,0 (células dominadas por globina; real E10.5 9,2), mas é 5% das células.
+**Conclusão:** critério (a), formalmente: a queda é ~2,1–2,3 pontos por passo, distribuída nos dois passos e dentro das classes, igual à queda real E9.5→E10.5; filtro e corte quase não contribuem. **Ressalva do agente principal:** a queda real E9.5→E10.5 coincide com o salto técnico de detecção (3.876 → 2.898 genes/célula, E088) e é sobretudo dentro da classe; se for técnica (lote/profundidade do E10.5), o modelo a extrapola duas vezes e o E12.5 real pode ficar mais perto de 11–13% do que de 7%. Não há como medir localmente. O proxy de 2 passos, ao contrário, sobe ribo (13–14,5), sinal de que o passo intermediário não reproduz a queda.
+**Decisão (responsável, 2026-11-11):** manter a candidata sem ajuste de ribossomais.
+
+## E098 — γ por grupo × gene escolhido por acerto calibrado, não por tamanho da mudança (2026-11-12, só inferência)
+**Hipótese (do responsável):** dar γ 2 aos genes que o modelo **acertou** e γ 1 ao resto ("reforçar o que sabemos que está certo, reduzir o incerto") melhora o total e sobretudo a *direction*, e o ranking por acerto supera o ranking por |mudança| do E092/E093.
+**Código/estado:** `src/scripts/run_e098_acc_weights.py` (agente principal), branch `togs` sobre `c9f5f11`, não commitado. Reaproveita `make_hook` do E093 (braço mud) e o `group_hook` do decoder; nenhuma mudança no pipeline.
+**Configuração:** bancada idêntica ao E093 (proxy 2 passos E8.5→E9.5 prev→E10.5 prev, modelo seed 53, γ 1,5, gate all f0,5, corte 0,3, sorteios 42/43/44, gabarito = metade A do placar, seed 42). **Calibração sem E10.5:** passo único E8.5 real → E9.5 previsto (5.000 células, sorteio 7, γ 1,5, gate, sem gancho) vs E9.5 real (subamostra do placar). Por grupo K-means k (clusterer fixo, rótulo da âncora): dp_k = média prevista − média da origem; dt_k = média das células E9.5 reais atribuídas a k − média da origem. C_k (acertou) = mesmo sinal e |dt_k| ≥ p80 entre genes detectados (≥1% na origem ou no alvo); W_k (errou) = sinal oposto, mesmo critério. Grupos com <30 células em origem/previsão/alvo usam o conjunto global (19 de 32 grupos com conjunto próprio). Pesos aplicados depois do gate, w = γ/1,5.
+**Braços:** ctl_g15 (receita da candidata); mud_top20_t2_r1 (E093); **acc_grp_t2_r1 (principal)**: γ2 em C_k, γ1 resto; acc_glob_t2_r1: C global; acc_grp_t2_r1_w05: + γ0,5 em W_k; rand_grp_t2_r1: genes aleatórios em mesmo número que C_k (seed 0).
+**Critérios declarados antes de rodar (braço principal):** (a) total > ctl + 1; (b) direction ≥ ctl + 1; (c) total ≥ mud_top20; (d) total > rand + 1.
+**Calibração:** global 2.743 acertos / 275 erros (90,9% de sinal certo nos genes que mudam muito); por grupo mediana 2.258 / 748 (75,4%).
+**Resultados (média de 3 sorteios; LB local):**
+| braço | total ± dp | DE | direction | MMD | variograma | genes/cél |
 |---|---|---|---|---|---|---|
-| **A0** | 0,371 | 0,382 | **0,02129** | **0,000975** | **0,388** | 0,738 |
-| M0 composição | 0,161 | 0,399 | 0,02245 | 0,001045 | 0,393 | 0,882 |
-| M1 + deslocamento | **0,452** | 0,450 | 0,02737 | 0,001215 | 0,471 | 0,881 |
-| M1f + piso β | **0,452** | **0,455** | 0,02740 | 0,001288 | 0,471 | 0,744 |
-
-**Leitura:** (1) As marginais previstas a partir das distribuições reais por grupo da fonte são piores, para o variograma, que as marginais implícitas do A0: M0 (0,001045) fica entre copy_last (0,001341) e A0. A distribuição do gene dentro do grupo muda entre estágios, e o A0 (âncora + mudança decodificada + piso β) captura isso melhor do que a composição sozinha. (2) Realizar a mudança média sobretudo pela fração de células expressas (α≈0,8) eleva muito DE (+22%) e direção (+18–19%), mas piora MMD (+29%), energia (+21%) e variograma (+25%). (3) Manter o piso β (M1f) não recupera o variograma neste contexto. Ressalva: M1 local é otimista (α calibrado na mesma transição; são só 6 números).
-
-**Decisão:** gate não atendido; nenhum E10.5 gerado. A0 (seed43 β=0,01, 55,21) segue como melhor. **Atualização 2026-10-20: o responsável decidiu submeter M1 como sondagem de LB, apesar do gate local negativo**; geração final, sanidade e previsões registradas em `docs/NEXT_STEPS.md` ("Fila de submissões E10.5"), a cargo de outro agente. O ganho de DE/direção de M1 é sinal novo; uma eventual continuação (ex.: aplicar M1 só aos genes de maior |Δμ| e manter A0 no resto) exige novo pré-registro.
-
-- **LB e053_m1_shift_seed43** (2026-10-21T00:19:45+00:00, submissão `76f5808e17e0497ab65e1853e58d9b4b`): status `scored`; total **55.6221** (DE 48.2912, direção 60.0791, MMD 60.5251, variograma 51.8598); rank 146/367; referência 55.21 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-
-### E054 — Diagnóstico de γ por grupo (análise local, sem geração)
-
-**Hipótese:** o erro de magnitude do Transformer varia por grupo K-means de forma consistente entre checkpoints, justificando γ_k por grupo em vez de γ global.
-
-**Código/estado:** árvore de trabalho sobre `fefd041`. Script `src/scripts/diagnose_e054_group_gamma.py` (representação idêntica a E036/E040/E043, seed 42; 24 checkpoints small seeds 42–65 com encoder/K-means compartilhados). Comando: `uv run --no-sync python -m src.scripts.diagnose_e054_group_gamma` (pico 3,6 GB RSS). Saída `outputs/population_transformer/E054/{diagnostics,config}.json`.
-
-**Método:** por grupo k, γ_k* = ⟨Δpred_k, Δtrue_k⟩/‖Δpred_k‖² nos centros latentes (Δ = centro − centro fonte; fonte = pool E8.5 2.048, alvo = 512 células E9.5 held-out, sem pareamento). Grupos válidos: ≥10 células na fonte e no alvo (20/32). Bootstrap de 200 sobre células alvo; ganho honesto por 50 split-halves (ajusta γ numa metade, mede resíduo na outra) para γ global, γ_k e γ_k com shrinkage λ∈{1,4,16}. Lado E10.5 (sem alvo): razão ‖Δpred(E9.5→E10.5)‖/‖Δtrue(E8.5→E9.5 treino)‖.
-
-**Resultados (medianas sobre 24 checkpoints):**
-- γ global local ótimo ≈ 0,33–0,43 (seeds 53/43/42); γ_k* < 1 em todos os grupos e checkpoints (mediana 0,15–0,69).
-- Spearman de γ_k* entre checkpoints 0,71 (IQR 0,65–0,77): o perfil relativo entre grupos é estável.
-- Redução do resíduo held-out frente a γ=1: global 0,531; por grupo 0,549; shrunk λ=1 0,549; λ=4 0,542; λ=16 0,535. Por grupo vence o global em 98–100% dos splits, mas o ganho é ≈+1,8 p.p.
-- IC95% de γ_k exclui o γ global em 9/20 grupos (mediana).
-- Spearman γ_k* × razão de deslocamento E10.5: −0,71 (grupos em que o modelo extrapola mais são os que localmente ele exagera).
-
-**Conclusão:** o nível absoluto local (γ≈0,4) contradiz o leaderboard (γ 0,5 < 1 < 1,25 em E040); o local mede o ajuste E8.5→E9.5 (E046), não a extrapolação, logo não serve para fixar o nível. O perfil relativo por grupo é consistente mas o ganho local sobre o global é pequeno.
-
-**Decisão proposta (não executada):** γ_k = γ_LB · r_k, com r_k = γ_k*/γ_global* (mediana entre checkpoints, shrinkage λ=1, normalizado para média ponderada 1) e γ_LB escolhido pelo leaderboard (1,25, melhor conhecido). Testar no checkpoint seed43 β=0,01 com uma submissão; depende de autorização do responsável.
-
-**Candidata E10.5 (2026-10-21, autorizada pelo responsável).** Flag default-preservante `--group-gamma-json` em `run_e031_selective_activation.py` (`scale_prediction` aceita um γ por grupo); teste novo em `tests/test_e040_gamma.py` (4 passam). Perfil `outputs/population_transformer/E054/group_gamma_lb1.25.json`: mediana dos γ_k* dos 24 checkpoints, shrinkage λ=1 (n_k = células alvo/10) para o γ global local mediano 0,376, r_k = γ_k/γ_global, normalizado para média ponderada 1 nos 20 grupos válidos, r_k=1 nos 12 restantes; γ_k = 1,25·r_k ∈ [0,66; 2,03]. Comando: `uv run --no-sync python -m src.scripts.run_e031_selective_activation --output-dir outputs/population_transformer/E054/seed43_groupgamma_lb1.25_beta0.01 --small-checkpoint outputs/population_transformer/E040/train_modelseed43/small_checkpoint.pt --models small --zero-change-scales 0.01 --group-gamma-json outputs/population_transformer/E054/group_gamma_lb1.25.json --latent-dim 32 --groups 32 --seed 42 --threads 4 --device auto --final-e10 --n-cells 1500 --final-source-pool-cells 5000`. Arquivo `e10_5_small_zero_0.01_1500.h5ad`, SHA-256 `863cfe37…52a09c9`, 1500×32285 float32, finitos, ≥0, zeros 0,733; |Δpseudobulk| médio frente a `E040/seed43_g1.25_beta0.01` (LB 56,81) 0,0075. **Critério pré-registrado:** total LB > 56,81 (γ global 1,25 no mesmo checkpoint/β). Aguardando LB.
-
-- **LB e054_seed43_groupgamma_lb1.25_beta0.01** (2026-10-21T12:59:33+00:00, submissão `e4a65f3f30f8417385de10642d08d8c3`): status `scored`; total **56.0249** (DE 49.891, direção 56.9606, MMD 62.9841, variograma 52.084); rank 136/368; referência 56.81 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-**Leitura do LB (2026-10-21):** 56,02 vs 56,81 do γ global 1,25 no mesmo checkpoint/β — critério NÃO atendido; pior nos quatro componentes (DE 49,9/50,0; direção 57,0/58,4; MMD 63,0/63,7; variograma 52,1/53,1). **CONCLUÍDO_NEGATIVO:** o perfil relativo de γ por grupo estimado em E8.5→E9.5 não transfere para E10.5; o local volta a falhar como seletor (E046). Mantém-se γ global 1,25 (56,81). Não variar λ/nível deste perfil sem nova hipótese.
-
-### E055 — γ por grupo pela continuidade da trajetória (base seed43 β=0,01)
-
-**Hipótese:** grupos cuja extrapolação prevista E9.5→E10.5 continua a direção observada em E8.5→E9.5 seguem um programa persistente e merecem γ maior; grupos que viram merecem γ menor. Perfil sem alvo e sem score local (lição do E054).
-
-**Regra pré-registrada (antes de calcular):** c_k = cos(u_k, v_k), u_k = deslocamento previsto pelo seed43 a partir do pool E9.5 5.000, v_k = deslocamento observado entre os centros de treino E8.5/E9.5; c_k = 0 se o grupo tem <10 células em algum dos três estados. r_k = 1 + 0,5·c_k, média ponderada 1 pelas proporções do pool E9.5; γ_k = 1,25·r_k. Gate: não submeter se Spearman(r_k, r_k E054) > 0,5. Critério: LB > 56,81.
-
-**Código/comandos:** `src/scripts/diagnose_e055_continuity_gamma.py` (`uv run --no-sync python -m src.scripts.diagnose_e055_continuity_gamma`); geração com `run_e031_selective_activation` igual ao E054 trocando `--group-gamma-json outputs/population_transformer/E055/group_gamma_lb1.25.json` e `--output-dir outputs/population_transformer/E055/seed43_continuity_lb1.25_beta0.01`. Saídas em `outputs/population_transformer/E055/`.
-
-**Resultados do perfil:** 26/32 grupos válidos; c_k do seed43 entre 0,51 e 0,79 nos válidos (todos positivos: a extrapolação segue a direção observada); estabilidade de c_k entre os 24 checkpoints Spearman mediano 0,49; Spearman com o r_k do E054 0,41 (gate aprovado); γ_k ∈ [0,97; 1,37]. Na prática o perfil dá ≈1,3 aos grupos válidos e 0,97 aos 6 grupos pequenos. Arquivo E10.5 SHA-256 `1bebf137269dc3f0fdde26d9f3b51e3456b4748ec7389766de2064398aed41ba`, 1500×32285 float32, finito, ≥0.
-
-- **LB e055_seed43_continuity_lb1.25_beta0.01** (2026-10-21T13:08:02+00:00, submissão `aad026b6dcb04f809f67f701cf4aab27`): status `scored`; total **56.7889** (DE 49.5608, direção 58.7391, MMD 64.1837, variograma 52.2939); rank 136/368; referência 56.81 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-**LB (2026-10-21, submissão `aad026b6…`):** total **56,79** vs 56,81 (γ global 1,25): critério NÃO atendido, empate dentro do ruído do avaliador (≈0,04). Componentes vs referência: DE 49,56/50,00; direção 58,74/58,37; MMD 64,18/63,66; variograma 52,29/53,07. Diferente do E054 (pior em tudo): continuidade sobe direção e MMD, perde DE e variograma. **CONCLUÍDO_NEUTRO.** Nota: o perfil é quase "γ≈1,3 nos grupos válidos e 0,97 nos pequenos", logo confunde continuidade com atenuar grupos raros. A anotação automática falhou (sem linha E055 no STATUS) e foi feita à mão.
-
-### E056 — γ por grupo pela concordância entre checkpoints (tática 1; não submetido)
-
-**Hipótese:** grupos em que os 24 checkpoints (seeds 42–65, encoder/K-means compartilhados) concordam no deslocamento E9.5→E10.5 têm sinal e merecem γ maior; os discordantes são ruído de treino e devem ser atenuados (shrinkage tipo James–Stein).
-
-**Regra pré-registrada:** SNR_k = ‖média_s D_sk‖² / Σ_dim var_s D_sk; r_k = SNR_k/(SNR_k+λ), λ = mediana do SNR nos grupos válidos (≥10 células em E8.5/E9.5 treino e no pool); média ponderada 1 (proporções do pool E9.5) só nos válidos; inválidos r_k = 1; γ_k = 1,25·r_k no seed43 β=0,01. Gate: Spearman(r_k, r_k E055) ≤ 0,5. Critério: LB > 56,81.
-
-**Código/comando:** `src/scripts/diagnose_e056_agreement_gamma.py` (`uv run --no-sync python -m src.scripts.diagnose_e056_agreement_gamma`), que também gera o perfil do E057. Saídas em `outputs/population_transformer/E056/`.
-
-**Resultado:** λ = 1,02; Spearman SNR × tamanho do grupo −0,17 (não é efeito de tamanho); Spearman com o r_k do E055 0,53 (**gate reprovado**) e com o r_k do E054 0,83. **NÃO SUBMETIDO:** o perfil por concordância praticamente reproduz o perfil local do E054 (56,02, negativo). Leitura: os grupos que o modelo exagera localmente são os de menor concordância entre seeds.
-
-### E057 — Perfil E054 invertido (tática 3, checagem de sinal post hoc)
-
-**Hipótese (post hoc, definida após o LB do E054):** se o perfil local do E054 tem sinal real, mas invertido para a extrapolação, então r_k = 1/r_k(E054) supera o γ global. Escolha posterior ao resultado, portanto exposta a ajuste ao leaderboard; registrada como checagem de sinal e não como seleção.
-
-**Regra:** r_k = 1/r_k(E054), média ponderada 1 nos 20 grupos válidos do E054 (pesos = células alvo do E054), demais r_k = 1; γ_k = 1,25·r_k ∈ [0,71; 2,17]; seed43 β=0,01. Pela correlação 0,83 entre E054 e E056, equivale aproximadamente a amplificar os grupos de baixa concordância entre seeds. Critério: LB > 56,81.
-
-**Comando:** geração como no E054 com `--group-gamma-json outputs/population_transformer/E057/group_gamma_lb1.25.json --output-dir outputs/population_transformer/E057/seed43_inv054_lb1.25_beta0.01`. Arquivo SHA-256 `8bc1312e1daa2129b4a2630b4d701b2bcb751c42d7bd8aa7dc6b9cfa12e6c149`, 1500×32285 float32, finito, ≥0, zeros 0,730.
-
-- **LB e057_seed43_inv054_lb1.25_beta0.01** (2026-10-22T00:48:48+00:00, submissão `0d34356d0e094a279ee2f6ea355df3b9`): status `scored`; total **56.9657** (DE 50.2225, direção 59.0994, MMD 63.7004, variograma 52.6256); rank 132/369; referência 56.81 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-**Leitura do LB E057:** 56,97 vs 56,81 (+0,16, acima do ruído ≈0,04 do avaliador); DE 50,22/50,00; direção 59,10/58,37; MMD 63,70/63,66; variograma 52,63/53,07. **Novo melhor total, mas post hoc e pequeno.** Somado ao E054 (perfil direto 56,02), o sinal é consistente: amplificar os grupos que o modelo exagera localmente e que têm pouca concordância entre seeds ajuda, e atenuá-los prejudica. Hipótese para testar com regra nova pré-registrada: o local mede sobreajuste de E8.5→E9.5 e esses grupos são justamente os que mudam mais em E10.5. Variograma cai em E055 e E057: custo comum de γ>1,25 em parte dos grupos.
-
-**Leitura γ global alto (2026-10-21, seed43 β=0,01, pedido do responsável):** γ 1,25 → 1,5 → 2: 56,81 → 57,07 → **57,30** (novo melhor). MMD sobe de forma monotônica (63,7 → 64,9 → 65,6); direção cai (58,4 → 57,7 → 57,3); DE ≈50; variograma 53,1/52,5/53,4. O melhor γ está na borda da grade, e a regra do E040 manda estender (2,5; 3). O ganho de E057 (+0,16, perfil com média ponderada 1,25) é menor que o de só subir o nível global, logo a vantagem do γ por grupo continua não demonstrada.
-
-**Extensão da grade γ (2026-10-21, pedido do responsável):** seed43 β=0,01 γ=2,5 → 56,15 (DE 51,13; direção 56,64; MMD 63,55; variograma 50,69), pior que γ=2 (57,30): curva 1,25/1,5/2/2,5 = 56,81/57,07/57,30/56,15, pico em 2 (γ=3 não testado). Modelo menor E052 d32_h4_l1 seed51 com γ=2 → 53,22 (46,03/53,77/61,14/49,63) vs 52,96 em γ=1: γ alto ajuda pouco nesse checkpoint e ele segue bem abaixo do seed43. Arquivos em `outputs/population_transformer/E040/seed43_g2.5_beta0.01/` e `E040/e052_d32_h4_l1_seed51_g2_beta0.01/`. Melhor segue seed43 β=0,01 γ=2 (57,30).
-
-### E058 — Transformer medium na representação do seed43, γ=2 (pré-registrado 2026-10-21)
-
-**Hipótese:** um Transformer maior (medium) na mesma representação PCA32/K32 seed42 extrapola melhor que o small com o melhor γ. Os medium existentes (E029/E033) usam outra representação (E033 com `_ex`) e não são compatíveis. **Desenho:** `run_e029_grouped_official --models medium --model-seed S --latent-dim 32 --groups 32 --seed 42 --threads 4` para S∈{42,43,53}, escolha pela menor val loss (H1 do E043), geração β=0,01 γ=2, 1.500 células. Critério: LB > 57,30.
-
-- **LB e058_medium_seed43_g2_beta0.01** (2026-10-22T01:11:43+00:00, submissão `8d3a21953f424714b5ce23abf89cc1cf`): status `scored`; total **47.0293** (DE 41.0914, direção 48.856, MMD 50.6367, variograma 46.7572); rank 116/369; referência 57.3 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-### E059 — γ=2 no segundo melhor checkpoint (seed53)
-
-**Hipótese:** o ganho de γ=2 (seed43: 55,21 → 57,30) é geral entre checkpoints e não sorte do seed43; importante para E12.5. **Desenho:** checkpoint `E043/train_modelseed53` (LB 54,01 em γ=1 β=0,01), β=0,01, γ=2. Critério de generalização: ganho ≥ +1,0 sobre 54,01; de melhor: > 57,30.
-
-- **LB e059_seed53_g2_beta0.01** (2026-10-22T01:07:02+00:00, submissão `0ebaf0a2b3374a079bd35fb95bc88b2c`): status `scored`; total **56.5337** (DE 47.6791, direção 56.2589, MMD 63.9206, variograma 56.8652); rank 126/369; referência 57.3 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-### E060 — Perfil por grupo E057 no nível γ=2
-
-**Hipótese:** o perfil E057 (1/r_k do E054, +0,16 em nível 1,25) acrescenta ganho em cima do melhor nível global. **Desenho:** γ_k = 2·r_k(E057) ∈ [1,13; 3,47], seed43 β=0,01; perfil `outputs/population_transformer/E060/group_gamma_lb2.json`. Critério: > 57,30 (γ=2 global).
-
-- **LB e060_seed43_inv054_lb2_beta0.01** (2026-10-22T01:08:52+00:00, submissão `aa492fd6ecc84532a4a4a1484f18e191`): status `scored`; total **58.2302** (DE 50.9021, direção 58.6389, MMD 66.3801, variograma 54.6544); rank 116/369; referência 57.3 → acima. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-**Resultados E058–E060 (2026-10-21):**
-- **E058 medium:** val loss seeds 42/43/53 = 0,0152/0,0104/0,0124 (épocas 145/119/130, early stop), muito pior que o small (0,0049). Escolhido seed43 → LB **47,03** (41,09/48,86/50,64/46,76). NEGATIVO: o medium não aprende bem com 1.024 células por estágio; o small segue preferível.
-- **E059 seed53 γ=2:** LB **56,53** (47,68/56,26/63,92/56,87) vs 54,01 em γ=1 (+2,52). Generalização de γ=2 CONFIRMADA em um segundo checkpoint (o seed43 ganhou +2,09); o seed53 tem o maior variograma até agora (56,87).
-- **E060 perfil E057 × 2:** LB **58,23 (novo melhor)** (50,90/58,64/66,38/54,65) vs 57,30 de γ=2 global (+0,93, ganho em todos os componentes). O perfil por grupo (amplificar grupos que o modelo exagera localmente e com baixa concordância entre seeds) acrescenta sobre o nível global, e mais em nível 2 que em 1,25 (+0,16). Ressalva: o perfil nasceu post hoc (E057); E060 é a primeira confirmação, pré-registrada, de que o perfil transfere para outro nível.
-
-### E061 — E060 com PCA linear (sem Nyström)
-
-**Hipótese:** o Nyström-RBF (256 landmarks, γ=0,002) antes do PCA não é necessário; com PCA linear direto 512 → 32 na mesma entrada z-normalizada, a cadeia do E060 iguala ou supera 58,23. **Desenho (pré-registrado 2026-10-26, pedido do responsável):** `--encoder linear` (`LinearPCAEncoder`, PCA sklearn seed 42; decoder ridge 0,01 inalterado). Como espaço latente, grupos K-means e checkpoints mudam, toda a cadeia é refeita: 24 checkpoints small (model seeds 42–65; dados/encoder/K-means seed 42) → diagnóstico E054 (`--checkpoints-dir`) → perfil E054 invertido (E057) × 2 via `src/scripts/build_e061_group_gamma.py` → geração seed43 β=0,01, 1.500 células, pool final 5.000. Critério: LB total vs 58,23 (E060); ≥ 58,23 → PCA linear basta, Nyström vira complexidade dispensável; < 58,23 → Nyström mantido. Limitação: perfis E054/E057 originais não estão mais em `outputs/`, então o construtor de perfil não pôde ser conferido bit a bit contra o perfil Nyström.
-
-- **LB e061_linearpca_seed43_inv054_lb2_beta0.01** (2026-10-26T17:59:19+00:00, submissão `71ded07fe63a4576bbec8da09cc3d386`): status `scored`; total **52.565** (DE 45.5642, direção 54.1944, MMD 56.6695, variograma 53.1227); rank 133/398; referência 58.23 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-**Resultado E061 (2026-10-26):** LB **52,57** (DE 45,56 / direção 54,19 / MMD 56,67 / variograma 53,12) vs 58,23 do E060 → **−5,67, NEGATIVO**, perda em todos os componentes (maior no MMD, −9,71). Treino: 24 checkpoints em ~43 s cada (melhor época 62–155; val loss 1,63–1,83, sem comparação direta com o Nyström porque a escala do latente muda). Diagnóstico E054 no espaço linear: γ global mediano 0,79 (só 19 grupos válidos), perfil invertido ×2 bem mais plano, γ_k ∈ [1,66; 2,35] vs [1,13; 3,48] no E060. Saída validada: 1500×32285, float32, finita, ≥0, mesma ordem de genes do E060; SHA-256 `3ac70cc0bc92…`. Artefatos em `outputs/population_transformer/E061/` (checkpoints, `diag/diagnostics.json`, `group_gamma_lb2.json`, saída e logs) e fila `configs/submission_queue_e061.json`. **Conclusão:** o Nyström-RBF não é complexidade dispensável. O PCA linear direto piora a distribuição gerada, e o nível γ=2 (calibrado no espaço Nyström) também não transfere, porque o γ local ótimo no espaço linear é < 1. **Decisão:** manter Nyström + PCA como encoder padrão; o PCA linear fica disponível via `--encoder linear` apenas para diagnóstico.
-
-### E062 — Efeito isolado do encoder: PCA linear × Nyström em γ=1
-
-**Hipótese:** a perda do E061 (−5,67) mistura o efeito do encoder com o de γ=2 e do perfil, ambos calibrados no espaço Nyström. Sem amplificação (γ=1 global, sem perfil), a diferença entre PCA linear e Nyström + PCA mede só o encoder. **Desenho (pré-registrado 2026-10-26, pedido do responsável):** checkpoint `E061/train_modelseed43` (PCA linear), `--magnitude-gamma 1`, sem `--group-gamma-json`, β=0,01, seed 42, 1.500 células, pool 5.000. Controle já submetido: Nyström seed43 γ=1 β=0,01 = **55,21**. Critério: ≥ 55,21 → o encoder não é a causa da perda do E061 (a culpa é da calibração de γ); < 55,21 → o Nyström contribui por si só.
-
-- **LB e062_linearpca_seed43_g1_beta0.01** (2026-10-26T18:04:47+00:00, submissão `28a45a3a753542d5bc2f3c30121a105c`): status `scored`; total **50.8304** (DE 45.1101, direção 54.1795, MMD 52.7702, variograma 50.8848); rank 133/398; referência 55.21 → não supera. Anotado automaticamente por `src/scripts/submit_queue.py`.
-
-**Resultado E062 (2026-10-26):** LB **50,83** (DE 45,11 / direção 54,18 / MMD 52,77 / variograma 50,88) vs Nyström nas mesmas condições 55,21 (49,7/57,8/60,3/51,2) → **−4,38, NEGATIVO** para o PCA linear, perda em todos os componentes (maior no MMD, −7,5). SHA-256 `24b65cdd46fb…`; config confirma `magnitude_gamma` 1,0 e sem perfil; fila `configs/submission_queue_e062.json`. **Decomposição da perda do E061 (−5,67):** ≈ −4,4 vem só do encoder (E062 vs controle γ=1); o restante (≈ −1,3) vem de o ganho de γ=2 + perfil ser menor no espaço linear (+1,74, de 50,83 para 52,57) do que no Nyström (+3,02, de 55,21 para 58,23). **Conclusão:** o Nyström-RBF contribui por si só, sem depender da calibração de γ. **Decisão:** Nyström + PCA segue como encoder; encerrar a linha do PCA linear.
-
-### Registro de comunicação V005 — Slides de continuação E052–E060
-
-**Data:** 2026-10-26. **Objetivo:** apresentação de continuação pedida pelo responsável, no padrão de `presentations/virtual_embryo_E32/`, cobrindo apenas: como o Nyström + PCA é aplicado e por quê; testes de arquitetura (E052/E058, só LB, sem val loss); γ global (E040/E059) e a falha do score local em escolhê-lo (E054/E046); γ por grupo (E055, E057 + E060). Comunicação, sem novo ID experimental e sem avanço de marco.
-
-**Configuração/fontes:** LB copiado de `docs/EXPERIMENTS.md` (linhas anotadas por `submit_queue.py`); perfil γ do E060 lido de `outputs/population_transformer/E060/group_gamma_lb2.json`; parâmetros contados instanciando `GroupTransitionTransformer` (small 77.505; medium 550.977; d32·2 22.401; d32·1 13.857). Nenhum treino, scorer, inferência ou leitura de `.h5ad`. Sem uso de Ollama/opencode.
-
-**Comandos:** `uv run --no-sync python presentations/virtual_embryo_E60/build.py`; `node presentations/virtual_embryo_E60/render.mjs` com Playwright/Chromium e libnss3/libnspr4/libasound instalados no scratchpad da sessão (fora do repositório).
-
-**Artefatos/validação:** `presentations/virtual_embryo_E60/` — HTML autossuficiente, PDF de 12 páginas, roteiro por slide, `data/leaderboard.csv`, `data/perfil_gama_E060.csv`, `fontes.json` (SHA-256), capturas e `validation.json` (navegação ok; 0 violações de layout nos 12 slides). Inspeção visual corrigiu marcadores de seta ocultos (IDs duplicados), transbordamento do slide 6, legendas sobrepostas e "γ" em caixa alta. **Revisão 2026-10-26 (pedido do responsável):** paleta só verde/vermelho (azul só para células), rodapé sem fontes, arquiteturas descritas por camadas/largura/parâmetros em tabela (sem "small/medium/d32"), "leaderboard" em vez de "LB", "seed" em vez de "checkpoint", slide do E055 redesenhado (grupo que segue reto × grupo que faz curva); 0 violações de layout.
-
-**Limitações:** desenhos do Nyström e de γ são esquemáticos; perfis E054/E055/E057 não estão mais em `outputs/` (E057 representado via E060 = mesmo r_k × 2); nunca houve comparação direta Nyström + PCA × PCA linear no LB.
-
-### E063 — Score local E10.5 idêntico ao leaderboard
-
-**Data:** 2026-10-27. **Hipótese:** com o E10.5 liberado pela organização (`data/E105.h5ad`, baixado como `E10.5_RNA.h5ad`; 24.979 células × 32.285 genes, log1p CP10k, X CSC; amostras _1 8.957 / _2 4.204 / _3 11.818) é possível reproduzir localmente o LB T1:val. **Estado do código:** branch `togs`, `src/scripts/score_e105_local.py` (corte do servidor é o padrão; `--full` usa os arquivos completos); versão para colegas `src/scripts/score_local.py` (`score_local(local_e105, previsao, local_e95)`, pico ~1,5 GB, ~15–20 s), commitada no master em `c5ff390`. **Seed:** 0 (subamostra, `split_half` e métricas). **Uso de dados:** E10.5 real apenas para avaliação local (ver `DATA_POLICY.md`, D013); não entra em previsões nem em treino.
-
-**1ª tentativa (falhou):** `veckit.score(T1)` com E10.5 completo como alvo e E9.5 completo como referência. A ordem das 3 submissões foi preservada, mas os valores não: local 56,77 / 52,18 / 51,30 vs LB 58,23 / 52,57 / 50,83; `copy_last` local MMD 0,07888 / variograma 0,005197 vs pisos oficiais 0,08359 / 0,005219. O `veckit.score` original consumiu ~27 GB e causou OOM que derrubou a WSL (incidente); desde então todo job pesado roda via `systemd-run --user` com `MemoryMax`.
-
-**Testes negativos (nenhum reproduziu):** subconjuntos por amostra do E10.5; metades/frações aleatórias; filtros de genes; referência E9.5 só da amostra 1; grade de pesos de mistura por amostra (melhor erro máximo de direção 0,016, superfície plana); veckit 0.1.2 é a versão mais recente do PyPI.
-
-**Solução:** a página https://virtualembryo.ai/challenge/data diz que o scorer subamostra cada estágio a 10% e divide o alvo ao meio; https://virtualembryo.ai/challenge/panels/index.json (T1:val) dá `truth_cells` 1249, `ref_cells` 1706, `min_cells` 1000, `max_cells` 5118. Receita encontrada por busca de semente (seed 0): `idx = np.sort(np.random.default_rng(0).choice(n, round(0.1 n), replace=False))` para E9.5 (1.706) e E10.5 (2.498); `a, b = split_half(2498, seed=0)`; alvo = E10.5_sub[a] (1.249 células, na ordem de `a`); teto = E10.5_sub[b] contra o alvo; `copy_last` = referência subamostrada.
-
-**Verificação:** reproduz exatamente as 6 âncoras oficiais (teto 0,8464 / 0,7901 / 0,00406 / 0,000158; piso MMD 0,08359 / variograma 0,005219) e as 3 submissões ainda em disco, com SHA-256 idêntico ao submetido, nos 4 componentes e no total com 4 casas: E060 58,2302 (50,9021 / 58,6389 / 66,3801 / 54,6544), E061 52,5650, E062 50,8304.
-
-**Artefatos:** `outputs/analysis/e105_local_lb/` (`server_split.json`, `server/*.json`, `fingerprint*.json`, `seed_search*`, `panels_index.json`).
-
-**Conclusão:** o LB T1:val agora pode ser calculado localmente em segundos, o que substitui o proxy E8.5→E9.5 (E046, sem correlação com o LB). **Decisão/cuidado:** o alvo tem 1.249 células fixas; selecionar configurações só por ele é sobreajustar a validação, e o teste final (T1:test, E12.5) é outro alvo. Reportar também o score contra o E10.5 completo (`--full`) ou outras metades como checagem de robustez. Uso para treino depende da confirmação do opt-in P3 pelo responsável.
+| ctl_g15 | 58,96 ± 0,50 | 48,1 | 58,1 | 65,8 | 63,4 | ~3.660 |
+| mud_top20_t2_r1 | **60,56 ± 0,68** | 48,6 | 58,6 | 67,9 | 67,0 | ~3.530 |
+| acc_grp_t2_r1 | 59,55 ± 0,10 | 48,6 | 58,1 | 66,5 | 64,6 | ~3.640 |
+| acc_glob_t2_r1 | 59,90 ± 0,17 | 48,1 | 58,6 | 67,3 | 65,1 | ~3.630 |
+| acc_grp_t2_r1_w05 | 58,95 ± 0,99 | 48,1 | 57,7 | 65,6 | 64,1 | ~3.640 |
+| rand_grp_t2_r1 | 55,48 ± 0,64 | 48,1 | 56,9 | 59,4 | 57,1 | ~3.750 |
+**Sanidade:** ctl e mud reproduzem o E093 exatamente (58,96 / 60,56).
+**Critérios (braço principal):** (a) +0,59 — falha; (b) direction +0,0 — falha; (c) 59,55 < 60,56 — falha; (d) +4,07 sobre rand — passa. **Conclusão: NEGATIVO.**
+**Leitura:**
+1. A *direction* não se move em nenhum braço (57,7–58,6; ±0,5 do controle). Reescalar a mudança por gene com fatores positivos quase não altera os postos que a métrica (correlação parcial de Spearman do logFC do pseudobulk) usa.
+2. O ranking por acerto calibrado na transição anterior fica **abaixo** do ranking por tamanho previsto na transição corrente. Interpretação provável: os genes que mudaram certo em E8.5→E9.5 não são os que mais mudam em E9.5→E10.5; o tamanho previsto na transição corrente carrega mais informação que o acerto na anterior.
+3. Encolher os genes errados (w05) piora (−0,6 vs acc_grp; direction −0,4): o "incerto" também carrega sinal útil.
+4. O ganho que existe vem de MMD/variograma, como no E092/E093, e não de DE/direction. A previsão do responsável de que DE/variograma cairiam não se confirma (variograma sobe com mais γ, DE estável).
+5. O controle aleatório cai ~3,5 abaixo do ctl porque γ1 recai sobre a maioria dos genes que mudam (≈ γ1 global, cf. E087 g1 50–52): confirma que **onde** se aplica o γ importa, não só a média.
+**Limitações:** uma seed de modelo; calibração in-sample (o modelo seed 53 foi treinado em E8.5→E9.5), mesma situação que na produção (E075 treinado em E9.5→E10.5); limiar p80 e γ 2/1 fixados a priori; 13 de 32 grupos com conjunto global.
+**Artefatos (git-ignored):** `outputs/population_transformer/E098/` (`config.json`, `results.json`, `sets.npz` com C/W/R, `run.log`).
+**Comando:** `uv run --no-sync python -m src.scripts.run_e098_acc_weights`
+**Decisão:** nenhum arquivo E12.5 gerado; candidata da 2ª submissão inalterada. Reforça a decisão de parar de afinar no proxy E10.5.
+
+## E099 — Freio menor (fator 0,2) e peso maior para sangue no sorteio da dissecção (2026-11-12)
+**Hipótese (do responsável):** o E12.5 tem ~15–20% de sangue (E10.5 real 15,1%); a candidata E094 tem 5,3% de sangue (kNN) e ~12% de células de outros tipos "sujas" de hemoglobina. Fator 0,2 tira a sujeira; peso maior para sangue no sorteio repõe sangue verdadeiro.
+**Código/estado:** `src/scripts/run_e099_blood_weight.py` (agente principal); `run_e075_rollout_e125.py` com mudança retrocompatível (limite máximo de células do save do E12.5 = max(5118, n_cells), pois o pool de 10k é intermediário; n ≤ 5118 = igual). Branch `togs` sobre `c9f5f11`, não commitado.
+**Configuração:** modelo seed 53 (checkpoint E077), γ 1,5/1,5, gate all fator 0,5 ou 0,2, seed 42, pools de 10.000 células E12.5 (`--n-cells 10000 --e115-cells 10000 --final-source-pool-cells 10000`); kNN do E094; sorteio 1.500 (seed 42, tecido ao redor 0,15, peso do sangue por bisseção até o alvo 5%/15%/20%); corte 0,3; validação 638–5118. Proxy: E8.5 real → E9.5 → E10.5 (10k + 10k), sem filtro de dissecção, sangue natural vs 15%, sorteios 42/43/44, metade A do placar.
+**Literatura (agente Sonnet):** nenhum número publicado de fração de sangue em coração E10.5–E13.5; eritrócitos primitivos nucleados até ~E12.5–E14.5 (só snippets). Feng 2022 (GSE193346) exigiria download → não usado (DATA_POLICY).
+**Proxy (média de 3 sorteios):**
+| braço | total ± dp | DE | direction | MMD | variograma |
+|---|---|---|---|---|---|
+| f0.5 sangue natural (2,6%) | 52,64 ± 0,42 | 45,5 | 53,6 | 55,9 | 55,4 |
+| f0.5 sangue 15% | **59,61 ± 0,09** | 51,3 | 57,5 | 66,1 | 62,9 |
+| f0.2 sangue natural | 52,67 ± 0,38 | 45,6 | 53,6 | 55,9 | 55,4 |
+| f0.2 sangue 15% | 59,60 ± 0,12 | 51,4 | 57,5 | 66,0 | 62,8 |
+Gabarito: sangue 15,1%, hemoglobina ≥5% 15,4%. No proxy fator 0,2 ≈ 0,5 (não há células sujas); sangue certo vale +7.
+**Produção (E12.5, 1.500 células):**
+| braço | peso sangue | sangue % | hemo ≥5% | sujas | dominante p90 |
+|---|---|---|---|---|---|
+| f0.5 natural | 1 | 9,0 | 17,3 | 8,5 | 0,145 |
+| f0.5 15% | 1,97 | 14,9 | 23,1 | 8,3 | 0,646 |
+| f0.5 20% | 3,0 | 20,0 | 27,5 | 7,7 | 0,671 |
+| f0.2 natural | 1 | 7,9 | 8,3 | 0,6 | 0,113 |
+| f0.2 15% | 2,18 | 15,1 | 15,3 | 0,5 | 0,628 |
+| f0.2 20% | 3,08 | 20,0 | 20,1 | 0,3 | 0,659 |
+Fator 0,2 elimina as células sujas (8,5 → 0,6%) sem perder sangue verdadeiro (pool 688 vs 664 células de sangue). Os 6 arquivos passam na validação.
+**Achado crítico — sangue previsto degenerado:** hemoglobina mediana nas células de sangue: E10.5 real 0,17; E10.5 in-sample 0,56; E11.5 previsto 0,95; pool E12.5 0,996. Genes por célula de sangue (mediana): real 1.586; 1ª submissão 1.579; E11.5 1.485; pool E12.5 antes do corte 837; **depois do corte 0,3 ~20–26** (candidata E094: 26 genes, 85% do sangue com <200 genes). Causa: a inflação da hemoglobina passo a passo (γ sem freio dentro das próprias células de sangue) espreme os demais genes na normalização cp10k abaixo de 0,3, e o corte os zera. No proxy (1 passo de inflação a menos) o sangue continua realista (dominante p90 ~0,075), por isso o +7 **não se transfere** para a produção: subir o peso multiplicaria células degeneradas (dominante p90 0,63–0,67 vs real 0,074).
+**Conclusão:** f0.2 é positivo (tira a sujeira, custo nulo no proxy). Peso maior de sangue: **inconclusivo/bloqueado** até corrigir o perfil do sangue. A candidata E094 também tem o sangue degenerado (5% das células).
+**Artefatos (git-ignored):** `outputs/population_transformer/E099/` (`gen10k_f*/`, `arms/*/`, `prod_results.json`, `proxy_results.json`, `config.json`, `logs/`).
+**Comandos:** geração `run_e075_rollout_e125 ... --lineage-gate-factor {0.5,0.2} --n-cells 10000 --e115-cells 10000 --final-source-pool-cells 10000`; `uv run --no-sync python -m src.scripts.run_e099_blood_weight --phase {prod,proxy}`.
+**Decisão:** nenhum arquivo submetido; próximo passo proposto (aguardando OK): conter a hemoglobina dentro das células de sangue e/ou não cortar o sangue, e só então reavaliar o peso.
+
+## E100 — γ=1 nos grupos de sangue (E078 B) + freio fator 0,2, para conter a hemoglobina no sangue (2026-11-12, só inferência)
+**Hipótese:** a inflação de hemoglobina dentro das células de sangue (E099: 99,6%, ~20 genes após o corte) vem da amplificação γ 1,5; com γ=1 nos grupos eritroides o sangue fica plausível e o corte 0,3 pode ser mantido (decisão do responsável: manter o corte e analisar com γ=1).
+**Critério declarado antes:** células de sangue depois do corte com genes/célula mediana > 1.000 e hemoglobina mediana ≤ 60%.
+**Código/estado:** geração com flags existentes (`--erythroid-gamma per_step --erythroid-step-gamma 1`); análise `src/scripts/run_e100_blood_gamma1.py` (reusa `solve_blood_weight`/`stats` do E099). Branch `togs` sobre `c9f5f11`, não commitado.
+**Configuração:** modelo seed 53, γ 1,5/1,5 (1 nos grupos com mediana de globina ≥5% na origem de cada passo), gate all fator 0,2, seed 42, pool 10k; sorteio igual ao E099 (kNN E094, ao redor 0,15, sangue natural/15%/20%, seed 42, corte 0,3). Referência: E10.5 real, 3.000 células (seed 0), rótulos oficiais.
+**Perfil das células de sangue (mediana):**
+| população | n sangue | hemoglobina | genes/célula | <200 genes |
+|---|---|---|---|---|
+| E10.5 real | 440 | 0,17 | 1.618 | 0% |
+| E099 f0.2 E11.5 | 637 | 0,95 | 1.416 | 0% |
+| E100 f0.2+γ1 E11.5 | 1.055 | 0,92 | 1.520 | 0% |
+| E099 f0.2 pool E12.5 antes / depois do corte | 664 | 0,997 | 791 / 19 | 0 / 91% |
+| E100 f0.2+γ1 pool E12.5 antes / depois do corte | 1.085 | 0,995 | 1.458 / 27 | 0 / 69% |
+**Braços E100 (1.500 células, validados):** natural (peso 1): coração 67,1, sangue 12,7, ao redor 4,7, ambíguos 15,5, sujas 0,7, dominante p90 0,64, SHA 45fc322d…; 15% (peso 1,12): sangue 14,9, SHA 68a8200b…; 20% (peso 1,70): sangue 20,3, SHA 0b0d20b5…. Sangue nos três: hemoglobina 0,996–0,998, 25–31 genes, 67–74% com <200 genes.
+**Conclusão: NEGATIVO** para o critério. γ=1 não contém a hemoglobina: já no passo 1 (sem amplificação) ela vai de 0,17 a 0,92; a inflação vem da mudança decodificada do próprio modelo (confirma o E078). γ=1 preserva mais genes antes do corte (1.458 vs 791), mas o corte continua apagando-os. Efeito colateral: γ=1 aumenta o sangue no pool (6,6 → 10,8%) e o braço natural chega a 12,7% sem reponderar (como no E078, B aumenta eritroides).
+**Artefatos (git-ignored):** `outputs/population_transformer/E100/` (`gen10k_f0.2_ery1/`, `arms/*/`, `results.json`, `logs/`).
+**Comandos:** `run_e075_rollout_e125 --output-dir outputs/population_transformer/E100/gen10k_f0.2_ery1 ... --lineage-gate all --lineage-gate-factor 0.2 --erythroid-gamma per_step --erythroid-step-gamma 1.0 --n-cells 10000 --e115-cells 10000 --final-source-pool-cells 10000`; `uv run --no-sync python -m src.scripts.run_e100_blood_gamma1`.
+**Decisão:** nenhum arquivo submetido; próxima correção depende do responsável.
+
+## E101 — Freio da hemoglobina também dentro das células de sangue (2026-11-12, só inferência)
+**Hipótese:** como a inflação vem da mudança decodificada das globinas nas próprias células de sangue (E100), multiplicar essa mudança por um fator < 1 **dentro** do sangue (fora do sangue segue 0,2) traz o perfil do sangue para perto do real. Responsável sugeriu 0,75 ou 0,5 (acha 0,2 forte demais); 0,2 entrou como referência de dose.
+**Critério declarado antes:** sangue depois do corte 0,3 com genes/célula mediana > 1.000 e hemoglobina mediana ≤ 60%; ensaio não pior que E099 f0.2 sangue 15% (59,60) − 0,5.
+**Código/estado:** `make_gate(..., blood_inside_factor=1.0)` em `e084_lineage_gate.py` e flag `--blood-inside-factor` (padrão 1 = inalterado) em `run_e075_rollout_e125.py`; teste novo em `tests/test_e084_lineage_gate.py` (5 passam); análise e ensaio em `src/scripts/run_e101_blood_inside.py`. Branch `togs` sobre `c9f5f11`, não commitado.
+**Configuração:** receita E099 f0.2 (modelo seed 53, γ 1,5/1,5, gate all 0,2, seed 42, pool 10k) + fator dentro 0,75/0,5/0,2; sorteio igual ao E099 (kNN E094, ao redor 0,15, sangue natural/15%/20%, seed 42, corte 0,3). Ensaio = proxy do E099 (f0.2, sangue 15%, sorteios 42/43/44).
+**Perfil do sangue (mediana; real E10.5: hemoglobina 0,17, 1.618 genes):**
+| fator dentro | E11.5 hemo | pool E12.5 hemo | genes antes do corte | genes depois do corte | <200 genes | ensaio total ± dp |
+|---|---|---|---|---|---|---|
+| 1 (E099) | 0,95 | 0,997 | 791 | 19 | 91% | 59,60 ± 0,12 |
+| 0,75 | 0,85 | 0,985 | 860 | 40 | 87% | 59,59 ± 0,12 |
+| 0,5 | 0,61 | 0,863 | 1.280 | 95 | 67% | 59,55 ± 0,14 |
+| 0,2 | 0,27 | 0,171 | 1.064 | 394 | 17% | 59,51 ± 0,12 |
+**Braços de produção (1.500 células, validados; sangue % / hemo mediana do sangue / genes / dominante p90 / SHA):** 0,75: nat 7,7 / 0,99 / 37 / 0,11 b75ce4d3; 15% 15,0 / 0,99 / 40 / 0,70 0f235289; 20% 20,1 / 0,99 / 41 / 0,74 a41681fc. 0,5: nat 7,9 / 0,85 / 118 / 0,11 c627075c; 15% 15,0 / 0,87 / 91 / 0,56 cb9a32d3; 20% 20,0 / 0,86 / 114 / 0,64 9b427ce0. 0,2: nat 7,3 / 0,17 / 498 / 0,10 23388ea0; 15% 15,1 / 0,17 / 388 / 0,23 eea2aa22; 20% 20,0 / 0,18 / 393 / 0,30 c7734f54. Composição dos demais tipos quase igual entre fatores (coração 62–72%, ao redor 4–5%).
+**Leitura:**
+1. Dose-resposta muito não linear: 0,75 quase não muda, 0,5 ainda deixa 86% de hemoglobina, 0,2 reproduz exatamente o nível do E10.5 (0,17).
+2. Nenhum fator passa o critério de genes: mesmo com hemoglobina realista (0,2), o corte deixa ~400–500 genes nas células de sangue (real 1.618). Parte do problema de genes é independente da hemoglobina (valores pequenos decodificados nas âncoras de sangue).
+3. Ensaio: custo desprezível (−0,09 no pior caso); o proxy não discrimina, porque nele o sangue previsto tem **pouca** hemoglobina (hemo ≥20% em 0,1–1,3% das células vs 5,8% no gabarito) — o oposto da produção. O proxy não serve para calibrar este fator.
+**Conclusão:** critério não atingido por nenhum fator; 0,2 passa no critério de hemoglobina e é o único com sangue não degenerado na maioria das células (17% com <200 genes vs 67–91%). 0,5 e 0,75 mantêm o sangue degenerado.
+**Artefatos (git-ignored):** `outputs/population_transformer/E101/` (`gen10k_f0.2_in*/`, `arms/*/`, `proxy_in*/`, `results.json`, `logs/`).
+**Comandos:** `run_e075_rollout_e125 ... --lineage-gate all --lineage-gate-factor 0.2 --blood-inside-factor {0.75,0.5,0.2} --n-cells 10000 --e115-cells 10000 --final-source-pool-cells 10000`; `uv run --no-sync python -m src.scripts.run_e101_blood_inside`; `... run_e101_blood_inside --proxy {0.75,0.5,0.2}`.
+**Decisão:** pendente do responsável (nenhum arquivo submetido).
+
+### E101b — fator 0,3 dentro do sangue e corte 0,1 só nas células de sangue (2026-11-12)
+**Pedido do responsável:** fator 0,3 dentro do sangue (alvo de hemoglobina 40–60%, refletindo maturação) e corte 0,1 (em vez de 0,3) só nas células classificadas como sangue pelo kNN, para não perder genes fracos.
+**Código:** `run_e099_blood_weight.apply_cut` + `BLOOD_CUT` (padrão None = E099 inalterado); `run_e101_blood_inside.py --arms B [BLOOD_CUT]` e `--proxy B [BLOOD_CUT]`. Geração `--blood-inside-factor 0.3` (demais flags iguais).
+**Perfil do sangue (mediana):**
+| fator dentro / corte sangue | E11.5 hemo | pool hemo | genes antes | genes depois | <200 genes |
+|---|---|---|---|---|---|
+| 0,3 / 0,3 | 0,37 | 0,41 (p10–p90 0,24–0,56) | 1.170 | 266 | 32% |
+| 0,3 / 0,1 | 0,37 | 0,41 | 1.170 | 761 (p10 398) | 0% |
+| 0,2 / 0,1 | 0,27 | 0,17 | 1.064 | 833 | 0% |
+| real E10.5 | — | 0,17 (0,10–0,25) | 1.618 | 1.618 (p10 824) | 0% |
+**Braços 0,3 / corte sangue 0,1 (1.500 células, validados):** natural (sangue 8,1%, coração 73,0, ao redor 5,6, hemo 0,39, 830 genes, dominante p90 0,11, SHA 0e6a9ca1…); 15% (peso 2,49; coração 67,3, ao redor 4,1, hemo 0,41, 813 genes, p90 0,27, SHA da2e1e41…); 20% (peso 3,53; 0,40, 754 genes, p90 0,30, SHA 71b1f202…). Também gerados 0,3 / corte 0,3 (`*_bc0.3`) e 0,2 / corte 0,1.
+**Ensaio (f0.2, sangue 15%, 3 sorteios):** 0,3 / corte sangue 0,1 = 59,39 ± 0,12 (DE 51,3, direction 57,5, MMD 65,9, variograma 62,2) vs E099 59,60: −0,21, dentro da tolerância de −0,5.
+**Leitura:** hemoglobina 41% fica no alvo 40–60% e o corte 0,1 elimina as células de sangue degeneradas (0% com <200 genes). Genes por célula de sangue ~760–830: abaixo do critério de 1.000 e da mediana real (1.618), mas no p10 real (824). Ressalva: valores entre 0,1 e 0,3 correspondem a menos de uma molécula na escala de uma célula real (motivo do corte, E089/E090); o corte menor aceita esse resíduo só nas células de sangue (~15% das células).
+**Conclusão:** melhor perfil de sangue até agora; critério de genes atingido parcialmente. Decisão pendente do responsável.
+
+## E102 — EDA: grupos biológicos, conjuntos de marcadores e grupos K-means nas previsões E12.5 (2026-11-12, só leitura)
+**Perguntas (do responsável):** (1) a composição por grupo biológico das previsões segue a tendência E8.5→E10.5? (2) onde os conjuntos de genes-marcadores crescem em lugares biologicamente estranhos? (3) grupos K-means mistos com muito sangue propagam a hemoglobina para células de outros tipos ("células sujas de sangue")?
+**Hipóteses declaradas antes:** (3) se a hipótese vale, a mudança decodificada das globinas nas âncoras não sanguíneas cresce com a fração de sangue do grupo K-means (correlação positiva; maior em grupos com ≥20% de sangue).
+**Código/estado (agente, branch `togs` sobre `c9f5f11`, não commitado):** `src/scripts/analyze_e102_eda.py`; mapas editáveis `src/scripts/e102_celltype_groups.csv` (36 rótulos → 11 grupos; coluna `ao_redor` = classe *surrounding* do E086, conferido em teste) e `src/scripts/e102_gene_sets.csv` (15 conjuntos com grupos donos; `^` = regex); `tests/test_e102_eda.py` (5 passam). Nenhum modelo/script existente alterado.
+**Configuração:** reais 4.000 células/estágio (seed 0, rótulos oficiais); previstos até 5.000 células (seed 0) classificados pelo kNN do E094 (rótulo fino → grupo). Populações: E8.5, E9.5, E10.5 reais; E11.5 previsto (E101 `gen10k_f0.2_in0.3`); pool E12.5 do E101 antes do sorteio; 1ª submissão (E080, 68,93); candidata E101b (`f0.2_in0.3_sangue15_bc0.1`); E094. Medida por célula: cp10k do conjunto = Σ expm1(X) nos genes; heatmaps = média de log1p(cp10k do conjunto) e fração com algum gene > 0; células < 20 por (grupo, população) mascaradas. Vazamento: massa fora dos donos; razão média fora/dentro; fração do aumento positivo E10.5 real → previsto (Σ w_g·max(Δ_g,0)) fora dos donos. Parte 3: pipeline do E075 reconstruído (como no E083; checkpoint `E077/e075_small_checkpoint_used.pt`, seed 42) com a receita do E101 (γ 1,5/1,5, gate all 0,2, fator dentro do sangue 0,3); passo 1 sobre o pool E10.5 real de 16.667 células (rótulos oficiais), passo 2 sobre o E11.5 previsto (rótulos kNN). **Saídas refeitas bit a bit iguais aos arquivos do E101 nos dois passos.** Mudança decodificada por célula (sem gate e com gate), parte comum do grupo (decoder(centro previsto) − decoder(centro de origem)) e saída − âncora.
+**Comando:** `uv run --no-sync python -m src.scripts.analyze_e102_eda` (≈2 min; pico 13,8 GB RAM; `--parts 1 2` dispensa o pipeline).
+
+**Parte 1 — composição (% de células; todas / sem tecido ao redor):**
+| grupo | E8.5 | E9.5 | E10.5 | E11.5 prev | pool E12.5 E101 | 1ª sub | cand E101b | E094 |
+|---|---|---|---|---|---|---|---|---|
+| cardiomiócitos | 22,7 / 36,9 | 30,0 / 42,9 | 13,7 / 17,3 | 19,7 / 25,5 | 19,3 / 25,5 | 21,9 / 30,4 | 21,5 / 22,5 | 28,4 / 30,7 |
+| progenitores (SHF/JCF) | 24,4 / 39,7 | 13,7 / 19,6 | 5,8 / 7,3 | 6,0 / 7,8 | 5,6 / 7,4 | 8,8 / 12,2 | 6,0 / 6,3 | 11,1 / 12,0 |
+| endocárdio/valvar | 0 / 0 | 9,0 / 12,9 | 23,0 / 29,1 | 26,7 / 34,6 | 27,8 / 36,8 | 18,2 / 25,2 | 34,0 / 35,6 | 28,9 / 31,2 |
+| epicárdio/pericárdio | 4,4 / 7,2 | 10,7 / 15,2 | 15,1 / 19,1 | 11,4 / 14,9 | 10,7 / 14,1 | 7,7 / 10,7 | 12,5 / 13,1 | 8,3 / 9,0 |
+| sangue | 1,6 / 2,6 | 1,4 / 1,9 | 14,8 / 18,8 | 6,4 / 8,3 | 6,6 / 8,8 | 3,6 / 5,0 | 15,0 / 15,7 | 5,3 / 5,7 |
+| tecido ao redor (total) | 38,6 | 30,1 | 20,9 | 23,0 | 24,4 | 27,7 | 4,4 | 7,5 |
+Demais grupos em `composicao_*.csv`. Leitura: tendências reais E8.5→E10.5 (sobe endocárdio/valvar e epicárdio; caem progenitores e endoderme) são seguidas no endocárdio e nos progenitores, mas o modelo **inverte** o epicárdio (15,1 → 10,7–11,4%), o sangue verdadeiro (14,8 → 6,4–6,6%) e o tecido ao redor (20,9 → 23–24%; ectoderme 5,9 → 8,7–9,1%, endoderme 1,2 → 1,7–3,9%), oposto ao protocolo do E12.5 (já visto no E086). Os cardiomiócitos sobem (13,7 → 19–20%), coerente com o coração. O filtro de dissecção (E094/E101b) remove o ao redor, mas não corrige epicárdio nem a queda do sangue (a E101b repõe sangue por peso).
+
+**Parte 2 — conjuntos (média de cp10k do conjunto por grupo; `conjuntos_*.csv`, `fig_conjuntos_*.png`):**
+- **Globinas fora do sangue são reais no E10.5:** em todos os grupos não sanguíneos o cp10k de globinas sobe de 1–4 (E8.5/E9.5) para 25–70 (E10.5), ~15–30× (provável RNA ambiente de 15% de sangue). As previsões extrapolam isso: pool E101 1,3–2,7× sobre o E10.5; candidata E101b 2–3× (cardiomiócitos 31 → 64; progenitores 37 → 116; crista neural 59 → 131); **1ª submissão 8–21×** (progenitores 37 → 801, ectoderme 70 → 1.398, mesoderme 51 → 948, cardiomiócitos 31 → 409); E094 5–16×. Globina ≥5% fora do rótulo sangue: real E10.5 0,25%; E101b 0,9%; E094 12,1%; 1ª sub 32,0%. Fração do aumento de globina fora do sangue: 1ª sub 0,68; E094 0,34; pool E101 0,22; E101b 0,08.
+- **Sangue previsto com perfil estranho:** globina dentro do sangue 1.754 cp10k (17,5%) no real → ~3.990 (40%) no E101/E101b e ~8.700–9.400 (87–94%) na 1ª sub/E094; ribossomais no sangue 921 → 129–175 (E094 65) e mitocondriais 1.038 → 120–357; **ciclo celular no sangue 27 → 69 (E11.5) → 85–93 (pool/E101b)**, 3× o real, enquanto cai em quase todos os outros grupos.
+- **Sarcômero nos cardiomiócitos:** estável nos reais (279 / 239 / 230) e 2,5× nas previsões E101/E101b/E094 (573–590); a 1ª sub fica em 281. Sem vazamento para outros grupos (massa fora ≤3%).
+- **Colágenos/mesênquima** sobem 3× em progenitores (13 → 41–46), endocárdio/valvar (13 → 37–44) e epicárdio (11 → 36–54), extrapolando a tendência real E9.5→E10.5 (×2–3); dentro de grupos donos, mas magnitude grande para 2 dias.
+- **Epicárdio (Wt1/Tbx18/Tcf21/Upk3b)** dentro do epicárdio 18,9 → 73–75 (4×), real 7,9 → 18,9. **Mitocondriais** sobem em crista neural (876 → 1.712), endotélio (839 → 1.456) e macrófagos; ribossomais caem em todos (como no E097).
+- Marcadores de outros tecidos em lugares estranhos são pequenos: neural e foregut sobem em crista neural (Sox2/Shh/Tubb3; foregut 0,29 → 0,6–1,0 cp10k) e o conjunto SHF cai nos progenitores (1,28 → 0,7–0,8). Queratinas caem em endoderme/ectoderme (14 → 6).
+
+**Parte 3 — grupos K-means (passo 1, E10.5 real; `kmeans_*.csv`, `fig_kmeans_*.png`):** pureza média ponderada 0,82; grupos mistos são sobretudo coração/progenitores/mesoderme faríngeo (k11: 2.927 células, 58% mesoderme não cardíaco, 21% progenitores) e endocárdio/endotélio. **O sangue fica quase todo em 2 grupos:** k24 (1.783 células, 99% sangue) e k3 (851, 85% sangue + 14% macrófagos); só 1,3% das células de sangue estão em grupos com pureza <0,8. Nenhum outro grupo tem ≥5% de sangue.
+**Teste da hipótese:** mudança decodificada média das globinas (log, por gene, sem gate) nas âncoras não sanguíneas = +1,09 em grupos com <5% de sangue (9.327 células) vs +0,98 em grupos com ≥20% (43 células); correlação ponderada fração de sangue × mudança = 0,00 (passo 1) e 0,05 (passo 2). Massa do aumento de globina não sanguínea vinda de grupos com ≥20% de sangue: 0,5% (passo 1) / 1,2% (passo 2). A parte comum do grupo (centro) explica r² = 0,93 / 0,89 da mudança por célula, e é positiva em **todos** os grupos (+0,6 a +2,2 log; puros de cardiomiócitos +0,7 a +1,5; k24 sangue +5,2). Com o gate (fator 0,2) cai para +0,22 decodificado e +0,34 realizado (saída − âncora, log1p do cp10k) por passo; células sujas (globina ≥5%) em não sangue: 0,5% (passo 1) e 1,1% (passo 2) nos grupos sem sangue, 6,5% nos 43–89 não sanguíneos de k3.
+**Conclusão:**
+1. **Hipótese das células sujas por mistura de grupos: REFUTADA.** Os grupos K-means separam bem o sangue; a globina sobe por um deslocamento dos centros que o Transformer prevê para todos os grupos, coerente com o padrão real E9.5→E10.5 (globina ambiente ~20× em todos os tipos). É a "direção tempo" do E083, aplicada grupo a grupo, não contaminação dentro de grupos. A exceção pequena é k3 (sangue + macrófagos).
+2. Incoerências biológicas que persistem na candidata E101b: (a) ciclo celular 3× no sangue; (b) sarcômero 2,5× nos cardiomiócitos, estável nos reais; (c) colágenos 3× e marcadores do epicárdio 4× em 2 dias; (d) globina ambiente 2–3× sobre o E10.5 em todos os tipos; (e) epicárdio e sangue verdadeiro encolhem na composição, oposto à tendência real. A 1ª submissão (68,93) tem globina ambiente 8–21× e 32% de células não sanguíneas com globina ≥5%.
+3. Possíveis correções (não decididas; para o responsável): conter a mudança comum dos centros por gene (não só marcadores) com base na tendência real; limitar o crescimento de conjuntos sem tendência real (sarcômero, ciclo no sangue); tratar a globina ambiente como componente técnico separado (ambiente do E12.5 desconhecido, coração dissecado).
+**Limitações:** rótulos dos previstos vêm do kNN treinado em E8.5–E10.5 (mudança de distribuição; células com perfil degenerado podem ser mal classificadas); a parte 3 no passo 2 usa esses rótulos; donos dos conjuntos e limiares escolhidos a priori (Sox17 é endotelial e Sox2 neural, por isso o conjunto foregut tem massa fora alta já nos reais); subamostras (4.000/5.000) com uma seed; mudanças medidas em média de log por gene; nada disso mede o E12.5 real.
+**Artefatos (git-ignored):** `outputs/population_transformer/E102/` (`config.json`, `results.json`, `composicao_*.csv`, `conjuntos_*.csv`, `vazamento.csv`, `lugares_estranhos.csv`, `especificidade_reais_cp10k.csv`, `kmeans_*.csv(.gz)`, `celulas.csv.gz`, 7 figuras `fig_*.png`, `logs/`).
+**Decisão:** nenhuma; achados para o responsável.
+
+## E103 — Diagnóstico dos pontos suspeitos da candidata E101b (2026-11-12, só leitura)
+**Pergunta:** de onde vêm as incoerências vistas no E102 (sarcômero 2,5×, ciclo celular 3× no sangue, colágeno/epicárdio 3–4×, epicárdio encolhendo) e quais são atacáveis.
+**Código:** `src/scripts/analyze_e103_suspects.py` (Sonnet; revisado e números-chave conferidos pelo agente principal), painel `src/scripts/e103_gene_panel.csv` (63 gene × grupo), testes `tests/test_e103_suspects.py` (7 passam). Comando `uv run --no-sync python -m src.scripts.analyze_e103_suspects` (3,5 min na 1ª vez, pico 2,7 GB; depois 10 s com cache em `summaries/`). Reais 4.000 células/estágio, previstos ≤5.000 (seed 0); rótulos dos previstos = kNN do E094. Saídas `outputs/population_transformer/E103/` (CSVs p1–p6, 9 PNGs, `results.json`).
+**Fatos de implementação encontrados:**
+- `obs["group_id"]` = grupo K-means da âncora de origem. Os arquivos "in-sample E10.5" são a previsão E9.5→E10.5 com γ=3 (não reconstrução), então não medem viés do decodificador na receita atual.
+- Nos pools E099/E101 o passo 2 usa n_saída = n_pool = 10.000: sorteio sem reposição pega todas as âncoras, e a composição-alvo do modelo é ignorada no passo 2. A composição-alvo é pouco confiável de qualquer forma: põe 21–24% da massa em k16 (2 células de origem) e encolhe quase todos os grupos grandes (k5 epicárdio 0,119→0,014; k11 0,176→0,012).
+- A candidata tem soma expm1/célula 9.947 (mín. 9.412) por causa do corte sem renormalização; todos os outros arquivos 10.000.
+**Resultados principais:**
+- Real d1×d2 quase não se correlacionam (cardiomiócitos 0,37; demais ≈0), mas o modelo repete a direção nos dois passos (p1×p2 0,40–0,94).
+- Sarcômero × cardiomiócitos: 279/239/230 (reais) → E11.5 335 → pool 573 → candidata 590; 1ª submissão 281. O aumento é de amplitude, uniforme em todos os genes (Ttn, Actc1, Tnnt2, Myl7, Myl4 2–3×), sem mudança da fração de células que expressam. Conferência do agente principal: o grupo k0 (cardiomiócitos de sarcômero alto) sobe 1,5× no passo 2 tanto no E101 quanto no E084/E080, e as células E11.5 deslocam-se para o estado k0 (k0 2,7% no real → 7,8% no E11.5 reagrupado → 11,1% no E12.5 E101 vs 6,8% na 1ª submissão). Passo 2 E101 +0,77 log2 vs −0,01 na 1ª submissão (γ_center 1); no E12.5 E084/E085 (γ1,5, saída 1.500 de 5.000) 335–360.
+- Sangue: globinas embrionárias sobem (Hbb-y 870→2.667) e adultas descem (Hbb-bs 4,4→1,0; Hbb-bt 28→17), ao contrário da tendência real (Hbb-bt 0,7→28 em E9.5→E10.5); Mki67 15,9→67, Top2a 10→18; ribossomais 921→175; gene dominante 30% da célula (real 8%); distância ao vizinho real mais próximo 2,5× a das células reais retidas. O ciclo celular do sangue depende do freio dentro do sangue (E11.5: fator 1,0 → 8; 0,5 → 37,5; 0,3 → 69 cp10k): com a globina contida, a renormalização a 10k infla o resto.
+- Epicárdio: encolhe sobretudo por composição (−0,018 na candidata; −0,047 na 1ª submissão); identidade quase intacta (97–99% das células de k5 seguem rotuladas epicárdio). Marcadores Wt1/Tbx18/Upk3b/Sema3d sobem 3–5× em 2 passos (reais: subida já em curso).
+- Forma: genes/célula e CV² dos grupos cardíacos ≈ real; candidata 1,50× mais distante do real que as células reais retidas (1ª submissão 1,23×; pool 1,42×).
+**Conclusão:** os exageros da candidata vêm principalmente da amplitude por passo (γ_center 1,5 composto em 2 passos, com o passo 2 repetindo a direção do passo 1) e, no sangue, do freio de globina combinado à renormalização. Não são de mistura nos grupos nem do corte.
+**Decisão:** nenhuma mudança na candidata sem aval do responsável. Propostas (não rodadas): (a) receita E101b com γ_center 1 no passo 2 (ou nos dois); (b) perfil de sangue mais conservador (ex.: células de sangue copiadas do E10.5 real ou do E11.5 previsto, ou freio do ciclo celular no sangue).
+
+## E104 — γ 1 no 2º passo e sangue conservador sobre a receita E101b (2026-11-12, só inferência)
+**Hipótese (E103):** a amplitude exagerada (sarcômero 590 vs 230 real) vem de γ_center 1,5 composto nos 2 passos; o sangue previsto (Mki67 4×, globinas adultas caindo) é corrigível trocando as células de sangue por um perfil conservador. Aprovado pelo responsável.
+**Critérios declarados antes:** sarcômero × cardiomiócitos 230–350 cp10k; Hbb-bs e Hbb-bt no sangue ≥ E10.5 real; Mki67 no sangue ≤ 2× E10.5 real; ensaio local só como custo (ref. 59,39).
+**Código:** `src/scripts/run_e104_gamma2_blood.py` (Sonnet; revisado; subcomando `arm-e101b` acrescentado pelo agente principal), teste `tests/test_e104_gamma2_blood.py` (4 passam). Alteração mínima em `run_e099_blood_weight.py`: constante `PROXY_GAMMAS = (1.5, 1.5)` usada no `phase_proxy` (padrão idêntico; controle refeito 59,39 ± 0,12). Comandos: `uv run --no-sync python -m src.scripts.run_e104_gamma2_blood {gen,arms,arm-e101b,metrics,proxy --gammas G1 G2}`. Receita = E101 in0.3 (gate all 0,2, dentro do sangue 0,3, pools 10k, seed 42, modelo seed 53) mudando só γ: A1 `--step-gammas 1.5 1`; A2 `--step-gammas 1 1 --prop-gammas 1.5 1.5`. Sorteio idêntico à E101b (sangue 15%, corte 0,3 / 0,1 no sangue). B_real: linhas de sangue trocadas por sangue do E10.5 real (rótulo oficial, seed 42); B_e11: por sangue (kNN) do E11.5 previsto. Controles: E11.5 de A1 = E101 bit a bit; sorteio reproduz a E101b bit a bit.
+**Resultados** (cp10k; nn = distância ao vizinho real ÷ retidas; tabela completa em `outputs/population_transformer/E104/comparison.md`):
+
+| braço | sarcômero CM | epicárdio | ciclo sangue | Mki67 sg | Hbb-bs / Hbb-bt | Hbb-y | genes sg | nn | ensaio |
+|---|---|---|---|---|---|---|---|---|---|
+| E10.5 real | 230 | 18,9 | 27,1 | 15,9 | 4,4 / 28,3 | 870 | 1.595 | 1,00 | — |
+| E101b | 590 | 74,9 | 85,5 | 67,0 | 1,0 / 16,7 | 2.667 | 813 | 1,50 | 59,39 ± 0,12 |
+| 1ª sub (68,93) | 281 | 42,1 | 2,9 | 1,9 | 0,5 / 7,5 | 6.520 | 1.579 | 1,23 | — |
+| A1 (γ 1,5/1) | 469 | 59,2 | 106,8 | 79,6 | 1,7 / 19,8 | 2.614 | 1.271 | 1,36 | 58,01 ± 0,09 |
+| A2 (γ 1/1) | 381 | 51,0 | 83,8 | 59,7 | 1,8 / 23,1 | 2.618 | 1.571 | 1,24 | 55,77 ± 0,64 |
+| A1_Breal | 469 | 59,2 | 27,5 | 15,8 | 4,9 / 26,8 | 904 | 1.542 | 1,26 | (A1) |
+| A2_Breal | 381 | 51,0 | 24,9 | 15,1 | 4,1 / 26,6 | 853 | 1.599 | 1,17 | (A2) |
+| A2_Be11 | 381 | 51,0 | 43,0 | 28,4 | 4,1 / 30,0 | 1.746 | 1.610 | 1,20 | (A2) |
+| E101b_Breal | 590 | 74,9 | 25,8 | 15,1 | 4,7 / 25,8 | 879 | 1.550 | 1,39 | (E101b) |
+
+Ensaio (DE / direção / MMD / variograma): γ 1,5/1,5 51,3/57,5/65,9/62,2; 1,5/1 51,5/56,9/63,4/59,6; 1/1 50,7/55,9/59,8/56,0.
+**Leitura dos critérios:** nenhum braço atende os três. Sarcômero: só a 1ª submissão (281) fica na faixa; γ1 nos dois passos chega a 381. Sangue B_real: Mki67 e perfil iguais ao real por construção; Hbb-bs/bt ≈ real (diferença de amostragem; critério formal "≥" não atendido em um dos genes). B_e11 fica no meio. Custo: γ1 no passo 2 −1,38; γ1 nos dois −3,62 no ensaio (perdas em MMD e variograma). O ensaio não avalia a troca do sangue (o proxy não discrimina o sangue; E099–E101).
+**SHA-256:** A1 `28180a3f…`; A2 `91596f5f…`; A1_Breal `82338380…`; A1_Be11 `706026ca…`; A2_Breal `0dbd909d…`; A2_Be11 `126de8ad…`; E101b_Breal `fcc0033f…`.
+**Decisão:** pendente do responsável (2ª e última submissão).
+
+## E105 — Sangue de 1 passo (E11.5) no lugar do sangue de 2 passos; teste análogo no ensaio (2026-11-12, só inferência)
+**Pergunta (responsável, após a segunda opinião do Fable 5.2):** trocar o sangue da E101b pelo sangue do E11.5 previsto (menos exagerado: Hbb-bs 3,5, Hbb-bt 34, Mki67 43, 1.409 genes/célula) é melhor?
+**Produção (montagem, sem modelo):** `run_e104_gamma2_blood arm-e101b --fonte e11` → `outputs/population_transformer/E104/arms/E101b_Be11/e12_5_E101b_Be11_1500.h5ad` (SHA `ae3a2a8b…`; 225 linhas de sangue trocadas por sangue kNN do E11.5 do E101, seed 42; o campo `n_sangue_E105_disponivel` = 630 no JSON é o pool do E11.5).
+**Ensaio análogo:** `src/scripts/run_e105_blood_onestep_proxy.py` (agente principal; `uv run --no-sync python -m src.scripts.run_e105_blood_onestep_proxy`, ~2 min GPU). Proxy E8.5→E9.5→E10.5 com a receita E101b (γ 1,5/1,5, gate 0,2, dentro 0,3, corte 0,3/0,1, sangue 15%, sorteios 42/43/44); sobre o mesmo sorteio, braços base, e1 (sangue trocado pelo sangue kNN do 1º passo = E9.5 previsto) e real95 (sangue trocado por sangue real do E9.5, análogo da cópia do E10.5 na produção). Critério declarado antes: e1 custando > 0,3 vs base → fica a E101b.
+**Resultados (média de 3 sorteios; diferença pareada vs base):**
+
+| braço | total | DE | direção | MMD | variograma | Δ |
+|---|---|---|---|---|---|---|
+| base (= E101b) | 59,39 ± 0,12 | 51,33 | 57,47 | 65,86 | 62,17 | 0 |
+| e1 (sangue de 1 passo) | 58,40 ± 0,07 | 50,71 | 57,12 | 64,46 | 60,52 | −0,99 |
+| real95 (cópia do estágio de referência) | 59,74 | 51,44 | 58,41 | 65,50 | 63,12 | +0,35 |
+
+**CORREÇÃO (2026-11-12):** a 1ª execução deu real95 = 61,13 (+1,74), mas era bug do agente principal, achado pela segunda opinião (Fable 5.2): o E9.5 tem só 213 células de sangue para 225 linhas, o sorteio repetiu índices e `_ler_linhas` não aceita repetidos (repetidos viravam linhas **zeradas**: 95 de 225 no sorteio 42). As linhas vazias inflavam o variograma (+6,3); zerar 95 linhas do próprio base dá +1,1. Corrigido no script (lê linhas únicas e reindexa; assert sem linhas vazias); resultado com bug guardado em `outputs/population_transformer/E105/bug/`. A tabela acima é a versão corrigida (real95 por sorteio: 59,64 / 59,69 / 59,89; ainda com ~40% de células repetidas). A produção (E101b_Breal/Be11) não tinha o bug (0 linhas zeradas, 0 repetidas).
+**Validade do análogo (2ª opinião, verificado por ela):** no proxy o sangue previsto é ruim (2.850 genes/célula, hemoglobina 0,048, perfil parecido com o E8.5; concordância de sinal com a tendência real 63%, contra 93% na produção); mesmo assim a cópia só empata/ganha pouco. Na produção, onde o sangue previsto segue a tendência, espera-se a cópia relativamente pior. Oráculo do proxy (sangue real do E10.5): +3,3; sangue do E8.5: −2,6; sem sangue: −8,2; corte no sangue irrelevante.
+**Conclusão corrigida:** sangue de 1 passo rejeitado (−0,99, critério declarado); cópia do estágio de referência sem ganho que justifique a troca (+0,35 num análogo favorável a ela). Recomendação (agente principal e 2ª opinião): manter a E101b sem troca.
+**Decisão:** pendente do responsável.
+
+## E106 — Âncora = própria célula sorteada (sem vizinho mais próximo) na receita E101b (2026-11-12, só inferência)
+**Origem:** revisão de código (Fable/Opus, 2026-11-12) da candidata E101b. O código reproduz o arquivo bit a bit e o gate faz o que o E084/E101 descrevem, mas `decode_zero_weighted_change` usa como âncora a célula de origem **mais próxima da posição prevista**, não a célula sorteada (herança do E016/E027). Com γ_center 1,5 os grupos que andam muito caem sobre poucas células de fronteira: na E101b, 18,9% das células têm uma "gêmea" (Jaccard dos genes ligados > 0,8; real 0%; 1ª submissão 2,3%); sangue 225 células de 101 âncoras (64% com gêmea), cardíaco k0 775 células de 289 âncoras no pool. Passo 2: 85,8% de âncoras distintas (γ1: 93,3%; 1ª submissão 98,3%).
+**Hipótese:** usar a própria célula sorteada como âncora elimina as gêmeas sem custo no ensaio.
+**Critério declarado antes (aprovado pelo responsável):** ensaio (receita E101b, sangue 15%, sorteios 42/43/44) com custo ≤ 0,3 no total vs base, e gêmeas < 5%.
+**Código:** opção `self_anchor` (padrão False = inalterado) em `decode_zero_weighted_change` → `generate_zero_weighted` → `rollout_step`, flag `--self-anchor` em `run_e075_rollout_e125.py` (Sonnet; revisado pelo agente principal); testes `tests/test_e106_self_anchor.py` (3 passam; com E084/E104, 12 passam). Script `src/scripts/run_e106_self_anchor.py` (`proxy {base,self}`, `gen`, `arms`). Branch `togs`, não commitado.
+**Configuração:** idêntica à E101b (modelo seed 53, checkpoint E077, γ 1,5/1,5, gate all 0,2, dentro do sangue 0,3, seed 42, pools 10k, kNN E094, ao redor 0,15, sangue 15%, corte 0,3 / 0,1 no sangue) + `--self-anchor`.
+**Ensaio (média de 3 sorteios):**
+| braço | total ± dp | DE | direção | MMD | variograma | gêmeas |
+|---|---|---|---|---|---|---|
+| base (vizinho; reproduz 59,39) | 59,39 ± 0,12 | 51,33 | 57,47 | 65,86 | 62,17 | 8,9–9,7% (sangue 26–28%) |
+| própria célula | 59,41 ± 0,16 | 51,92 | 57,48 | 65,53 | 62,00 | 0% |
+Diferença pareada +0,02 (+0,07 / −0,02 / +0,01). **Critério atendido.**
+**Produção (1.500 células, mesmo sorteio; real = E10.5, 1.500 células, rótulos oficiais):**
+| | E101b (vizinho) | E106 (própria) | E10.5 real |
+|---|---|---|---|
+| gêmeas | 18,9% (sangue 64%) | **0%** | 0% |
+| sangue % / hemoglobina mediana | 15,0 / 0,41 | 15,2 / 0,42 | 14,8 / 0,17 |
+| genes/célula no sangue | 813 | **1.109** | 1.644 |
+| sarcômero (Myh6/7, Myl7/2, Tnnt2, Actc1) em -CM, cp10k | 592 | 551 | 221 |
+| células com gene dominante > 30% | 7,3% | 9,1% | 0% |
+| composição (cardíaco / ao redor / ambíguos) | 67,3 / 4,1 / 13,5 | 66,9 / 3,7 / 14,2 | — |
+Controle: o sorteio da base reproduz o arquivo E101b bit a bit; sarcômero da E101b 592 ≈ 590 do E103.
+**Leitura:** a âncora própria elimina as gêmeas e devolve diversidade ao sangue (mais genes por célula) sem custo no ensaio. Não corrige a hemoglobina (41%) nem o exagero do sarcômero, que vêm da mudança decodificada e do γ (E103/E104). Gene dominante > 30% sobe um pouco (7,3 → 9,1%).
+**Artefato:** `outputs/population_transformer/E106/arms/self_sangue15_bc0.1/e12_5_E106_self_sangue15_bc0.1_1500.h5ad` (SHA-256 `2c06f817426233a8ae352c07c1cb976c23a42f6bf85eecb156c2792dd830b9c5`, contrato válido). Demais em `outputs/population_transformer/E106/` (`proxy_*`, `gen10k_self/`, `arms_results.json`, `logs/`).
+**Decisão:** pendente do responsável; recomendação do agente: substituir a E101b pela E106 como candidata à 2ª submissão.

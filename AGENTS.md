@@ -1,5 +1,7 @@
 # Instruções para agentes
 
+Essa base de código é sua: a finalidade e a forma como ela foi desenvolvida dependem de você, e você continuará a desenvolvê-la
+
 ## Missão
 
 Construir e avaliar, de forma incremental e reproduzível, um modelo para a Task 1 do Virtual Embryo Challenge. O modelo deve prever uma **distribuição de células** em um estágio futuro, e não pares célula-a-célula nem uma célula média.

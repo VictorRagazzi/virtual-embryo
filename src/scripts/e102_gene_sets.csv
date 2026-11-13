@@ -1,0 +1,16 @@
+conjunto,genes,donos
+globinas,Hbb-y Hba-x Hbb-bh1 Hba-a1 Hba-a2 Hbb-bs Hbb-bt,sangue_eritroide
+sarcomero,Myh6 Myh7 Myl7 Myl2 Tnnt2 Actc1,cardiomiocitos
+endotelio,Pecam1 Cdh5 Kdr Emcn,endocardio_valvar endotelio_vascular
+epicardio,Wt1 Tbx18 Tcf21 Upk3b,epicardio_pericardio
+foregut_endoderme,Foxa2 Sox17 Nkx2-1 Sox2 Shh,endoderme
+hepatico,Afp Alb Ttr Apoa1,endoderme
+neural,Sox1 Tubb3 Elavl4,ectoderme_neural crista_neural
+crista_neural,Sox10 Foxd3 Tfap2b,crista_neural
+mesenquima_colageno,Col1a1 Col3a1 Prrx1 Twist1,mesoderme_nao_cardiaco crista_neural epicardio_pericardio endocardio_valvar progenitores_cardiacos
+shf_faringeo,Isl1 Tbx1 Fgf10,progenitores_cardiacos mesoderme_nao_cardiaco
+epitelio_queratina,Krt8 Krt18 Epcam,endoderme ectoderme_neural epicardio_pericardio
+macrofago,Ptprc Fcgr1 Csf1r C1qa,macrofagos
+ciclo_celular,Mki67 Top2a Ccnb1,
+ribossomais,^Rp[ls],
+mitocondriais,^mt-,

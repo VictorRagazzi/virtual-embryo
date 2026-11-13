@@ -9,8 +9,10 @@ Este arquivo controla quais dados, modelos e recursos podem entrar no pipeline. 
 - Dados oficiais de treino E8.5 e E9.5 são permitidos.
 - E10.5 e E12.5 são alvos retidos e não podem entrar no conteúdo da previsão enquanto forem splits de avaliação.
 - Esclarecimento de 2026-10-27: o E10.5 foi liberado pela organização (`data/E105.h5ad`, baixado como `E10.5_RNA.h5ad`; ver D013). Uso autorizado hoje: **somente avaliação local (score)**; ele não entra no conteúdo das previsões nem no treino. O E12.5 continua oculto.
+- Atualização de 2026-11-10 (decisão do responsável, Estratégia 1/E075): o E10.5 passa a ser usado também como **dado de treino** (alvo da transição E9.5→E10.5 e entrada real do rollout para E12.5), por estar liberado para treino na fase atual. Pendente de confirmação pelo responsável: se o opt-in P3 exigido pela plataforma já foi feito. O E12.5 continua oculto e não é usado.
 - Segundo as regras consultadas para a Task 1, dados externos depois de E9.5 até E13.5, inclusive, são excluídos; E10.5 e E12.5 são proibidos de forma absoluta enquanto forem alvos.
 - Dados externos posteriores a E13.5 podem ser candidatos, desde que a fonte, estágio e uso sejam declarados e as regras atuais sejam reconfirmadas.
+- Decisão do responsável (2026-11-10): consultar literatura publicada (leitura de artigos e páginas, sem baixar nem usar dados) é permitido como conhecimento biológico, inclusive a publicação de origem dos dados da competição. O que não pode é usar **dados** externos dos estágios E10.5–E14.5. Uso atual: escolher entre previsões já geradas (ex.: fração de sangue no coração embrionário); nenhum número da literatura entra no treino.
 - Estágios informados por somitos ou Theiler stage devem ser convertidos e avaliados, não tratados como rótulos diferentes.
 - Um modelo pré-treinado conta como fonte externa. Seu corpus deve ser auditado.
 - Scores do leaderboard podem selecionar uma predição, mas não podem ser invertidos para recuperar propriedades do alvo.

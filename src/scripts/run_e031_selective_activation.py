@@ -17,7 +17,7 @@ from src.approaches.population_transformer.gene_correlation_decoder import (
     correlation_preservation, fit_correlation_slopes_full)
 from src.approaches.population_transformer.marginal_mapping import (
     calibrate_split_alpha, map_marginals, predict_group_marginals)
-from src.approaches.population_transformer.nonlinear_pca import GroupTransitionTransformer, build_encoder
+from src.approaches.population_transformer.nonlinear_pca import ENCODER_KINDS, GroupTransitionTransformer, build_encoder
 from src.m0_contract import validate_task1_output
 from src.scripts.run_e028_official_only import ARCHITECTURES, read_partition, seed_all
 from src.scripts.run_e029_generate import group_expression_delta, normalize_log1p_cp10k
@@ -179,7 +179,13 @@ def main() -> None:
                         help="E046: seed of cell sampling/decoding only (data split, encoder, K-means keep --seed); default = --seed")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
-    parser.add_argument("--encoder", choices=["nystrom", "linear"], default="nystrom", help="E061: input encoder (nystrom = Nystrom-RBF+PCA, unchanged default; linear = plain PCA)")
+    parser.add_argument("--encoder", choices=ENCODER_KINDS, default="nystrom", help="input encoder (nystrom = Nystrom-RBF+PCA, unchanged default; linear = plain PCA; others: see ENCODER_KINDS)")
+    parser.add_argument("--ae-hidden", type=int, default=256, help="autoencoder encoder: hidden width")
+    parser.add_argument("--ae-epochs", type=int, default=200, help="autoencoder encoder: epochs")
+    parser.add_argument("--ae-layers", type=int, default=1, help="autoencoder encoder: hidden layers (encoder and decoder)")
+    parser.add_argument("--ae-noise", type=float, default=0.0, help="autoencoder encoder: input Gaussian noise std (denoising)")
+    parser.add_argument("--ae-lr", type=float, default=1e-3, help="autoencoder encoder: Adam learning rate")
+    parser.add_argument("--ae-dropout", type=float, default=0.0, help="autoencoder encoder: dropout after each GELU in encoder")
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     seed_all(args.seed, args.threads)
@@ -202,7 +208,7 @@ def main() -> None:
     mean = stacked[:, selected].mean(0)
     scale = stacked[:, selected].std(0) + 1e-4
     normalize = lambda values: ((values[:, selected] - mean) / scale).astype(np.float32)
-    encoder = build_encoder(args.encoder, args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed)
+    encoder = build_encoder(args.encoder, args.landmarks, args.latent_dim, args.gamma, args.ridge, args.seed, **(dict(hidden=args.ae_hidden, epochs=args.ae_epochs, layers=args.ae_layers, noise=args.ae_noise, lr=args.ae_lr, dropout=args.ae_dropout) if args.encoder == "autoencoder" else {}))
     encoder.fit_embedding(np.concatenate([normalize(e85[0][0]), normalize(e95[0][0])]))
     latent85 = [encoder.transform(normalize(part[0])) for part in e85]
     latent95 = [encoder.transform(normalize(part[0])) for part in e95]

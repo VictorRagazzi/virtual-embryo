@@ -6,7 +6,8 @@ import numpy as np
 import torch
 from sklearn.cluster import MiniBatchKMeans
 from sklearn.kernel_approximation import Nystroem
-from sklearn.decomposition import PCA
+from sklearn.decomposition import PCA, FactorAnalysis, FastICA
+from sklearn.manifold import Isomap
 from sklearn.neighbors import NearestNeighbors
 from torch import nn
 
@@ -14,8 +15,9 @@ from torch import nn
 class ApproximateKernelPCA:
     """RBF kernel PCA approximated by Nyström features, with a linear pre-image."""
 
-    def __init__(self, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int):
-        self.kernel = Nystroem(kernel="rbf", gamma=gamma, n_components=n_landmarks, random_state=seed)
+    def __init__(self, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int,
+                 kernel: str = "rbf"):
+        self.kernel = Nystroem(kernel=kernel, gamma=gamma, n_components=n_landmarks, random_state=seed)
         self.pca = PCA(n_components=n_components, random_state=seed)
         self.ridge = float(ridge)
         self.decoder_: np.ndarray | None = None
@@ -63,12 +65,158 @@ class LinearPCAEncoder(ApproximateKernelPCA):
         return self.pca.transform(np.asarray(expression, dtype=np.float32)).astype(np.float32)
 
 
-def build_encoder(kind: str, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int) -> ApproximateKernelPCA:
-    if kind == "nystrom":
-        return ApproximateKernelPCA(n_landmarks, n_components, gamma, ridge, seed)
-    if kind == "linear":
-        return LinearPCAEncoder(n_landmarks, n_components, gamma, ridge, seed)
-    raise ValueError(f"unknown encoder kind: {kind!r}")
+class NystromLaplacianEncoder(ApproximateKernelPCA):
+    """Nystrom approximation of the Laplacian kernel followed by PCA."""
+
+    def __init__(self, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int):
+        super().__init__(n_landmarks, n_components, gamma, ridge, seed, kernel="laplacian")
+
+
+class _SklearnEncoder(ApproximateKernelPCA):
+    """Encoder wrapping a single sklearn-style reducer with fit/transform."""
+
+    def __init__(self, reducer, ridge: float):
+        self.reducer = reducer
+        self.ridge = float(ridge)
+        self.decoder_: np.ndarray | None = None
+        self.mean_: np.ndarray | None = None
+        self.std_: np.ndarray | None = None
+
+    def _raw_transform(self, expression: np.ndarray) -> np.ndarray:
+        return np.asarray(self.reducer.transform(np.asarray(expression, dtype=np.float32)))
+
+    def fit_embedding(self, expression: np.ndarray):
+        expression = np.asarray(expression, dtype=np.float32)
+        self.reducer.fit(expression)
+        z = self._raw_transform(expression).astype(np.float64)
+        self.mean_ = z.mean(axis=0)
+        self.std_ = z.std(axis=0) + 1e-8
+        return self
+
+    def transform(self, expression: np.ndarray) -> np.ndarray:
+        raw = self._raw_transform(expression).astype(np.float64)
+        return ((raw - self.mean_) / self.std_).astype(np.float32)
+
+
+class ICAEncoder(_SklearnEncoder):
+    def __init__(self, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int):
+        super().__init__(FastICA(n_components=n_components, random_state=seed, whiten="unit-variance",
+                                 max_iter=1000), ridge)
+
+
+class FactorAnalysisEncoder(_SklearnEncoder):
+    def __init__(self, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int):
+        super().__init__(FactorAnalysis(n_components=n_components, random_state=seed), ridge)
+
+
+class IsomapEncoder(_SklearnEncoder):
+    def __init__(self, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int):
+        super().__init__(Isomap(n_neighbors=15, n_components=n_components,
+                                eigen_solver="dense"),  # ARPACK uses a random v0 (non-deterministic)
+                         ridge)
+
+
+class UMAPEncoder(_SklearnEncoder):
+    """UMAP; random_state makes it single-threaded and deterministic (intended)."""
+
+    def __init__(self, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int):
+        import umap  # lazy import
+
+        super().__init__(umap.UMAP(n_components=n_components, n_neighbors=15, min_dist=0.1,
+                                   random_state=seed), ridge)
+
+
+class AutoencoderEncoder(ApproximateKernelPCA):
+    """Small CPU MLP autoencoder; latent standardized on the training set. Ridge decoder is inherited."""
+
+    def __init__(self, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int,
+                 epochs: int = 200, hidden: int = 256, batch_size: int = 256,
+                 layers: int = 1, noise: float = 0.0, lr: float = 1e-3, dropout: float = 0.0):
+        self.layers = int(layers)
+        self.noise = float(noise)
+        self.lr = float(lr)
+        self.dropout = float(dropout)
+        self.n_components = int(n_components)
+        self.seed = int(seed)
+        self.epochs = int(epochs)
+        self.hidden = int(hidden)
+        self.batch_size = int(batch_size)
+        self.ridge = float(ridge)
+        self.decoder_: np.ndarray | None = None
+        self.net_: nn.Module | None = None
+        self.mean_: np.ndarray | None = None
+        self.std_: np.ndarray | None = None
+
+    def fit_embedding(self, expression: np.ndarray) -> "AutoencoderEncoder":
+        data = np.asarray(expression, dtype=np.float32)
+        n, dim = data.shape
+        torch.manual_seed(self.seed)
+        widths = [max(self.hidden // (2 ** i), 1) for i in range(self.layers)]
+        enc_layers: list[nn.Module] = []
+        previous = dim
+        for width in widths:
+            enc_layers += [nn.Linear(previous, width), nn.GELU()]
+            if self.dropout > 0:
+                enc_layers.append(nn.Dropout(self.dropout))
+            previous = width
+        enc_layers.append(nn.Linear(previous, self.n_components))
+        encoder = nn.Sequential(*enc_layers)
+        dec_layers: list[nn.Module] = []
+        previous = self.n_components
+        for width in reversed(widths):
+            dec_layers += [nn.Linear(previous, width), nn.GELU()]
+            previous = width
+        dec_layers.append(nn.Linear(previous, dim))
+        decoder = nn.Sequential(*dec_layers)
+        params = list(encoder.parameters()) + list(decoder.parameters())
+        optimizer = torch.optim.Adam(params, lr=self.lr, weight_decay=1e-5)
+        tensor = torch.from_numpy(data)
+        rng = np.random.RandomState(self.seed)
+        noise_gen = torch.Generator().manual_seed(self.seed) if self.noise > 0 else None
+        for _ in range(self.epochs):
+            order = rng.permutation(n)
+            for start in range(0, n, self.batch_size):
+                batch = tensor[torch.from_numpy(order[start:start + self.batch_size])]
+                inputs = batch if noise_gen is None else batch + self.noise * torch.randn(
+                    batch.shape, generator=noise_gen, dtype=batch.dtype)
+                loss = torch.nn.functional.mse_loss(decoder(encoder(inputs)), batch)
+                optimizer.zero_grad()
+                loss.backward()
+                optimizer.step()
+        encoder.eval()
+        self.net_ = encoder
+        with torch.no_grad():
+            latent = encoder(tensor).numpy().astype(np.float64)
+        self.mean_ = latent.mean(0)
+        self.std_ = latent.std(0) + 1e-8
+        return self
+
+    def transform(self, expression: np.ndarray) -> np.ndarray:
+        with torch.no_grad():
+            latent = self.net_(torch.from_numpy(np.asarray(expression, dtype=np.float32))).numpy().astype(np.float64)
+        return ((latent - self.mean_) / self.std_).astype(np.float32)
+
+
+_ENCODER_CLASSES = {
+    "nystrom": ApproximateKernelPCA,
+    "linear": LinearPCAEncoder,
+    "ica": ICAEncoder,
+    "fa": FactorAnalysisEncoder,
+    "nystrom_laplacian": NystromLaplacianEncoder,
+    "isomap": IsomapEncoder,
+    "umap": UMAPEncoder,
+    "autoencoder": AutoencoderEncoder,
+}
+ENCODER_KINDS = tuple(_ENCODER_CLASSES)
+
+
+def build_encoder(kind: str, n_landmarks: int, n_components: int, gamma: float, ridge: float, seed: int,
+                  **options) -> ApproximateKernelPCA:
+    if kind not in _ENCODER_CLASSES:
+        raise ValueError(f"unknown encoder kind: {kind!r}")
+    if options and kind != "autoencoder":
+        raise ValueError(f"options {sorted(options)} are only supported by the autoencoder encoder, not {kind!r}")
+    return _ENCODER_CLASSES[kind](n_landmarks, n_components, gamma, ridge, seed, **options)
 
 
 def decode_variants(model: ApproximateKernelPCA, predicted: np.ndarray, source_latent: np.ndarray,
@@ -83,19 +231,34 @@ def decode_variants(model: ApproximateKernelPCA, predicted: np.ndarray, source_l
 
 
 def decode_zero_weighted_change(model, predicted, source_latent, source_expression,
-                                source_groups, group_support, beta, return_anchor_zero=False):
+                                source_groups, group_support, beta, return_anchor_zero=False, change_gate=None,
+                                group_hook=None, self_anchor=False):
     """Apply full decoded change on expressed entries and shrink new activations.
 
     E053: with `return_anchor_zero=True` returns (output, anchor == 0); default unchanged.
+    E084: `change_gate(anchor, change) -> change` edits the decoded change before it is applied (None = unchanged).
+    E092: `group_hook(anchor, change, groups) -> (change, allow|None)` (None = unchanged).
+    E106: self_anchor=True usa a própria célula sorteada como âncora (sem vizinho mais próximo).
     """
-    nearest = NearestNeighbors(n_neighbors=1).fit(source_latent).kneighbors(predicted, return_distance=False).ravel()
+    if self_anchor:
+        if len(predicted) != len(source_latent):
+            raise ValueError("self_anchor requires len(predicted) == len(source_latent)")
+        nearest = np.arange(len(predicted))
+    else:
+        nearest = NearestNeighbors(n_neighbors=1).fit(source_latent).kneighbors(predicted, return_distance=False).ravel()
     anchor = np.asarray(source_expression[nearest], dtype=np.float32)
     change = model.inverse_transform(predicted) - model.inverse_transform(source_latent[nearest])
+    if change_gate is not None: change = change_gate(anchor, change)
+    allow = None
+    if group_hook is not None:  # E092: pesos por grupo × gene; `allow` = (célula, gene) que pode ligar a partir de zero
+        change, allow = group_hook(anchor, change, np.asarray(source_groups, dtype=np.int64)[nearest])
     output = np.maximum(anchor + change, 0)
     zero = anchor == 0
     supported = group_support[np.asarray(source_groups, dtype=np.int64)[nearest]]
     activation = np.float32(beta) * np.maximum(change, 0)
     output[zero] = np.where(supported[zero], activation[zero], 0)
+    if allow is not None:
+        m = zero & allow; output[m] = np.maximum(change[m], 0)
     if return_anchor_zero:
         return output.astype(np.float32), zero
     return output.astype(np.float32)
