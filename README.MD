@@ -28,8 +28,7 @@ virtualembryo/
 │   ├── scripts/
 │   │   ├── visualize.py               # Exploração e visualização dos dados brutos
 │   │   ├── score_local.py             # Placar local da Task 1 (E10.5), igual ao leaderboard
-│   │   ├── get_dummy.py               # Gera uma submissão dummy para testar o formato
-│   │   └── pre_processement.py        # Filtro de baixa variância + agrupamento de genes correlacionados
+│   │   └── get_dummy.py               # Gera uma submissão dummy para testar o formato
 │   └── approaches/                    # Diferentes abordagens exploradas para a Task 1
 │       ├── genomic_expression/        # Abordagem baseada em perfis de expressão gênica
 │       ├── llm/                       # Abordagens com modelos de linguagem/representação para expressão gênica
