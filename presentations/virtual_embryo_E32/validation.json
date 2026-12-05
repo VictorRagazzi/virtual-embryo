@@ -1,0 +1,88 @@
+{
+  "slides": 15,
+  "navigation": true,
+  "layout": [
+    {
+      "slide": 1,
+      "issues": []
+    },
+    {
+      "slide": 2,
+      "issues": []
+    },
+    {
+      "slide": 3,
+      "issues": []
+    },
+    {
+      "slide": 4,
+      "issues": []
+    },
+    {
+      "slide": 5,
+      "issues": []
+    },
+    {
+      "slide": 6,
+      "issues": []
+    },
+    {
+      "slide": 7,
+      "issues": []
+    },
+    {
+      "slide": 8,
+      "issues": []
+    },
+    {
+      "slide": 9,
+      "issues": []
+    },
+    {
+      "slide": 10,
+      "issues": []
+    },
+    {
+      "slide": 11,
+      "issues": []
+    },
+    {
+      "slide": 12,
+      "issues": []
+    },
+    {
+      "slide": 13,
+      "issues": []
+    },
+    {
+      "slide": 14,
+      "issues": []
+    },
+    {
+      "slide": 15,
+      "issues": []
+    }
+  ],
+  "pdf": {
+    "pages": 15,
+    "page_points": [
+      960,
+      540
+    ],
+    "aspect_ratio": "16:9",
+    "one_slide_per_page": true,
+    "sha256": "dd9e110f9b51eb8218e656d77fe1ec6fb8426bfc46e51a2b548ed71dc928f52e"
+  },
+  "visual_review": {
+    "screen_slides": 15,
+    "print_slides": 15,
+    "contact_sheets": 3,
+    "graph_detail_review": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "training_executed": false
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "permission": {
+    "*": "deny",
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.h5ad": "deny",
+      "*.h5": "deny",
+      "*.loom": "deny",
+      "*.mtx*": "deny",
+      "*.npy": "deny",
+      "*.npz": "deny",
+      "*.pt": "deny",
+      "*.pkl": "deny",
+      "*.ckpt": "deny",
+      "*.safetensors": "deny",
+      "data/*": "deny",
+      "*/data/*": "deny",
+      "outputs/*": "deny",
+      "*/outputs/*": "deny",
+      "models/*": "deny",
+      "*/models/*": "deny",
+      "predictions/*": "deny",
+      "*/predictions/*": "deny",
+      "*/.config/*": "deny"
+    },
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "lsp": "allow",
+    "websearch": "allow",
+    "webfetch": "allow",
+    "edit": "deny",
+    "task": "deny",
+    "external_directory": "deny",
+    "bash": {
+      "*": "deny",
+      "ls*": "allow",
+      "wc *": "allow",
+      "git log*": "allow",
+      "git show*": "allow",
+      "git diff*": "allow",
+      "git status*": "allow",
+      "git blame*": "allow"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "training_executed": false,
+  "scorer_executed": false,
+  "file_sha256": {
+    "docs/EXPERIMENTS.md": "8652e1c7b9e4a5fc9a33f638fb9f6b7955a4b7ae246f05f48e44e754acfab214",
+    "docs/STATUS.md": "bf61df8789c1a265cd88c3bad4f3925be5e2807effffeb2a468f3586647a9669",
+    "outputs/population_transformer/E060/group_gamma_lb2.json": "8f9c2d612ad554c9a1a88008547cab368d594224cd58c78fdbc2e00ad9ae992d",
+    "src/approaches/population_transformer/nonlinear_pca.py": "88d85601155772da5742787d6add733c166c8f1396a0efc80926cf406e4fbaf0",
+    "src/scripts/run_e029_grouped_official.py": "99909a6e750d34c1a18d2e5c34193b6468d2b9e2927989c708f314e425da36f2"
+  }
+}

@@ -1,0 +1,37 @@
+celltype,grupo,ao_redor,nota
+AVC-CM,cardiomiocitos,0,canal atrioventricular
+IFT-CM,cardiomiocitos,0,via de entrada
+LV-CM,cardiomiocitos,0,ventrículo esquerdo
+RV-CM,cardiomiocitos,0,ventrículo direito
+OFT-CM,cardiomiocitos,0,via de saída
+OFT/RV-CM,cardiomiocitos,0,via de saída/VD (E8.5-E9.5)
+SV-CM,cardiomiocitos,0,seio venoso
+V-CM,cardiomiocitos,0,ventricular (E9.5)
+pSHF,progenitores_cardiacos,0,segundo campo cardíaco posterior (ambíguo no E086)
+aSHF,progenitores_cardiacos,0,segundo campo cardíaco anterior (ambíguo no E086)
+JCF,progenitores_cardiacos,0,campo justacardíaco (cardíaco no E086)
+Endocardium,endocardio_valvar,0,
+Endocardium-1,endocardio_valvar,0,
+Endocardium-2,endocardio_valvar,0,
+EndoMT Endocardium,endocardio_valvar,0,transição endotélio-mesênquima (coxins)
+Early VIC,endocardio_valvar,0,células intersticiais valvares iniciais
+Endothelium,endotelio_vascular,0,E8.5 (inclui provável endocárdio inicial)
+BEC,endotelio_vascular,0,células endoteliais de vasos sanguíneos
+Epicardium,epicardio_pericardio,0,
+Proepicardium,epicardio_pericardio,0,
+Pericardium,epicardio_pericardio,0,mesotélio pericárdico (ambíguo no E086)
+NCC,crista_neural,0,crista neural cardíaca (ambíguo no E086)
+NCC-derived,crista_neural,0,mesênquima derivado da crista neural
+aPHM,mesoderme_nao_cardiaco,1,mesoderme faríngeo anterior (Tbx1/Isl1)
+pPHM,mesoderme_nao_cardiaco,1,mesoderme faríngeo posterior
+ST,mesoderme_nao_cardiaco,1,septo transverso
+Paraxial Mesoderm,mesoderme_nao_cardiaco,1,
+EXEM,mesoderme_nao_cardiaco,1,mesoderme extraembrionário
+Blood,sangue_eritroide,0,eritroides primitivos
+Macrophage,macrofagos,0,outros hematopoéticos (ambíguo no E086)
+Foregut,endoderme,1,
+Gut Endoderm,endoderme,1,
+Hepatocyte,endoderme,1,
+Epithelium,endoderme,1,E9.5; Nkx2-1/Isl1 altos = epitélio endodérmico faríngeo
+Surface Ectoderm,ectoderme_neural,1,
+Neural Tube,ectoderme_neural,1,

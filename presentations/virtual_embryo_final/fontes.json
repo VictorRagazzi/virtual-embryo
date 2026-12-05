@@ -1,0 +1,9 @@
+{
+  "training_executed": false,
+  "scorer_executed": false,
+  "file_sha256": {
+    "docs/EXPERIMENTS.md": "552534eb92dad261698d88b6e80d3e4159b341863ad9b2717c51eba04c3b69e5",
+    "docs/STATUS.md": "9bb97c66a264f376ef87fb3acebe962fb4458cbf0b563b1e890288ec87b6bf24",
+    "presentations/virtual_embryo_final/data/composicao.csv": "48e5137a9dafb8eaae1f3285945e689c4cb62093e8f144c4fce7db3c10f7bd8b"
+  }
+}

@@ -13,14 +13,6 @@ Prever a distribuição de expressão gênica do coração embrionário de camun
 | Validação  | E10.5   | Target — avaliado no leaderboard       |
 | Teste      | E12.5   | Target final — oculto                  |
 
-## Estratégia
-
-Pipeline em três partes (`predict_e10_5.py`):
-
-1. **PCA conjunto + delta de centroide** — ajusta um PCA (50 PCs) sobre E8.5+E9.5 concatenados, calcula o deslocamento de centroide no espaço PCA para cada cell type persistente entre os dois estágios, e aplica esse delta sobre as células de E9.5 para extrapolar E10.5. Tipos exclusivos de E9.5 são copiados sem alteração.
-2. **LLM como prior biológico** — usa um LLM (few-shot com a transição real E8.5→E9.5) para propor quais cell types *novos* (por diferenciação) devem surgir em E10.5, em qual proporção e a partir de qual progenitor de E9.5 herdar o perfil de expressão.
-3. **Montagem final** — combina tipos persistentes (extrapolados) + tipos exclusivos de E9.5 (copiados) + tipos novos (amostrados do progenitor indicado), sub-amostrando de forma estratificada até o total exigido pela submissão (1000–5118 células).
-
 ## Estrutura
 
 ```
@@ -30,6 +22,8 @@ virtualembryo/
 │   ├── E95.h5ad
 │   └── prediction_e10_5.h5ad          # Gerado pelo pipeline
 ├── figs/                              # Plots gerados (UMAP, distribuições, etc)
+├── models/
+│   └── scGPT_heart/                   # Artefatos/modelos ligados ao uso de scGPT no domínio de coração
 ├── src/
 │   ├── scripts/
 │   │   ├── visualize.py               # Exploração e visualização dos dados brutos
@@ -37,7 +31,10 @@ virtualembryo/
 │   │   └── get_dummy.py               # Gera uma submissão dummy para testar o formato
 │   └── approaches/                    # Diferentes abordagens exploradas para a Task 1
 │       ├── genomic_expression/        # Abordagem baseada em perfis de expressão gênica
-│       ├── llm/                       # Abordagem usando LLM como preditor/prior
+│       ├── llm/                       # Abordagens com modelos de linguagem/representação para expressão gênica
+│       │   └── T1/
+│       │       ├── fine_tuning/        # Experimentos de ajuste fino para adaptar o modelo à Task 1
+│       │       └── moscot_apply/       # Aplicação de estratégia inspirada em MOSCOT/OT para mapear estados temporais
 │       ├── statistical_approximation/ # PCA + delta de centroide (predict_e10_5.py)
 │       └── unsupervised_learning/     # Clustering/embeddings (umap_vec.py e afins)
 ├── .env                                # Variáveis de ambiente (chave de API do LLM) — não versionar
@@ -46,7 +43,7 @@ virtualembryo/
 └── README.md
 ```
 
-> Nota: a divisão acima segue as pastas criadas em `src/approaches/`; ajuste os nomes dos scripts abaixo se a organização final for diferente.
+> Nota: a divisão acima é uma visão de alto nível da organização do projeto. As descrições de `models/scGPT_heart/`, `src/approaches/llm/T1/fine_tuning/` e `src/approaches/llm/T1/moscot_apply/` são intencionais e resumidas, baseadas no papel indicado pelos nomes das pastas.
 
 ## Setup
 
@@ -169,8 +166,11 @@ Flags úteis:
 |-------------------|---------|---------------------------------------------------------|
 | `--n-comps`       | 50      | Número de componentes principais do PCA conjunto        |
 | `--target-cells`  | 2500    | Total de células na predição final (faixa: 1000–5118)   |
+| `--max-cells-per-stage` | sem limite | Limita células antes da PCA; obrigatório para auditorias em máquina com memória limitada, pois a implementação densifica o subconjunto |
 | `--skip-llm`      | —       | Pula a Parte 2 (sem tipos novos), útil para debug rápido|
 | `--seed`          | 0       | Seed para reprodutibilidade da amostragem               |
+
+> Atenção: sem `--max-cells-per-stage`, a PCA histórica densifica E8.5 e E9.5. A auditoria M0 mediu 4,07 GiB somente para a concatenação em `float32`, antes de cópias temporárias; use uma amostra explicitamente registrada para diagnósticos locais.
 
 ### Gerar uma submissão dummy (baseline para testar o formato de envio)
 
@@ -179,6 +179,47 @@ uv run python src/scripts/get_dummy.py
 ```
 
 Gera `submission_dummy.h5ad`: mesma ordem de genes do dataset de referência, matriz esparsa toda zerada, 2500 células com barcodes sintéticos — serve só para validar o formato aceito pela plataforma antes de submeter a predição real.
+
+### Pré-processar os dados de expressão gênica
+
+```bash
+uv run python src/scripts/pre_processement.py --e85 data/E85.h5ad --e95 data/E95.h5ad
+```
+
+Executa dois passos sobre os datasets E8.5 e E9.5 concatenados:
+
+1. **Filtro de baixa variância** — remove genes com variância < `--variance-threshold` (default `0.01`) e salva a tabela de removidos em `data/preprocessing/joint_removed_genes.csv`.
+2. **Agrupamento de genes correlacionados** — agrupa genes com correlação de Pearson ≥ `--correlation-threshold` (default `0.95`) via *union-find* em blocos, escolhe um representante por grupo (maior expressão média) e salva os grupos em `data/preprocessing/joint_gene_groups.csv`.
+
+> **Pré-requisito:** os dados devem estar em escala log1p; o script detecta e normaliza automaticamente caso contrário.
+
+Flags disponíveis:
+
+| Flag                      | Default            | Descrição                                                   |
+|---------------------------|--------------------|-------------------------------------------------------------|
+| `--e85`                   | `data/E85.h5ad`    | Caminho para o dataset E8.5                                 |
+| `--e95`                   | `data/E95.h5ad`    | Caminho para o dataset E9.5                                 |
+| `--variance-threshold`    | `0.01`             | Variância mínima (log1p-space) para manter o gene           |
+| `--correlation-threshold` | `0.95`             | Limiar de correlação de Pearson para agrupar dois genes     |
+| `--output-dir`            | `data/preprocessing` | Pasta para salvar as tabelas CSV de saída                 |
+| `--sample-cells`          | `5000`             | Células a amostrar por dataset (0 = usar todas)             |
+
+Saídas geradas em `data/preprocessing/`:
+
+| Arquivo                        | Conteúdo                                                         |
+|-------------------------------|------------------------------------------------------------------|
+| `joint_removed_genes.csv`     | Genes removidos: nome, variância, expressão média, % não-zero   |
+| `joint_gene_groups.csv`       | Grupos: representante, membros, tamanho, correlação min/max      |
+
+
+
+## Mouse-Geneformer multitemporal
+
+A abordagem em [src/approaches/llm/T2](src/approaches/llm/T2/README.md) usa
+Mouse-Geneformer pré-treinado com `t` e `Δt` explícitos e pareamento substituível
+por vizinhança. O fluxo reserva 2.000 células de E8.5 e 2.000 de E9.5 antes do
+treino e compara apenas essas amostras com `veckit`. O README da abordagem reúne
+os comandos, recursos oficiais e limites do experimento.
 
 ## Métricas de avaliação (Task 1)
 

@@ -1,0 +1,1513 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Virtual Embryo — continuação</title><style>*{box-sizing:border-box} :root{--ink:#243444;--blue:#215b86;--teal:#218477;--orange:#bc622d}body{margin:0;background:#dce3e8;color:var(--ink);font:24px/1.4 Arial,Helvetica,sans-serif}main{width:1280px;margin:auto}.slide{width:1280px;height:720px;background:white;position:relative;padding:40px 56px 52px;break-after:page;overflow:hidden;border-top:7px solid var(--blue)}header{display:flex;justify-content:space-between;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#526474;margin-bottom:22px}header b{font-weight:400}h2{font-size:40px;line-height:1.13;letter-spacing:-1px;margin:0 0 26px;max-width:1160px}h3{font-size:25px;line-height:1.2;margin:0 0 14px}p{margin:14px 0}b{font-weight:700}.lead{font-size:30px}.content{height:510px}.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.cards{display:flex;gap:18px;margin:20px 0}.cards article{flex:1}article,.panel{border:1px solid #d8e1e7;border-radius:12px;padding:24px;background:#fff}article p{margin:0}.tag{font-size:17px;color:var(--teal);margin-bottom:14px}.tint{background:#f0f6f5;border-color:#c6dcda}.flow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0}.flow>div{flex:1;background:#f0f4f7;border:1px solid #d7e1e8;border-radius:10px;text-align:center;padding:20px 12px;min-height:86px;font-size:23px}.flow b{font-size:30px}.arrow{font-size:30px;color:var(--blue)}small{display:block;font-size:20px;margin-top:8px}.callout{padding:18px 24px;background:#eaf4f2;border-left:5px solid var(--teal);border-radius:0 10px 10px 0;font-size:23px;margin:22px 0}.caption{font-size:18px;line-height:1.4;color:#526474}.label{font-size:21px}.equation{font-size:27px;font-weight:700;background:#f0f4f7;padding:20px;border-radius:10px;margin:18px 0}.matrix{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.matrix div{height:34px;text-align:center;font-size:21px}.two .cards{flex-direction:column}.two .cards article{padding:18px}.two .cards .tag{display:none}svg{display:block;width:100%;height:auto}.heat svg{height:225px}.zeros svg{height:185px}.gridplot svg{height:335px}.localplot svg{height:340px}.siteplot svg{height:340px}table{width:100%;border-collapse:collapse;font-size:23px}td,th{padding:19px 16px;text-align:left;border-bottom:1px solid #d7e1e7}th{font-size:19px;color:#526474;background:#f0f4f7}.big{font-size:82px;font-weight:700;line-height:1}.blue{color:var(--blue)}.teal{color:var(--teal)}.orange{color:var(--orange)}footer{position:absolute;bottom:20px;left:56px;right:56px;display:flex;gap:20px;justify-content:space-between;border-top:1px solid #d8e1e7;padding-top:10px;font-size:13px;color:#526474}footer span{max-width:1060px}footer b{white-space:nowrap}nav{position:fixed;bottom:15px;right:20px;z-index:9;display:flex;gap:6px}button{border:1px solid #aebdc8;background:#fff;padding:7px 12px;border-radius:6px;color:#243444;cursor:pointer}body.present main{margin:0;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1))}body.present .slide{display:none}body.present .slide.active{display:block}@media print{@page{size:13.333333in 7.5in;margin:0}html,body{width:1280px;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}main,body.present main{position:static;transform:none;margin:0;width:1280px}.slide,body.present .slide{display:block!important;border-top:7px solid var(--blue);margin:0;page-break-after:always}nav{display:none}}:root{--blue:#218477;--teal:#218477;--orange:#b23a3a}.plot svg{height:auto}.cover{grid-template-columns:1.35fr 1fr}.cover .cards{margin:0;gap:12px}.cover article{padding:16px 22px}.cover h3{margin:0 0 4px}.cover p{font-size:20px;color:#526474}.ny{grid-template-columns:1.05fr 1fr;align-items:start}.ny .cards{margin:10px 0}.ny .cards article{padding:14px 20px}.ny h3{margin:0 0 4px}.three article{padding:16px 20px}.three h3{margin:6px 0 8px}.three p{font-size:20px}.icon svg{height:105px}.arch td,.arch th{padding:11px 14px;white-space:nowrap}.arch th{font-size:18px}.arch td{font-size:22px}.arch .cur{background:#eaf4f2}.arch .good{color:var(--teal);font-weight:700}.arch .bad{color:var(--orange)}.na{color:#9aa9b5}.pbar{display:inline-block;height:12px;border-radius:3px;background:#8a99a6;margin-right:10px;vertical-align:middle}#s6 .caption{margin:10px 0 0}#s6 .callout{margin:14px 0 0;font-size:22px}.two .cards{margin:8px 0}.equation{text-align:center}.gtable{margin:0 0 6px}.gtable td,.gtable th{text-align:center;padding:12px 10px;font-size:26px}.gtable th{font-size:22px}.gtable .best{background:#eaf4f2;color:var(--teal);font-weight:700}.gamma{grid-template-columns:1.25fr 1fr}.gamma svg{height:270px}#s8 .caption{margin:4px 0 0;font-size:16px}.confirm .pair{display:flex;gap:16px;text-align:center}.confirm .pair>div{flex:1}.confirm p{margin:6px 0;font-size:22px}.timeline svg{height:205px}#s9 .two{gap:22px}#s9 .callout{margin:6px 0 0}.cont{grid-template-columns:1fr 1fr;align-items:start}.cont .equation{font-size:24px;padding:14px;margin:0 0 10px}.mult td,.mult th{padding:7px 12px;font-size:19px}.mult th{font-size:16px}.mult .good{color:var(--teal);font-weight:700}.mult .bad{color:var(--orange);font-weight:700}.result{display:flex;align-items:center;gap:26px;margin:12px 0 0}.result p{margin:2px 0;font-size:18px;color:#526474}.big.grey{color:#9aa9b5}.vs{color:#9aa9b5;font-size:24px}.big{font-size:56px}#s10 .caption{margin:8px 0 0}.steps{margin:4px 0 12px}.steps>div{font-size:19px;padding:12px 8px;min-height:0}.steps b{font-size:21px}.steps small{font-size:17px}.steps .hl{background:#eaf4f2;border-color:#c6dcda}.steps .hlr{background:#f7ecec;border-color:#e2c3c3}.steps .dim{opacity:.5}.profile svg{height:215px}#s11 .caption,#s12 .caption{margin:6px 0 0;font-size:17px}.e060{grid-template-columns:1.3fr 1fr}.e060 svg{height:300px}.e060 .cards article{padding:18px 22px}.e060 .big{font-size:60px}.grey{color:#9aa9b5}.two2+.callout{font-size:21px;margin:0;padding:14px 22px}.two2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 18px}.two2 article{padding:16px 28px;display:grid;grid-template-columns:260px 1fr;align-items:center;column-gap:24px}.two2 .vs2,.two2 .comp{grid-column:2}.two2 h3{grid-row:1/3;font-size:26px}.two2 h3{margin:0}.vs2{margin:6px 0 0;gap:16px;justify-content:flex-start}.vs2 .big{font-size:64px}.delta{color:var(--orange);font-weight:800;font-size:44px}.orange.big{color:var(--orange)}.comp{margin:4px 0 0;font-size:19px;color:#526474}.concl{display:grid;grid-template-columns:1fr 1fr;gap:16px}.concl article{padding:14px 20px}.concl h3{margin:4px 0}.concl p{font-size:19px;margin:4px 0}i.g{font-style:normal;text-transform:none}#s7 .cards article{padding:12px 20px}#s7 .equation{margin:0 0 6px;padding:14px}#s7 .caption{margin:6px 0;font-size:17px}#s7 .cards{margin:6px 0}#s7 h3{margin:0 0 4px}</style></head><body><main><section class="slide" id="s1"><header><span>00 / Desde a última apresentação</span><b>VIRTUAL EMBRYO</b></header><h2>Desde a última apresentação: +7,7 pontos</h2><div class="content"><div class="two cover"><div><div class="plot"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="484.212912pt" height="246.868516pt" viewBox="0 0 484.212912 246.868516" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T15:12:56.922827</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 246.868516 
+L 484.212912 246.868516 
+L 484.212912 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 50.016094 201.24 
+L 462.936094 201.24 
+L 462.936094 7.2 
+L 50.016094 7.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m2e29f50f14" d="M 0 0 
+L 0 3.5 
+" style="stroke: #243444; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2e29f50f14" x="68.785185" y="201.24" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243444" transform="translate(24.576044 219.640645)">apresentação</text>
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243444" transform="translate(43.007607 235.244199)">anterior</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="162.630639" y="201.24" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243444" transform="translate(139.725249 219.419238)">melhor</text>
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243444" transform="translate(147.118999 235.022793)">seed</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="256.476094" y="201.24" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="256.476094" y="218.199219" transform="rotate(-0 256.476094 218.199219)">β = 0,01</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="350.321548" y="201.24" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="350.321548" y="218.116953" transform="rotate(-0 350.321548 218.116953)">γ = 2</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="444.167003" y="201.24" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243444" transform="translate(427.478253 219.418223)">γ por</text>
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #243444" transform="translate(425.145362 235.020762)">grupo</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="m6e72578c95" d="M 0 0 
+L -3.5 0 
+" style="stroke: #243444; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6e72578c95" x="50.016094" y="176.985" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="43.016094" y="182.303359" transform="rotate(-0 43.016094 182.303359)">50</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m6e72578c95" x="50.016094" y="96.135" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="43.016094" y="101.453359" transform="rotate(-0 43.016094 101.453359)">55</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m6e72578c95" x="50.016094" y="15.285" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="43.016094" y="20.603359" transform="rotate(-0 43.016094 20.603359)">60</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="17.837813" y="104.22" transform="rotate(-90 17.837813 104.22)">total no leaderboard</text>
+    </g>
+   </g>
+   <g id="line2d_9">
+    <path d="M 50.016094 176.985 
+L 462.936094 176.985 
+" clip-path="url(#p2cc15bef7a)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #b23a3a; stroke-width: 1.2"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 50.016094 201.24 
+L 50.016094 7.2 
+" style="fill: none; stroke: #bec9d2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 50.016094 201.24 
+L 462.936094 201.24 
+" style="fill: none; stroke: #bec9d2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 68.785185 168.0915 
+L 162.630639 106.1604 
+L 256.476094 92.7393 
+L 350.321548 58.944 
+L 444.167003 43.9059 
+" clip-path="url(#p2cc15bef7a)" style="fill: none; stroke: #c3ced6; stroke-width: 3; stroke-linecap: square"/>
+    <defs>
+     <path id="m39974a886c" d="M 0 5 
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534 
+C 4.473168 2.597899 5 1.326016 5 0 
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534 
+C 2.597899 -4.473168 1.326016 -5 0 -5 
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534 
+C -4.473168 -2.597899 -5 -1.326016 -5 0 
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534 
+C -2.597899 4.473168 -1.326016 5 0 5 
+z
+" style="stroke: #c3ced6"/>
+    </defs>
+    <g clip-path="url(#p2cc15bef7a)">
+     <use xlink:href="#m39974a886c" x="68.785185" y="168.0915" style="fill: #c3ced6; stroke: #c3ced6"/>
+     <use xlink:href="#m39974a886c" x="162.630639" y="106.1604" style="fill: #c3ced6; stroke: #c3ced6"/>
+     <use xlink:href="#m39974a886c" x="256.476094" y="92.7393" style="fill: #c3ced6; stroke: #c3ced6"/>
+     <use xlink:href="#m39974a886c" x="350.321548" y="58.944" style="fill: #c3ced6; stroke: #c3ced6"/>
+     <use xlink:href="#m39974a886c" x="444.167003" y="43.9059" style="fill: #c3ced6; stroke: #c3ced6"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #8a99a6" x="68.785185" y="156.0915" transform="rotate(-0 68.785185 156.0915)">50,6</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #8a99a6" x="162.630639" y="94.1604" transform="rotate(-0 162.630639 94.1604)">54,4</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #218477" x="256.476094" y="80.7393" transform="rotate(-0 256.476094 80.7393)">55,2</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #218477" x="350.321548" y="46.944" transform="rotate(-0 350.321548 46.944)">57,3</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #218477" x="444.167003" y="31.9059" transform="rotate(-0 444.167003 31.9059)">58,2</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #b23a3a" x="477.012912" y="172.9425" transform="rotate(-0 477.012912 172.9425)">copiar o último estágio = 50</text>
+   </g>
+   <g id="line2d_11">
+    <path d="M 256.476094 92.7393 
+L 350.321548 58.944 
+L 444.167003 43.9059 
+" clip-path="url(#p2cc15bef7a)" style="fill: none; stroke: #218477; stroke-width: 3.5; stroke-linecap: square"/>
+    <defs>
+     <path id="me6170c8c0d" d="M 0 5.5 
+C 1.458617 5.5 2.857689 4.920485 3.889087 3.889087 
+C 4.920485 2.857689 5.5 1.458617 5.5 0 
+C 5.5 -1.458617 4.920485 -2.857689 3.889087 -3.889087 
+C 2.857689 -4.920485 1.458617 -5.5 0 -5.5 
+C -1.458617 -5.5 -2.857689 -4.920485 -3.889087 -3.889087 
+C -4.920485 -2.857689 -5.5 -1.458617 -5.5 0 
+C -5.5 1.458617 -4.920485 2.857689 -3.889087 3.889087 
+C -2.857689 4.920485 -1.458617 5.5 0 5.5 
+z
+" style="stroke: #218477"/>
+    </defs>
+    <g clip-path="url(#p2cc15bef7a)">
+     <use xlink:href="#me6170c8c0d" x="256.476094" y="92.7393" style="fill: #218477; stroke: #218477"/>
+     <use xlink:href="#me6170c8c0d" x="350.321548" y="58.944" style="fill: #218477; stroke: #218477"/>
+     <use xlink:href="#me6170c8c0d" x="444.167003" y="43.9059" style="fill: #218477; stroke: #218477"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2cc15bef7a">
+   <rect x="50.016094" y="7.2" width="412.92" height="194.04"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><p class="caption">Leaderboard: nota de 50 a 100 que a competição dá às células que prevemos para E10.5 (dia que não temos). Maior é melhor; 50 = copiar E9.5 (piso por construção).</p></div><div class="cards"><article><div class="tag">01</div><h3>Como o PCA é feito</h3><p>por que duas etapas, e o que se perde sem os marcos</p></article><article><div class="tag">02</div><h3>Tamanho do Transformer</h3><p>testamos redes menores e maior: nada mudou</p></article><article class="tint"><div class="tag">03</div><h3>Magnitude γ</h3><p>de 55,2 para 58,2: tema principal</p></article></div></div></div><footer><span></span><b>01 / 14</b></footer></section><section class="slide" id="s2"><header><span>01 / Representação</span><b>VIRTUAL EMBRYO</b></header><h2>Cada célula vira 32 números em três etapas</h2><div class="content"><svg viewBox="0 0 1168 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah1243444" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#243444"/></marker></defs><rect x="10" y="60" width="270" height="150" rx="6" fill="#8a99a6" fill-opacity="0.14" stroke="#8a99a6" stroke-width="2"/><line x1="19.0" y1="62" x2="19.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="28.0" y1="62" x2="28.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="37.0" y1="62" x2="37.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="46.0" y1="62" x2="46.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="55.0" y1="62" x2="55.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="64.0" y1="62" x2="64.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="73.0" y1="62" x2="73.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="82.0" y1="62" x2="82.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="91.0" y1="62" x2="91.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="100.0" y1="62" x2="100.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="109.0" y1="62" x2="109.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="118.0" y1="62" x2="118.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="127.0" y1="62" x2="127.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="136.0" y1="62" x2="136.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="145.0" y1="62" x2="145.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="154.0" y1="62" x2="154.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="163.0" y1="62" x2="163.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="172.0" y1="62" x2="172.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="181.0" y1="62" x2="181.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="190.0" y1="62" x2="190.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="199.0" y1="62" x2="199.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="208.0" y1="62" x2="208.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="217.0" y1="62" x2="217.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="226.0" y1="62" x2="226.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="235.0" y1="62" x2="235.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="244.0" y1="62" x2="244.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="253.0" y1="62" x2="253.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="262.0" y1="62" x2="262.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><line x1="271.0" y1="62" x2="271.0" y2="208" stroke="#8a99a6" stroke-opacity="0.35"/><text x="145.0" y="40" font-size="21" fill="#243444" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">32.285 genes</text><text x="145.0" y="240" font-size="16" fill="#526474" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">transcriptoma inteiro</text><rect x="395" y="60" width="120" height="150" rx="6" fill="#218477" fill-opacity="0.14" stroke="#218477" stroke-width="2"/><line x1="405.0" y1="62" x2="405.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="415.0" y1="62" x2="415.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="425.0" y1="62" x2="425.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="435.0" y1="62" x2="435.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="445.0" y1="62" x2="445.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="455.0" y1="62" x2="455.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="465.0" y1="62" x2="465.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="475.0" y1="62" x2="475.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="485.0" y1="62" x2="485.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="495.0" y1="62" x2="495.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="505.0" y1="62" x2="505.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><text x="455.0" y="40" font-size="21" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">512 genes</text><text x="455.0" y="240" font-size="16" fill="#526474" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">os mais variáveis, padronizados</text><rect x="700" y="60" width="90" height="150" rx="6" fill="#218477" fill-opacity="0.14" stroke="#218477" stroke-width="2"/><line x1="710.0" y1="62" x2="710.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="720.0" y1="62" x2="720.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="730.0" y1="62" x2="730.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="740.0" y1="62" x2="740.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="750.0" y1="62" x2="750.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="760.0" y1="62" x2="760.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="770.0" y1="62" x2="770.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="780.0" y1="62" x2="780.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><text x="745.0" y="40" font-size="21" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">256 semelhanças</text><text x="745.0" y="240" font-size="16" fill="#526474" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">com 256 células-marco</text><rect x="1000" y="60" width="40" height="150" rx="6" fill="#218477" fill-opacity="0.14" stroke="#218477" stroke-width="2"/><line x1="1010.0" y1="62" x2="1010.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="1020.0" y1="62" x2="1020.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><line x1="1030.0" y1="62" x2="1030.0" y2="208" stroke="#218477" stroke-opacity="0.35"/><text x="1020.0" y="40" font-size="21" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">32 coordenadas</text><text x="1020.0" y="240" font-size="16" fill="#526474" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">eixos de maior variação</text><line x1="294" y1="135" x2="381" y2="135" stroke="#243444" stroke-width="2.5" opacity="1" marker-end="url(#ah1243444)"/><text x="337.5" y="122" font-size="17" fill="#243444" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">selecionar</text><line x1="529" y1="135" x2="686" y2="135" stroke="#243444" stroke-width="2.5" opacity="1" marker-end="url(#ah1243444)"/><text x="607.5" y="122" font-size="17" fill="#243444" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">Nyström RBF</text><line x1="804" y1="135" x2="986" y2="135" stroke="#243444" stroke-width="2.5" opacity="1" marker-end="url(#ah1243444)"/><text x="895.0" y="122" font-size="17" fill="#243444" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PCA</text><text x="10" y="285" font-size="15" fill="#8a99a6" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif">2.048 células de treino (1.024 E8.5 + 1.024 E9.5)</text></svg><div class="callout">K-means divide as células em 32 grupos (os mesmos grupos em E8.5 e E9.5).<br>O Transformer prevê, para cada grupo, o novo centro e a nova fração de células.<br>Um decodificador linear volta das 32 coordenadas para os 32.285 genes.</div></div><footer><span></span><b>02 / 14</b></footer></section><section class="slide" id="s3"><header><span>01 / Representação</span><b>VIRTUAL EMBRYO</b></header><h2>Etapa 2: semelhança com 256 células-marco</h2><div class="content"><div class="two ny"><div><svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg"><circle cx="166.4" cy="141.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="338.3" cy="117.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="119.1" cy="222.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="174.8" cy="119.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="470.2" cy="234.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="88.7" cy="254.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="157.4" cy="159.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="170.5" cy="155.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="484.6" cy="202.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="342.3" cy="128.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="368.9" cy="130.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="87.9" cy="255.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="204.0" cy="141.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="123.9" cy="190.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="361.3" cy="135.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="436.3" cy="170.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="278.5" cy="123.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="486.8" cy="234.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="143.6" cy="187.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="228.3" cy="114.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="157.4" cy="171.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="383.8" cy="110.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="87.2" cy="266.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="117.0" cy="214.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="144.8" cy="181.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="444.3" cy="186.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="303.2" cy="134.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="504.4" cy="258.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="495.2" cy="174.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="197.7" cy="134.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="163.9" cy="138.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="99.9" cy="247.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="416.7" cy="152.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="378.4" cy="131.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="312.8" cy="101.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="476.6" cy="166.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="487.9" cy="206.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="334.5" cy="94.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="449.5" cy="155.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="186.6" cy="135.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="319.5" cy="128.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="151.2" cy="196.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="209.2" cy="110.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="404.4" cy="140.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="124.9" cy="189.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="159.0" cy="182.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="351.6" cy="140.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="407.2" cy="116.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="204.3" cy="127.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="474.2" cy="208.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="458.1" cy="154.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="504.8" cy="286.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="151.5" cy="174.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="223.5" cy="141.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="185.6" cy="134.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="158.1" cy="177.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="297.8" cy="125.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="258.6" cy="116.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="468.4" cy="204.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="470.9" cy="216.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="191.9" cy="120.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="312.9" cy="108.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="273.2" cy="111.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="139.1" cy="166.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="222.0" cy="136.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="261.9" cy="98.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="260.6" cy="111.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="424.1" cy="158.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="511.1" cy="245.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="354.9" cy="102.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="450.2" cy="171.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="344.9" cy="127.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="119.9" cy="198.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="447.2" cy="179.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="501.9" cy="252.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="408.1" cy="156.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="417.4" cy="149.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="209.7" cy="160.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="298.8" cy="109.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="172.8" cy="142.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="194.4" cy="151.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="351.5" cy="110.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="117.5" cy="182.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="462.7" cy="205.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="509.3" cy="238.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="508.6" cy="208.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="166.5" cy="125.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="314.2" cy="100.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="444.4" cy="197.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="297.3" cy="116.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="461.5" cy="199.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="181.9" cy="120.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="320.6" cy="82.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="368.4" cy="121.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="389.4" cy="133.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="204.9" cy="128.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="408.0" cy="133.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="476.8" cy="228.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="471.5" cy="221.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="120.8" cy="254.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="145.2" cy="231.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="171.9" cy="130.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="424.8" cy="148.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="100.3" cy="257.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="173.0" cy="177.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="165.8" cy="139.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="326.9" cy="118.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="436.7" cy="145.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="497.1" cy="220.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="103.9" cy="232.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="324.6" cy="85.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="439.3" cy="157.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="406.9" cy="118.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="249.7" cy="84.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="469.9" cy="175.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="114.6" cy="209.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="165.4" cy="155.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="190.5" cy="148.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="342.3" cy="127.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="230.2" cy="139.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="251.0" cy="114.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="213.3" cy="144.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="484.9" cy="229.0" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="353.9" cy="104.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="501.2" cy="241.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="330.8" cy="90.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="418.1" cy="120.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="482.9" cy="194.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="479.7" cy="228.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="233.8" cy="138.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="484.6" cy="169.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="107.1" cy="237.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="258.3" cy="101.5" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="365.8" cy="133.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="258.4" cy="114.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="511.1" cy="235.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="83.0" cy="261.8" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="304.4" cy="102.4" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="152.3" cy="161.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="495.3" cy="214.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="304.2" cy="101.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="304.2" cy="115.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="97.8" cy="236.6" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="259.5" cy="118.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="334.9" cy="115.2" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="395.7" cy="167.3" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="393.6" cy="126.9" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="290.0" cy="91.1" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="340.1" cy="126.7" r="4.5" fill="#9db8d0" opacity="0.75"/><circle cx="500.5" cy="255.8" r="4.5" fill="#9db8d0" opacity="0.75"/><line x1="362.2" y1="146.9" x2="497.3" y2="234.8" stroke="#218477" stroke-width="2.6" opacity="0.55"/><rect x="403.7" y="175.9" width="52" height="24" rx="5" fill="white" opacity="0.9"/><text x="429.72151185455647" y="193.88668067709878" font-size="16" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">0,40</text><line x1="362.2" y1="146.9" x2="413.5" y2="140.1" stroke="#218477" stroke-width="4.6" opacity="0.93"/><rect x="397.5" y="99.1" width="52" height="24" rx="5" fill="white" opacity="0.9"/><text x="423.4634842323094" y="117.12051288649965" font-size="16" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">0,91</text><line x1="362.2" y1="146.9" x2="283.4" y2="110.6" stroke="#218477" stroke-width="4.1" opacity="0.83"/><rect x="267.4" y="69.6" width="52" height="24" rx="5" fill="white" opacity="0.9"/><text x="293.3846133505859" y="87.59564459375542" font-size="16" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">0,77</text><line x1="362.2" y1="146.9" x2="152.4" y2="164.8" stroke="#218477" stroke-width="1.8" opacity="0.41"/><rect x="231.3" y="140.9" width="52" height="24" rx="5" fill="white" opacity="0.9"/><text x="257.30250394435853" y="158.87200387023645" font-size="16" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">0,21</text><line x1="362.2" y1="146.9" x2="98.9" y2="245.4" stroke="#218477" stroke-width="1.3" opacity="0.30"/><rect x="204.5" y="181.2" width="52" height="24" rx="5" fill="white" opacity="0.9"/><text x="230.5197170625072" y="199.15156121282496" font-size="16" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">0,06</text><path d="M497.3,221.8 L510.3,234.8 L497.3,247.8 L484.3,234.8 z" fill="#215b86"/><path d="M413.5,127.1 L426.5,140.1 L413.5,153.1 L400.5,140.1 z" fill="#215b86"/><path d="M283.4,97.6 L296.4,110.6 L283.4,123.6 L270.4,110.6 z" fill="#215b86"/><path d="M152.4,151.8 L165.4,164.8 L152.4,177.8 L139.4,164.8 z" fill="#215b86"/><path d="M98.9,232.4 L111.9,245.4 L98.9,258.4 L85.9,245.4 z" fill="#215b86"/><circle cx="362.2" cy="146.9" r="11" fill="#215b86" stroke="white" stroke-width="3"/><circle cx="25" cy="328" r="7" fill="#215b86"/><text x="40" y="334" font-size="16" fill="#243444" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif">célula</text><path d="M125.0,317.0 L136.0,328.0 L125.0,339.0 L114.0,328.0 z" fill="#215b86"/><text x="144" y="334" font-size="16" fill="#243444" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif">célula-marco</text><circle cx="290" cy="328" r="5" fill="#9db8d0"/><text x="302" y="334" font-size="16" fill="#243444" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif">outras células (esquema 2D)</text></svg></div><div><div class="equation">semelhança = e<sup>−0,002 · distância²</sup></div><div class="cards"><article><h3>Perto de um marco → ≈ 1</h3><p>Longe → ≈ 0</p></article><article class="tint"><h3>256 marcos sorteados</h3><p>entre as 2.048 células de treino (E8.5 e E9.5)</p></article></div><p class="caption">Distância medida nos 512 genes padronizados; 0,002 controla o alcance (fixo).<br>512 expressões viram 256 semelhanças (método de Nyström).</p></div></div></div><footer><span></span><b>03 / 14</b></footer></section><section class="slide" id="s4"><header><span>01 / Representação</span><b>VIRTUAL EMBRYO</b></header><h2>Por que duas etapas, e não só um PCA?</h2><div class="content"><div class="cards three"><article><div class="icon"><svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah2b23a3a" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b23a3a"/></marker></defs><circle cx="107.8" cy="15.8" r="3.5" fill="#9db8d0"/><circle cx="23.6" cy="75.5" r="3.5" fill="#9db8d0"/><circle cx="177.0" cy="54.1" r="3.5" fill="#9db8d0"/><circle cx="29.5" cy="63.1" r="3.5" fill="#9db8d0"/><circle cx="147.2" cy="22.4" r="3.5" fill="#9db8d0"/><circle cx="127.2" cy="24.2" r="3.5" fill="#9db8d0"/><circle cx="44.0" cy="51.6" r="3.5" fill="#9db8d0"/><circle cx="131.1" cy="17.3" r="3.5" fill="#9db8d0"/><circle cx="95.9" cy="18.7" r="3.5" fill="#9db8d0"/><circle cx="194.8" cy="78.5" r="3.5" fill="#9db8d0"/><circle cx="60.0" cy="38.9" r="3.5" fill="#9db8d0"/><circle cx="102.7" cy="22.8" r="3.5" fill="#9db8d0"/><circle cx="144.2" cy="27.8" r="3.5" fill="#9db8d0"/><circle cx="53.2" cy="41.3" r="3.5" fill="#9db8d0"/><circle cx="151.2" cy="28.1" r="3.5" fill="#9db8d0"/><circle cx="125.2" cy="23.9" r="3.5" fill="#9db8d0"/><circle cx="176.3" cy="43.7" r="3.5" fill="#9db8d0"/><circle cx="136.9" cy="20.1" r="3.5" fill="#9db8d0"/><circle cx="171.6" cy="43.2" r="3.5" fill="#9db8d0"/><circle cx="155.3" cy="27.3" r="3.5" fill="#9db8d0"/><circle cx="54.6" cy="37.8" r="3.5" fill="#9db8d0"/><circle cx="158.4" cy="28.8" r="3.5" fill="#9db8d0"/><circle cx="114.8" cy="22.4" r="3.5" fill="#9db8d0"/><circle cx="22.8" cy="77.4" r="3.5" fill="#9db8d0"/><circle cx="23.4" cy="77.3" r="3.5" fill="#9db8d0"/><circle cx="61.9" cy="38.8" r="3.5" fill="#9db8d0"/><circle cx="98.1" cy="20.4" r="3.5" fill="#9db8d0"/><circle cx="160.0" cy="28.1" r="3.5" fill="#9db8d0"/><circle cx="182.0" cy="42.6" r="3.5" fill="#9db8d0"/><circle cx="20.1" cy="84.5" r="3.5" fill="#9db8d0"/><circle cx="107.5" cy="17.5" r="3.5" fill="#9db8d0"/><circle cx="190.0" cy="55.0" r="3.5" fill="#9db8d0"/><circle cx="80.3" cy="23.3" r="3.5" fill="#9db8d0"/><circle cx="47.5" cy="39.0" r="3.5" fill="#9db8d0"/><circle cx="87.8" cy="26.1" r="3.5" fill="#9db8d0"/><circle cx="33.9" cy="65.1" r="3.5" fill="#9db8d0"/><circle cx="195.5" cy="73.8" r="3.5" fill="#9db8d0"/><circle cx="101.6" cy="14.7" r="3.5" fill="#9db8d0"/><circle cx="112.0" cy="20.8" r="3.5" fill="#9db8d0"/><circle cx="188.7" cy="63.8" r="3.5" fill="#9db8d0"/><line x1="15" y1="70" x2="205" y2="70" stroke="#b23a3a" stroke-width="3" opacity="1" marker-end="url(#ah2b23a3a)"/></svg></div><h3>PCA comum</h3><p>Só acha eixos retos; trajetórias curvas ficam achatadas.</p></article><article><div class="icon"><svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg"><line x1="162.9" y1="33.1" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="162.9" y1="33.1" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="41.7" y1="50.4" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="84.1" y1="17.2" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="173.0" y1="41.0" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="149.8" y1="38.4" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="100.7" y1="26.3" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="126.4" y1="20.1" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="128.3" y1="18.7" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.4" y1="73.0" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="133.5" y1="18.1" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="148.1" y1="17.2" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="34.4" y1="61.8" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="153.9" y1="31.0" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="109.1" y1="19.8" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="190.8" y1="69.4" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="179.5" y1="48.1" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="66.1" y1="29.3" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="76.8" y1="28.7" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="101.7" y1="13.2" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="163.6" y2="26.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="84.1" y2="17.2" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="196.4" y2="71.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="100.7" y2="26.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="78.0" y2="22.3" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="40.4" y2="73.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="170.4" y2="41.5" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="34.4" y2="61.8" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="26.6" y2="78.6" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="190.8" y2="69.4" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="36.1" y2="53.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="76.8" y2="28.7" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><line x1="40.6" y1="58.1" x2="97.3" y2="29.0" stroke="#b23a3a" stroke-width="0.6" opacity="0.35"/><circle cx="162.9" cy="33.1" r="3.5" fill="#9db8d0"/><circle cx="163.6" cy="26.5" r="3.5" fill="#9db8d0"/><circle cx="41.7" cy="50.4" r="3.5" fill="#9db8d0"/><circle cx="181.1" cy="62.5" r="3.5" fill="#9db8d0"/><circle cx="84.1" cy="17.2" r="3.5" fill="#9db8d0"/><circle cx="65.0" cy="32.5" r="3.5" fill="#9db8d0"/><circle cx="173.0" cy="41.0" r="3.5" fill="#9db8d0"/><circle cx="196.4" cy="71.4" r="3.5" fill="#9db8d0"/><circle cx="149.8" cy="38.4" r="3.5" fill="#9db8d0"/><circle cx="80.1" cy="21.2" r="3.5" fill="#9db8d0"/><circle cx="100.7" cy="26.3" r="3.5" fill="#9db8d0"/><circle cx="172.5" cy="48.7" r="3.5" fill="#9db8d0"/><circle cx="126.4" cy="20.1" r="3.5" fill="#9db8d0"/><circle cx="78.0" cy="22.3" r="3.5" fill="#9db8d0"/><circle cx="128.3" cy="18.7" r="3.5" fill="#9db8d0"/><circle cx="84.6" cy="23.5" r="3.5" fill="#9db8d0"/><circle cx="40.4" cy="73.0" r="3.5" fill="#9db8d0"/><circle cx="70.5" cy="24.4" r="3.5" fill="#9db8d0"/><circle cx="133.5" cy="18.1" r="3.5" fill="#9db8d0"/><circle cx="170.4" cy="41.5" r="3.5" fill="#9db8d0"/><circle cx="148.1" cy="17.2" r="3.5" fill="#9db8d0"/><circle cx="106.4" cy="16.7" r="3.5" fill="#9db8d0"/><circle cx="34.4" cy="61.8" r="3.5" fill="#9db8d0"/><circle cx="51.2" cy="44.3" r="3.5" fill="#9db8d0"/><circle cx="153.9" cy="31.0" r="3.5" fill="#9db8d0"/><circle cx="26.6" cy="78.6" r="3.5" fill="#9db8d0"/><circle cx="109.1" cy="19.8" r="3.5" fill="#9db8d0"/><circle cx="54.8" cy="26.7" r="3.5" fill="#9db8d0"/><circle cx="190.8" cy="69.4" r="3.5" fill="#9db8d0"/><circle cx="185.5" cy="55.4" r="3.5" fill="#9db8d0"/><circle cx="179.5" cy="48.1" r="3.5" fill="#9db8d0"/><circle cx="36.1" cy="53.7" r="3.5" fill="#9db8d0"/><circle cx="66.1" cy="29.3" r="3.5" fill="#9db8d0"/><circle cx="42.9" cy="42.1" r="3.5" fill="#9db8d0"/><circle cx="76.8" cy="28.7" r="3.5" fill="#9db8d0"/><circle cx="125.3" cy="19.8" r="3.5" fill="#9db8d0"/><circle cx="101.7" cy="13.2" r="3.5" fill="#9db8d0"/><circle cx="97.3" cy="29.0" r="3.5" fill="#9db8d0"/><circle cx="40.6" cy="58.1" r="3.5" fill="#9db8d0"/><circle cx="126.4" cy="19.4" r="3.5" fill="#9db8d0"/></svg></div><h3>PCA não linear exato</h3><p>Segue curvas, mas compara cada célula com todas as outras: caro.</p></article><article class="tint"><div class="icon"><svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg"><line x1="178.7" y1="55.7" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="178.7" y1="55.7" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="178.7" y1="55.7" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="178.7" y1="55.7" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="178.7" y1="55.7" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="51.0" y1="47.5" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="51.0" y1="47.5" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="51.0" y1="47.5" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="51.0" y1="47.5" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="51.0" y1="47.5" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="180.9" y1="68.3" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="180.9" y1="68.3" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="180.9" y1="68.3" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="180.9" y1="68.3" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="180.9" y1="68.3" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="114.6" y1="14.9" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="114.6" y1="14.9" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="114.6" y1="14.9" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="114.6" y1="14.9" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="114.6" y1="14.9" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="62.8" y1="30.0" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="62.8" y1="30.0" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="62.8" y1="30.0" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="62.8" y1="30.0" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="62.8" y1="30.0" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="140.5" y1="14.2" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="140.5" y1="14.2" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="140.5" y1="14.2" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="140.5" y1="14.2" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="140.5" y1="14.2" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="121.4" y1="17.8" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="121.4" y1="17.8" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="121.4" y1="17.8" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="121.4" y1="17.8" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="121.4" y1="17.8" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="37.3" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="37.3" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="37.3" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="37.3" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="37.3" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="153.5" y1="22.9" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="153.5" y1="22.9" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="153.5" y1="22.9" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="153.5" y1="22.9" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="153.5" y1="22.9" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="54.0" y1="35.4" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="54.0" y1="35.4" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="54.0" y1="35.4" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="54.0" y1="35.4" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="54.0" y1="35.4" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="195.7" y1="82.9" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="195.7" y1="82.9" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="195.7" y1="82.9" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="195.7" y1="82.9" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="195.7" y1="82.9" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="154.9" y1="31.4" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="154.9" y1="31.4" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="154.9" y1="31.4" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="154.9" y1="31.4" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="154.9" y1="31.4" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="39.1" y1="64.0" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="39.1" y1="64.0" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="39.1" y1="64.0" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="39.1" y1="64.0" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="39.1" y1="64.0" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="112.1" y1="18.9" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="112.1" y1="18.9" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="112.1" y1="18.9" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="112.1" y1="18.9" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="112.1" y1="18.9" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="197.4" y1="78.4" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="197.4" y1="78.4" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="197.4" y1="78.4" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="197.4" y1="78.4" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="197.4" y1="78.4" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="136.2" y1="35.5" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="136.2" y1="35.5" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="136.2" y1="35.5" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="136.2" y1="35.5" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="136.2" y1="35.5" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="70.7" y1="33.1" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="70.7" y1="33.1" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="70.7" y1="33.1" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="70.7" y1="33.1" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="70.7" y1="33.1" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="165.2" y1="40.7" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="165.2" y1="40.7" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="165.2" y1="40.7" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="165.2" y1="40.7" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="165.2" y1="40.7" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="149.4" y1="32.6" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="149.4" y1="32.6" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="149.4" y1="32.6" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="149.4" y1="32.6" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="149.4" y1="32.6" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="38.3" x2="88.8" y2="23.8" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="38.3" x2="105.1" y2="15.1" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="38.3" x2="159.2" y2="34.4" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="38.3" x2="55.7" y2="38.9" stroke="#218477" stroke-width="0.7" opacity="0.45"/><line x1="61.3" y1="38.3" x2="82.1" y2="20.0" stroke="#218477" stroke-width="0.7" opacity="0.45"/><circle cx="178.7" cy="55.7" r="3.5" fill="#9db8d0"/><circle cx="167.5" cy="46.3" r="3.5" fill="#9db8d0"/><circle cx="51.0" cy="47.5" r="3.5" fill="#9db8d0"/><circle cx="88.8" cy="23.8" r="3.5" fill="#9db8d0"/><circle cx="180.9" cy="68.3" r="3.5" fill="#9db8d0"/><circle cx="125.6" cy="21.1" r="3.5" fill="#9db8d0"/><circle cx="114.6" cy="14.9" r="3.5" fill="#9db8d0"/><circle cx="185.3" cy="46.4" r="3.5" fill="#9db8d0"/><circle cx="62.8" cy="30.0" r="3.5" fill="#9db8d0"/><circle cx="185.1" cy="65.7" r="3.5" fill="#9db8d0"/><circle cx="140.5" cy="14.2" r="3.5" fill="#9db8d0"/><circle cx="105.1" cy="15.1" r="3.5" fill="#9db8d0"/><circle cx="121.4" cy="17.8" r="3.5" fill="#9db8d0"/><circle cx="92.9" cy="21.4" r="3.5" fill="#9db8d0"/><circle cx="61.3" cy="37.3" r="3.5" fill="#9db8d0"/><circle cx="28.2" cy="66.6" r="3.5" fill="#9db8d0"/><circle cx="153.5" cy="22.9" r="3.5" fill="#9db8d0"/><circle cx="77.5" cy="24.5" r="3.5" fill="#9db8d0"/><circle cx="54.0" cy="35.4" r="3.5" fill="#9db8d0"/><circle cx="159.2" cy="34.4" r="3.5" fill="#9db8d0"/><circle cx="195.7" cy="82.9" r="3.5" fill="#9db8d0"/><circle cx="19.9" cy="74.9" r="3.5" fill="#9db8d0"/><circle cx="154.9" cy="31.4" r="3.5" fill="#9db8d0"/><circle cx="146.7" cy="27.0" r="3.5" fill="#9db8d0"/><circle cx="39.1" cy="64.0" r="3.5" fill="#9db8d0"/><circle cx="80.2" cy="16.2" r="3.5" fill="#9db8d0"/><circle cx="112.1" cy="18.9" r="3.5" fill="#9db8d0"/><circle cx="55.7" cy="38.9" r="3.5" fill="#9db8d0"/><circle cx="197.4" cy="78.4" r="3.5" fill="#9db8d0"/><circle cx="53.5" cy="31.7" r="3.5" fill="#9db8d0"/><circle cx="136.2" cy="35.5" r="3.5" fill="#9db8d0"/><circle cx="188.2" cy="70.8" r="3.5" fill="#9db8d0"/><circle cx="70.7" cy="33.1" r="3.5" fill="#9db8d0"/><circle cx="39.3" cy="57.5" r="3.5" fill="#9db8d0"/><circle cx="165.2" cy="40.7" r="3.5" fill="#9db8d0"/><circle cx="82.1" cy="20.0" r="3.5" fill="#9db8d0"/><circle cx="149.4" cy="32.6" r="3.5" fill="#9db8d0"/><circle cx="64.7" cy="23.5" r="3.5" fill="#9db8d0"/><circle cx="61.3" cy="38.3" r="3.5" fill="#9db8d0"/><circle cx="167.4" cy="46.0" r="3.5" fill="#9db8d0"/><path d="M88.8,15.8 L96.8,23.8 L88.8,31.8 L80.8,23.8 z" fill="#215b86"/><path d="M105.1,7.1 L113.1,15.1 L105.1,23.1 L97.1,15.1 z" fill="#215b86"/><path d="M159.2,26.4 L167.2,34.4 L159.2,42.4 L151.2,34.4 z" fill="#215b86"/><path d="M55.7,30.9 L63.7,38.9 L55.7,46.9 L47.7,38.9 z" fill="#215b86"/><path d="M82.1,12.0 L90.1,20.0 L82.1,28.0 L74.1,20.0 z" fill="#215b86"/></svg></div><h3>Marcos + PCA ✓</h3><p>Aproxima o não linear comparando só com 256 marcos; o PCA guarda os 32 eixos que mais variam.</p></article></div><div class="callout">Por que 32? Grade de 16/32/64 dimensões × 16/32/64 grupos: 32 × 32 foi o melhor equilíbrio no teste interno.</div><p class="caption">Testado depois: só PCA perde 4 a 6 pontos no leaderboard (próximo slide).</p></div><footer><span></span><b>04 / 14</b></footer></section><section class="slide" id="s5"><header><span>01 / Representação</span><b>VIRTUAL EMBRYO</b></header><h2>Sem os marcos, o leaderboard cai 4 a 6 pontos</h2><div class="content"><div class="cards two2"><article><h3>γ = 1 para todos</h3><div class="result vs2"><div><div class="big teal">55,21</div><p>marcos + PCA</p></div><div class="vs">→</div><div><div class="big orange">50,83</div><p>só PCA (E062)</p></div><div class="delta">−4,4</div></div><p class="comp">MMD 60,3 → 52,8 (−7,5)</p></article><article><h3>γ = 2 + perfil por grupo</h3><div class="result vs2"><div><div class="big teal">58,23</div><p>marcos + PCA</p></div><div class="vs">→</div><div><div class="big orange">52,57</div><p>só PCA (E061)</p></div><div class="delta">−5,7</div></div><p class="comp">MMD 66,4 → 56,7 (−9,7)</p></article></div><div class="callout">Caiu nas quatro notas (DE, direção, MMD e variograma), sobretudo no MMD: −7,5 e −9,7. No E061, toda a cadeia foi refeita no PCA comum (24 modelos retreinados, perfil γ recalculado). Seed 43, β = 0,01.</div></div><footer><span></span><b>05 / 14</b></footer></section><section class="slide" id="s6"><header><span>02 / Tamanho do modelo</span><b>VIRTUAL EMBRYO</b></header><h2>A arquitetura atual continua sendo a melhor</h2><div class="content"><table class="arch"><tr><th>Transformer</th><th>camadas</th><th>largura</th><th>parâmetros</th><th>γ = 1</th><th>γ = 2</th></tr><tr class="cur"><td><b>Atual</b></td><td>2</td><td>64</td><td><span class="pbar" style="width:21px"></span>77,5 mil</td><td class="good">55,21</td><td class="good">57,30</td></tr><tr class=""><td><b>Mais estreita</b></td><td>2</td><td>32</td><td><span class="pbar" style="width:6px"></span>22,4 mil</td><td class="bad">51,41</td><td class="na">—</td></tr><tr class=""><td><b>Mais estreita e rasa</b></td><td>1</td><td>32</td><td><span class="pbar" style="width:4px"></span>13,9 mil</td><td class="bad">52,96</td><td class="bad">53,22</td></tr><tr class=""><td><b>Maior</b></td><td>4</td><td>128</td><td><span class="pbar" style="width:150px"></span>551 mil</td><td class="na">—</td><td class="bad">47,03</td></tr></table><p class="caption">Nota no leaderboard · cada linha: melhor de 10 seeds pelo erro de validação · largura = tamanho do vetor de cada grupo · — = não enviado</p><div class="callout">Seeds diferentes da mesma rede variam até ~1,2 ponto; as perdas aqui são de 2 a 8. No teste interno (prever E9.5), as estreitas ganhavam.</div></div><footer><span></span><b>06 / 14</b></footer></section><section class="slide" id="s7"><header><span>03 / Magnitude <i class="g">γ</i></span><b>VIRTUAL EMBRYO</b></header><h2>γ estica ou encurta o passo que o modelo prevê</h2><div class="content"><div class="two"><div><svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah3b23a3a" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b23a3a"/></marker><marker id="ah3243444" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#243444"/></marker><marker id="ah3218477" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#218477"/></marker></defs><line x1="290" y1="20" x2="290" y2="300" stroke="#c3ced6" stroke-width="2" stroke-dasharray="6 5"/><text x="290" y="322" font-size="16" fill="#8a99a6" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">passo previsto (Δ)</text><circle cx="110" cy="70" r="9" fill="#243444"/><line x1="110" y1="70" x2="196.0" y2="70" stroke="#b23a3a" stroke-width="6" opacity="1" marker-end="url(#ah3b23a3a)"/><text x="95" y="77" font-size="20" fill="#b23a3a" text-anchor="end" font-weight="bold" font-family="Arial, Helvetica, sans-serif">γ = 0,5</text><circle cx="110" cy="160" r="9" fill="#243444"/><line x1="110" y1="160" x2="286" y2="160" stroke="#243444" stroke-width="6" opacity="1" marker-end="url(#ah3243444)"/><text x="95" y="167" font-size="20" fill="#243444" text-anchor="end" font-weight="bold" font-family="Arial, Helvetica, sans-serif">γ = 1</text><circle cx="110" cy="250" r="9" fill="#243444"/><line x1="110" y1="250" x2="466" y2="250" stroke="#218477" stroke-width="6" opacity="1" marker-end="url(#ah3218477)"/><text x="95" y="257" font-size="20" fill="#218477" text-anchor="end" font-weight="bold" font-family="Arial, Helvetica, sans-serif">γ = 2</text><text x="110" y="300" font-size="16" fill="#243444" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">centro em E9.5</text><text x="390" y="195" font-size="16" fill="#243444" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">= modelo original</text></svg></div><div><div class="equation">centro do grupo = E9.5 + γ · Δ</div><p class="caption">Δ = deslocamento previsto do centro, um por grupo, nas 32 coordenadas</p><div class="cards"><article><h3>Fração de células</h3><p>a mudança prevista também é multiplicada por γ (soma volta a 100%)</p></article><article><h3>Espalhamento interno</h3><p>não muda</p></article></div><p class="caption">Por que não treinar com o passo certo? Só existe um passo de treino (E8.5→E9.5); o tamanho do próximo não está nos dados.</p></div></div></div><footer><span></span><b>07 / 14</b></footer></section><section class="slide" id="s8"><header><span>03 / Magnitude <i class="g">γ</i></span><b>VIRTUAL EMBRYO</b></header><h2>γ único para todos os grupos: o melhor valor é 2</h2><div class="content"><table class="gtable"><tr><th>γ</th><th class="">1</th><th class="">1,25</th><th class="">1,5</th><th class="best">2</th><th class="">2,5</th></tr><tr><th>leaderboard</th><td class="">55,21</td><td class="">56,81</td><td class="">57,07</td><td class="best">57,30</td><td class="">56,15</td></tr></table><div class="two gamma"><div><div class="plot"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="404.111875pt" height="264.158406pt" viewBox="0 0 404.111875 264.158406" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T15:12:56.998656</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 264.158406 
+L 404.111875 264.158406 
+L 404.111875 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 45.371875 217.957313 
+L 396.911875 217.957313 
+L 396.911875 35.005313 
+L 45.371875 35.005313 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m2e29f50f14" d="M 0 0 
+L 0 3.5 
+" style="stroke: #243444; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2e29f50f14" x="61.350966" y="217.957313" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="61.350966" y="235.594031" transform="rotate(-0 61.350966 235.594031)">1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="114.614602" y="217.957313" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="114.614602" y="235.594031" transform="rotate(-0 114.614602 235.594031)">1,25</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="167.878239" y="217.957313" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="167.878239" y="235.594031" transform="rotate(-0 167.878239 235.594031)">1,5</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="274.405511" y="217.957313" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="274.405511" y="235.594031" transform="rotate(-0 274.405511 235.594031)">2</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="380.932784" y="217.957313" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="380.932784" y="235.594031" transform="rotate(-0 380.932784 235.594031)">2,5</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="221.141875" y="253.595125" transform="rotate(-0 221.141875 253.595125)">γ global</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="m6e72578c95" d="M 0 0 
+L -3.5 0 
+" style="stroke: #243444; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6e72578c95" x="45.371875" y="203.884082" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="38.371875" y="209.202441" transform="rotate(-0 38.371875 209.202441)">55.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m6e72578c95" x="45.371875" y="168.701005" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="38.371875" y="174.019364" transform="rotate(-0 38.371875 174.019364)">57.5</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m6e72578c95" x="45.371875" y="133.517928" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="38.371875" y="138.836287" transform="rotate(-0 38.371875 138.836287)">60.0</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m6e72578c95" x="45.371875" y="98.334851" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="38.371875" y="103.65321" transform="rotate(-0 38.371875 103.65321)">62.5</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m6e72578c95" x="45.371875" y="63.151774" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="38.371875" y="68.470133" transform="rotate(-0 38.371875 68.470133)">65.0</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_11">
+    <path d="M 61.350966 129.295959 
+L 114.614602 81.943759 
+L 167.878239 64.018685 
+L 274.405511 54.671245 
+L 380.932784 83.557959 
+" clip-path="url(#pd7e7aaa054)" style="fill: none; stroke: #8a99a6; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="m13a095705f" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #8a99a6"/>
+    </defs>
+    <g clip-path="url(#pd7e7aaa054)">
+     <use xlink:href="#m13a095705f" x="61.350966" y="129.295959" style="fill: #8a99a6; stroke: #8a99a6"/>
+     <use xlink:href="#m13a095705f" x="114.614602" y="81.943759" style="fill: #8a99a6; stroke: #8a99a6"/>
+     <use xlink:href="#m13a095705f" x="167.878239" y="64.018685" style="fill: #8a99a6; stroke: #8a99a6"/>
+     <use xlink:href="#m13a095705f" x="274.405511" y="54.671245" style="fill: #8a99a6; stroke: #8a99a6"/>
+     <use xlink:href="#m13a095705f" x="380.932784" y="83.557959" style="fill: #8a99a6; stroke: #8a99a6"/>
+    </g>
+   </g>
+   <g id="line2d_12">
+    <path d="M 61.350966 164.479036 
+L 114.614602 156.453072 
+L 167.878239 165.337503 
+L 274.405511 170.940056 
+L 380.932784 180.803983 
+" clip-path="url(#pd7e7aaa054)" style="fill: none; stroke: #b23a3a; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="mb94e357630" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #b23a3a"/>
+    </defs>
+    <g clip-path="url(#pd7e7aaa054)">
+     <use xlink:href="#mb94e357630" x="61.350966" y="164.479036" style="fill: #b23a3a; stroke: #b23a3a"/>
+     <use xlink:href="#mb94e357630" x="114.614602" y="156.453072" style="fill: #b23a3a; stroke: #b23a3a"/>
+     <use xlink:href="#mb94e357630" x="167.878239" y="165.337503" style="fill: #b23a3a; stroke: #b23a3a"/>
+     <use xlink:href="#mb94e357630" x="274.405511" y="170.940056" style="fill: #b23a3a; stroke: #b23a3a"/>
+     <use xlink:href="#mb94e357630" x="380.932784" y="180.803983" style="fill: #b23a3a; stroke: #b23a3a"/>
+    </g>
+   </g>
+   <g id="line2d_13">
+    <path d="M 61.350966 200.928703 
+L 114.614602 178.46079 
+L 167.878239 174.684943 
+L 274.405511 171.540983 
+L 380.932784 187.753345 
+" clip-path="url(#pd7e7aaa054)" style="fill: none; stroke: #218477; stroke-width: 3.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m998db29366" d="M 0 4.5 
+C 1.193414 4.5 2.338109 4.025852 3.181981 3.181981 
+C 4.025852 2.338109 4.5 1.193414 4.5 0 
+C 4.5 -1.193414 4.025852 -2.338109 3.181981 -3.181981 
+C 2.338109 -4.025852 1.193414 -4.5 0 -4.5 
+C -1.193414 -4.5 -2.338109 -4.025852 -3.181981 -3.181981 
+C -4.025852 -2.338109 -4.5 -1.193414 -4.5 0 
+C -4.5 1.193414 -4.025852 2.338109 -3.181981 3.181981 
+C -2.338109 4.025852 -1.193414 4.5 0 4.5 
+z
+" style="stroke: #218477"/>
+    </defs>
+    <g clip-path="url(#pd7e7aaa054)">
+     <use xlink:href="#m998db29366" x="61.350966" y="200.928703" style="fill: #218477; stroke: #218477"/>
+     <use xlink:href="#m998db29366" x="114.614602" y="178.46079" style="fill: #218477; stroke: #218477"/>
+     <use xlink:href="#m998db29366" x="167.878239" y="174.684943" style="fill: #218477; stroke: #218477"/>
+     <use xlink:href="#m998db29366" x="274.405511" y="171.540983" style="fill: #218477; stroke: #218477"/>
+     <use xlink:href="#m998db29366" x="380.932784" y="187.753345" style="fill: #218477; stroke: #218477"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 45.371875 217.957312 
+L 45.371875 35.005312 
+" style="fill: none; stroke: #bec9d2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 45.371875 217.957313 
+L 396.911875 217.957313 
+" style="fill: none; stroke: #bec9d2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #218477" x="274.405511" y="161.515651" transform="rotate(-0 274.405511 161.515651)">pico</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_14">
+     <path d="M 95.899375 17.1225 
+L 107.899375 17.1225 
+L 119.899375 17.1225 
+" style="fill: none; stroke: #8a99a6; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m13a095705f" x="107.899375" y="17.1225" style="fill: #8a99a6; stroke: #8a99a6"/>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243444" x="129.499375" y="21.3225" transform="rotate(-0 129.499375 21.3225)">MMD</text>
+    </g>
+    <g id="line2d_15">
+     <path d="M 183.446875 17.1225 
+L 195.446875 17.1225 
+L 207.446875 17.1225 
+" style="fill: none; stroke: #b23a3a; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#mb94e357630" x="195.446875" y="17.1225" style="fill: #b23a3a; stroke: #b23a3a"/>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243444" x="217.046875" y="21.3225" transform="rotate(-0 217.046875 21.3225)">direção</text>
+    </g>
+    <g id="line2d_16">
+     <path d="M 285.345625 17.1225 
+L 297.345625 17.1225 
+L 309.345625 17.1225 
+" style="fill: none; stroke: #218477; stroke-width: 3.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m998db29366" x="297.345625" y="17.1225" style="fill: #218477; stroke: #218477"/>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243444" x="318.945625" y="21.3225" transform="rotate(-0 318.945625 21.3225)">total</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd7e7aaa054">
+   <rect x="45.371875" y="35.005313" width="351.54" height="182.952"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><p class="caption">Total = 25% DE (genes que mais mudam) + 25% direção (sobem/descem certo) + 30% MMD (distribuição inteira) + 20% variograma (genes variando juntos)</p></div><div class="panel tint confirm"><h3>Vale para outra seed?</h3><div class="pair"><div><b>seed 43</b><p>55,21 → <b>57,30</b></p><small class="teal">+2,1</small></div><div><b>seed 53</b><p>54,01 → <b>56,53</b></p><small class="teal">+2,5</small></div></div><p class="caption">Cada coluna da tabela usa o mesmo modelo treinado; só muda γ. Reenviar o mesmo arquivo varia ≈ 0,04.</p></div></div></div><footer><span></span><b>08 / 14</b></footer></section><section class="slide" id="s9"><header><span>03 / Magnitude <i class="g">γ</i></span><b>VIRTUAL EMBRYO</b></header><h2>O nosso teste interno não consegue escolher γ</h2><div class="content"><div class="timeline"><svg viewBox="0 0 1168 210" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah4243444" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#243444"/></marker><marker id="ah4218477" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#218477"/></marker><marker id="ah48a99a6" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a99a6"/></marker></defs><circle cx="90" cy="120" r="16" fill="#243444"/><text x="90" y="172" font-size="22" fill="#243444" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">E8.5</text><circle cx="470" cy="120" r="16" fill="#243444"/><text x="470" y="172" font-size="22" fill="#243444" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">E9.5</text><circle cx="1080" cy="120" r="16" fill="#218477"/><text x="1080" y="172" font-size="22" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">E10.5</text><line x1="112" y1="120" x2="446" y2="120" stroke="#243444" stroke-width="5" opacity="1" marker-end="url(#ah4243444)"/><text x="280" y="100" font-size="18" fill="#243444" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">passo aprendido</text><line x1="494" y1="120" x2="1056" y2="120" stroke="#218477" stroke-width="9" opacity="1" marker-end="url(#ah4218477)"/><text x="775" y="100" font-size="18" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">passo real parece maior</text><line x1="494" y1="145" x2="790" y2="145" stroke="#8a99a6" stroke-width="3" opacity="1" stroke-dasharray="8 6" marker-end="url(#ah48a99a6)"/><text x="642" y="172" font-size="16" fill="#8a99a6" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">modelo com γ = 1</text><text x="280" y="40" font-size="20" fill="#b23a3a" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">teste interno: melhor γ ≈ 0,4</text><text x="775" y="40" font-size="20" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">leaderboard: melhor γ = 2</text></svg></div><div class="two"><div class="cards"><article><h3 class="orange">Teste interno: prever E9.5</h3><p>No passo que já viu, o modelo anda um pouco demais: melhor γ ≈ 0,4</p></article></div><div class="cards"><article class="tint"><h3 class="teal">Leaderboard: prever E10.5</h3><p>No passo que nunca viu, anda de menos: melhor γ = 2</p></article></div></div><div class="callout">Hipótese (sem E10.5 para confirmar): o ritmo do desenvolvimento acelera de um dia para o outro. Consequência: γ só pode ser escolhido pela nota do leaderboard.</div></div><footer><span></span><b>09 / 14</b></footer></section><section class="slide" id="s10"><header><span>03 / <i class="g">γ</i> por grupo</span><b>VIRTUAL EMBRYO</b></header><h2>γ por grupo (1): esticar quem segue reto</h2><div class="content"><div class="two cont"><div><svg viewBox="0 0 600 370" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah5243444" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#243444"/></marker><marker id="ah5218477" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#218477"/></marker><marker id="ah5b23a3a" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b23a3a"/></marker></defs><line x1="20" y1="22" x2="58" y2="22" stroke="#8a99a6" stroke-width="3" stroke-dasharray="7 5"/><text x="66" y="28" font-size="15" fill="#243444" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif">caminho observado</text><line x1="235" y1="22" x2="273" y2="22" stroke="#243444" stroke-width="3" opacity="0.3"/><text x="281" y="28" font-size="15" fill="#243444" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif">previsão do modelo</text><line x1="450" y1="22" x2="488" y2="22" stroke="#218477" stroke-width="5"/><text x="496" y="28" font-size="15" fill="#243444" text-anchor="start" font-weight="normal" font-family="Arial, Helvetica, sans-serif">depois do γ</text><line x1="30" y1="290" x2="130" y2="240" stroke="#8a99a6" stroke-width="3" stroke-dasharray="7 5"/><line x1="130" y1="240" x2="230" y2="190" stroke="#243444" stroke-width="3" opacity="0.3" marker-end="url(#ah5243444)"/><line x1="130" y1="240" x2="285" y2="162.5" stroke="#218477" stroke-width="6" opacity="1" marker-end="url(#ah5218477)"/><circle cx="30" cy="290" r="8" fill="#243444"/><text x="24" y="318" font-size="15" fill="#243444" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">E8.5</text><circle cx="130" cy="240" r="8" fill="#243444"/><text x="138" y="268" font-size="15" fill="#243444" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">E9.5</text><text x="140" y="345" font-size="19" fill="#218477" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">Grupo que segue reto</text><text x="140" y="368" font-size="16" fill="#243444" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">previsão esticada (γ maior)</text><line x1="320" y1="290" x2="420" y2="240" stroke="#8a99a6" stroke-width="3" stroke-dasharray="7 5"/><line x1="420" y1="240" x2="440" y2="110" stroke="#243444" stroke-width="3" opacity="0.3" marker-end="url(#ah5243444)"/><line x1="420" y1="240" x2="430" y2="175" stroke="#b23a3a" stroke-width="6" opacity="1" marker-end="url(#ah5b23a3a)"/><circle cx="320" cy="290" r="8" fill="#243444"/><text x="314" y="318" font-size="15" fill="#243444" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">E8.5</text><circle cx="420" cy="240" r="8" fill="#243444"/><text x="428" y="268" font-size="15" fill="#243444" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">E9.5</text><text x="430" y="345" font-size="19" fill="#b23a3a" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">Grupo que faz curva</text><text x="430" y="368" font-size="16" fill="#243444" text-anchor="middle" font-weight="normal" font-family="Arial, Helvetica, sans-serif">previsão encurtada (γ menor)</text></svg></div><div><div class="equation">γ do grupo = 1,25 × multiplicador</div><table class="mult"><tr><th>previsão em relação ao caminho</th><th>multiplicador</th></tr><tr><td>continua reta</td><td class="good">× 1,5</td></tr><tr><td>curva de 90°</td><td>× 1</td></tr><tr><td>volta para trás</td><td class="bad">× 0,5</td></tr></table><div class="result"><div><div class="big teal">56,79</div><p>γ por grupo</p></div><div class="vs">vs</div><div><div class="big grey">56,81</div><p>γ = 1,25 para todos</p></div></div><p class="caption">Regra fixada antes de ver a nota. Empate: quase todos os grupos seguiam quase reto. Feito antes de testarmos γ = 2.</p></div></div></div><footer><span></span><b>10 / 14</b></footer></section><section class="slide" id="s11"><header><span>03 / <i class="g">γ</i> por grupo</span><b>VIRTUAL EMBRYO</b></header><h2>γ por grupo (2): primeiro, aplicar direto</h2><div class="content"><div class="flow steps"><div class="dim"><b>1. teste interno</b><small>melhor γ de cada grupo ao prever E9.5</small></div><span class="arrow">→</span><div class="hlr"><b class="orange">2. aplicar direto</b><small>56,02 ✗ (base 56,81)</small></div><span class="arrow">→</span><div class="dim"><b class="teal">3. inverter</b><small>56,97 ✓ (base 56,81)</small></div><span class="arrow">→</span><div class="dim"><b class="teal">4. inverter, média 2</b><small><b>58,23</b> ✓ (base 57,30)</small></div></div><div class="plot profile"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="695.588594pt" height="171.561094pt" viewBox="0 0 695.588594 171.561094" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T15:12:57.094769</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 171.561094 
+L 695.588594 171.561094 
+L 695.588594 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 41.108594 145.8 
+L 688.388594 145.8 
+L 688.388594 7.2 
+L 41.108594 7.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 47.301705 145.8 
+L 62.884372 145.8 
+L 62.884372 121.072269 
+L 47.301705 121.072269 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 67.279483 145.8 
+L 82.862149 145.8 
+L 82.862149 117.49864 
+L 67.279483 117.49864 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 87.25726 145.8 
+L 102.839927 145.8 
+L 102.839927 111.357544 
+L 87.25726 111.357544 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 107.235038 145.8 
+L 122.817705 145.8 
+L 122.817705 110.662971 
+L 107.235038 110.662971 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 127.212816 145.8 
+L 142.795483 145.8 
+L 142.795483 103.917725 
+L 127.212816 103.917725 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 147.190594 145.8 
+L 162.77326 145.8 
+L 162.77326 103.80972 
+L 147.190594 103.80972 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 167.168372 145.8 
+L 182.751038 145.8 
+L 182.751038 98.975676 
+L 167.168372 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 187.146149 145.8 
+L 202.728816 145.8 
+L 202.728816 98.975676 
+L 187.146149 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 207.123927 145.8 
+L 222.706594 145.8 
+L 222.706594 98.975676 
+L 207.123927 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 227.101705 145.8 
+L 242.684372 145.8 
+L 242.684372 98.975676 
+L 227.101705 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 247.079483 145.8 
+L 262.662149 145.8 
+L 262.662149 98.975676 
+L 247.079483 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 267.05726 145.8 
+L 282.639927 145.8 
+L 282.639927 98.975676 
+L 267.05726 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 287.035038 145.8 
+L 302.617705 145.8 
+L 302.617705 98.975676 
+L 287.035038 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 307.012816 145.8 
+L 322.595483 145.8 
+L 322.595483 98.975676 
+L 307.012816 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 326.990594 145.8 
+L 342.57326 145.8 
+L 342.57326 98.975676 
+L 326.990594 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 346.968372 145.8 
+L 362.551038 145.8 
+L 362.551038 98.975676 
+L 346.968372 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 366.946149 145.8 
+L 382.528816 145.8 
+L 382.528816 98.975676 
+L 366.946149 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 386.923927 145.8 
+L 402.506594 145.8 
+L 402.506594 98.975676 
+L 386.923927 98.975676 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 406.901705 145.8 
+L 422.484372 145.8 
+L 422.484372 99.360643 
+L 406.901705 99.360643 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 426.879483 145.8 
+L 442.462149 145.8 
+L 442.462149 98.217957 
+L 426.879483 98.217957 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 446.85726 145.8 
+L 462.439927 145.8 
+L 462.439927 98.154341 
+L 446.85726 98.154341 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 466.835038 145.8 
+L 482.417705 145.8 
+L 482.417705 97.311244 
+L 466.835038 97.311244 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 486.812816 145.8 
+L 502.395483 145.8 
+L 502.395483 95.496543 
+L 486.812816 95.496543 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 506.790594 145.8 
+L 522.37326 145.8 
+L 522.37326 95.417719 
+L 506.790594 95.417719 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 526.768372 145.8 
+L 542.351038 145.8 
+L 542.351038 94.587791 
+L 526.768372 94.587791 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 546.746149 145.8 
+L 562.328816 145.8 
+L 562.328816 94.474405 
+L 546.746149 94.474405 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 566.723927 145.8 
+L 582.306594 145.8 
+L 582.306594 92.888791 
+L 566.723927 92.888791 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 586.701705 145.8 
+L 602.284372 145.8 
+L 602.284372 91.996452 
+L 586.701705 91.996452 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 606.679483 145.8 
+L 622.262149 145.8 
+L 622.262149 91.289525 
+L 606.679483 91.289525 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 626.65726 145.8 
+L 642.239927 145.8 
+L 642.239927 90.017669 
+L 626.65726 90.017669 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 646.635038 145.8 
+L 662.217705 145.8 
+L 662.217705 79.54549 
+L 646.635038 79.54549 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 666.612816 145.8 
+L 682.195483 145.8 
+L 682.195483 69.771097 
+L 666.612816 69.771097 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="364.748594" y="160.997813" transform="rotate(-0 364.748594 160.997813)">32 grupos de células (mesma ordem nos dois slides)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m6e72578c95" d="M 0 0 
+L -3.5 0 
+" style="stroke: #243444; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6e72578c95" x="41.108594" y="145.8" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="34.108594" y="151.118359" transform="rotate(-0 34.108594 151.118359)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m6e72578c95" x="41.108594" y="108.340541" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="34.108594" y="113.6589" transform="rotate(-0 34.108594 113.6589)">1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m6e72578c95" x="41.108594" y="70.881081" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="34.108594" y="76.19944" transform="rotate(-0 34.108594 76.19944)">2</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m6e72578c95" x="41.108594" y="33.421622" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="34.108594" y="38.739981" transform="rotate(-0 34.108594 38.739981)">3</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="17.837813" y="76.5" transform="rotate(-90 17.837813 76.5)">γ do grupo</text>
+    </g>
+   </g>
+   <g id="line2d_5">
+    <path d="M 41.108594 98.975676 
+L 688.388594 98.975676 
+" clip-path="url(#pa7cc740c6f)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #243444; stroke-width: 1.5"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 41.108594 145.8 
+L 41.108594 7.2 
+" style="fill: none; stroke: #bec9d2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 41.108594 145.8 
+L 688.388594 145.8 
+" style="fill: none; stroke: #bec9d2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243444" x="47.101927" y="94.480541" transform="rotate(-0 47.101927 94.480541)">média = 1,25</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa7cc740c6f">
+   <rect x="41.108594" y="7.2" width="647.28" height="138.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><p class="caption">γ do grupo = melhor γ do teste interno, reescalado para média 1,25. <b class="orange">vermelho</b>: onde o modelo exagerava → encolhido · <b class="teal">verde</b>: esticado · cinza: poucas células para medir.<br>Resultado: 56,02, pior que γ = 1,25 para todos (56,81) nas quatro notas.</p></div><footer><span></span><b>11 / 14</b></footer></section><section class="slide" id="s12"><header><span>03 / <i class="g">γ</i> por grupo</span><b>VIRTUAL EMBRYO</b></header><h2>γ por grupo (2): depois, inverter</h2><div class="content"><div class="flow steps"><div class="dim"><b>1. teste interno</b><small>melhor γ de cada grupo ao prever E9.5</small></div><span class="arrow">→</span><div class="dim"><b class="orange">2. aplicar direto</b><small>56,02 ✗ (base 56,81)</small></div><span class="arrow">→</span><div class="dim"><b class="teal">3. inverter</b><small>56,97 ✓ (base 56,81)</small></div><span class="arrow">→</span><div class="hl"><b class="teal">4. inverter, média 2</b><small><b>58,23</b> ✓ (base 57,30)</small></div></div><div class="plot profile"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="695.588594pt" height="171.561094pt" viewBox="0 0 695.588594 171.561094" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T15:12:57.172784</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 171.561094 
+L 695.588594 171.561094 
+L 695.588594 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 41.108594 145.8 
+L 688.388594 145.8 
+L 688.388594 7.2 
+L 41.108594 7.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 47.301705 145.8 
+L 62.884372 145.8 
+L 62.884372 15.521293 
+L 47.301705 15.521293 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 67.279483 145.8 
+L 82.862149 145.8 
+L 82.862149 31.971658 
+L 67.279483 31.971658 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 87.25726 145.8 
+L 102.839927 145.8 
+L 102.839927 52.267271 
+L 87.25726 52.267271 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 107.235038 145.8 
+L 122.817705 145.8 
+L 122.817705 54.116186 
+L 107.235038 54.116186 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 127.212816 145.8 
+L 142.795483 145.8 
+L 142.795483 68.882095 
+L 127.212816 68.882095 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 147.190594 145.8 
+L 162.77326 145.8 
+L 162.77326 69.079938 
+L 147.190594 69.079938 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #218477"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 167.168372 145.8 
+L 182.751038 145.8 
+L 182.751038 70.881081 
+L 167.168372 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 187.146149 145.8 
+L 202.728816 145.8 
+L 202.728816 70.881081 
+L 187.146149 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 207.123927 145.8 
+L 222.706594 145.8 
+L 222.706594 70.881081 
+L 207.123927 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 227.101705 145.8 
+L 242.684372 145.8 
+L 242.684372 70.881081 
+L 227.101705 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 247.079483 145.8 
+L 262.662149 145.8 
+L 262.662149 70.881081 
+L 247.079483 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 267.05726 145.8 
+L 282.639927 145.8 
+L 282.639927 70.881081 
+L 267.05726 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 287.035038 145.8 
+L 302.617705 145.8 
+L 302.617705 70.881081 
+L 287.035038 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 307.012816 145.8 
+L 322.595483 145.8 
+L 322.595483 70.881081 
+L 307.012816 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 326.990594 145.8 
+L 342.57326 145.8 
+L 342.57326 70.881081 
+L 326.990594 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 346.968372 145.8 
+L 362.551038 145.8 
+L 362.551038 70.881081 
+L 346.968372 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 366.946149 145.8 
+L 382.528816 145.8 
+L 382.528816 70.881081 
+L 366.946149 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 386.923927 145.8 
+L 402.506594 145.8 
+L 402.506594 70.881081 
+L 386.923927 70.881081 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #c3ced6"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 406.901705 145.8 
+L 422.484372 145.8 
+L 422.484372 76.430029 
+L 406.901705 76.430029 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 426.879483 145.8 
+L 442.462149 145.8 
+L 442.462149 78.095953 
+L 426.879483 78.095953 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 446.85726 145.8 
+L 462.439927 145.8 
+L 462.439927 78.186351 
+L 446.85726 78.186351 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 466.835038 145.8 
+L 482.417705 145.8 
+L 482.417705 79.361982 
+L 466.835038 79.361982 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 486.812816 145.8 
+L 502.395483 145.8 
+L 502.395483 81.758738 
+L 486.812816 81.758738 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 506.790594 145.8 
+L 522.37326 145.8 
+L 522.37326 81.858931 
+L 506.790594 81.858931 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 526.768372 145.8 
+L 542.351038 145.8 
+L 542.351038 82.895139 
+L 526.768372 82.895139 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 546.746149 145.8 
+L 562.328816 145.8 
+L 562.328816 83.034106 
+L 546.746149 83.034106 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 566.723927 145.8 
+L 582.306594 145.8 
+L 582.306594 84.91504 
+L 566.723927 84.91504 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 586.701705 145.8 
+L 602.284372 145.8 
+L 602.284372 85.924825 
+L 586.701705 85.924825 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 606.679483 145.8 
+L 622.262149 145.8 
+L 622.262149 86.701325 
+L 606.679483 86.701325 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 626.65726 145.8 
+L 642.239927 145.8 
+L 642.239927 88.048794 
+L 626.65726 88.048794 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 646.635038 145.8 
+L 662.217705 145.8 
+L 662.217705 97.176943 
+L 646.635038 97.176943 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 666.612816 145.8 
+L 682.195483 145.8 
+L 682.195483 103.427998 
+L 666.612816 103.427998 
+z
+" clip-path="url(#pa7cc740c6f)" style="fill: #b23a3a"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="364.748594" y="160.997813" transform="rotate(-0 364.748594 160.997813)">32 grupos de células (mesma ordem nos dois slides)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m6e72578c95" d="M 0 0 
+L -3.5 0 
+" style="stroke: #243444; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6e72578c95" x="41.108594" y="145.8" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="34.108594" y="151.118359" transform="rotate(-0 34.108594 151.118359)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m6e72578c95" x="41.108594" y="108.340541" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="34.108594" y="113.6589" transform="rotate(-0 34.108594 113.6589)">1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m6e72578c95" x="41.108594" y="70.881081" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="34.108594" y="76.19944" transform="rotate(-0 34.108594 76.19944)">2</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m6e72578c95" x="41.108594" y="33.421622" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="34.108594" y="38.739981" transform="rotate(-0 34.108594 38.739981)">3</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="17.837813" y="76.5" transform="rotate(-90 17.837813 76.5)">γ do grupo</text>
+    </g>
+   </g>
+   <g id="line2d_5">
+    <path d="M 41.108594 70.881081 
+L 688.388594 70.881081 
+" clip-path="url(#pa7cc740c6f)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #243444; stroke-width: 1.5"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 41.108594 145.8 
+L 41.108594 7.2 
+" style="fill: none; stroke: #bec9d2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 41.108594 145.8 
+L 688.388594 145.8 
+" style="fill: none; stroke: #bec9d2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="686.390816" y="66.385946" transform="rotate(-0 686.390816 66.385946)">média = 2</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa7cc740c6f">
+   <rect x="41.108594" y="7.2" width="647.28" height="138.6"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><p class="caption">γ do grupo ∝ 1 / (melhor γ interno), com média 2: o perfil virou de cabeça para baixo. <b class="teal">verde</b>: onde mais exagerava, agora mais esticado · <b class="orange">vermelho</b>: menos esticado.<br>⚠ A inversão foi decidida depois de ver o passo 2 falhar.</p></div><footer><span></span><b>12 / 14</b></footer></section><section class="slide" id="s13"><header><span>03 / <i class="g">γ</i> por grupo</span><b>VIRTUAL EMBRYO</b></header><h2>A ideia 2 melhora o total e as quatro notas</h2><div class="content"><div class="two e060"><div class="plot"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="517.058594pt" height="241.897094pt" viewBox="0 0 517.058594 241.897094" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T15:12:57.251417</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 241.897094 
+L 517.058594 241.897094 
+L 517.058594 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 96.966406 195.696 
+L 498.726406 195.696 
+L 498.726406 7.2 
+L 96.966406 7.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 96.966406 38.119304 
+L 330.991606 38.119304 
+L 330.991606 15.768 
+L 96.966406 15.768 
+z
+" clip-path="url(#p2ba93b7e35)" style="fill: #218477"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 96.966406 75.371478 
+L 211.242016 75.371478 
+L 211.242016 53.020174 
+L 96.966406 53.020174 
+z
+" clip-path="url(#p2ba93b7e35)" style="fill: #218477"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 96.966406 112.623652 
+L 422.894206 112.623652 
+L 422.894206 90.272348 
+L 96.966406 90.272348 
+z
+" clip-path="url(#p2ba93b7e35)" style="fill: #218477"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 96.966406 149.875826 
+L 292.196656 149.875826 
+L 292.196656 127.524522 
+L 96.966406 127.524522 
+z
+" clip-path="url(#p2ba93b7e35)" style="fill: #218477"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 96.966406 187.128 
+L 423.923716 187.128 
+L 423.923716 164.776696 
+L 96.966406 164.776696 
+z
+" clip-path="url(#p2ba93b7e35)" style="fill: #218477"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m2e29f50f14" d="M 0 0 
+L 0 3.5 
+" style="stroke: #243444; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2e29f50f14" x="96.966406" y="195.696" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="96.966406" y="213.332719" transform="rotate(-0 96.966406 213.332719)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="147.186406" y="195.696" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="147.186406" y="213.332719" transform="rotate(-0 147.186406 213.332719)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="197.406406" y="195.696" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="197.406406" y="213.332719" transform="rotate(-0 197.406406 213.332719)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="247.626406" y="195.696" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="247.626406" y="213.332719" transform="rotate(-0 247.626406 213.332719)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="297.846406" y="195.696" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="297.846406" y="213.332719" transform="rotate(-0 297.846406 213.332719)">0.8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="348.066406" y="195.696" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="348.066406" y="213.332719" transform="rotate(-0 348.066406 213.332719)">1.0</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="398.286406" y="195.696" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="398.286406" y="213.332719" transform="rotate(-0 398.286406 213.332719)">1.2</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="448.506406" y="195.696" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="448.506406" y="213.332719" transform="rotate(-0 448.506406 213.332719)">1.4</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m2e29f50f14" x="498.726406" y="195.696" style="fill: #243444; stroke: #243444; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="498.726406" y="213.332719" transform="rotate(-0 498.726406 213.332719)">1.6</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243444" x="297.846406" y="231.333812" transform="rotate(-0 297.846406 231.333812)">ganho em pontos (γ por grupo − γ = 2 para todos)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_10"/>
+     <g id="text_11">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="93.466406" y="32.64248" transform="rotate(-0 93.466406 32.64248)">total</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11"/>
+     <g id="text_12">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="93.466406" y="69.894068" transform="rotate(-0 93.466406 69.894068)">DE</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_12"/>
+     <g id="text_13">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="93.466406" y="107.274562" transform="rotate(-0 93.466406 107.274562)">direção</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13"/>
+     <g id="text_14">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="93.466406" y="144.398416" transform="rotate(-0 93.466406 144.398416)">MMD</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14"/>
+     <g id="text_15">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #243444" x="93.466406" y="181.651176" transform="rotate(-0 93.466406 181.651176)">variograma</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 96.966406 195.696 
+L 96.966406 7.2 
+" clip-path="url(#p2ba93b7e35)" style="fill: none; stroke: #243444; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 96.966406 195.696 
+L 498.726406 195.696 
+" style="fill: none; stroke: #bec9d2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #218477" x="338.524606" y="30.840137" transform="rotate(-0 338.524606 30.840137)">+0,93</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #218477" x="218.775016" y="68.09231" transform="rotate(-0 218.775016 68.09231)">+0,46</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #218477" x="430.427206" y="105.344484" transform="rotate(-0 430.427206 105.344484)">+1,30</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #218477" x="299.729656" y="142.596658" transform="rotate(-0 299.729656 142.596658)">+0,78</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #218477" x="431.456716" y="179.848832" transform="rotate(-0 431.456716 179.848832)">+1,30</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2ba93b7e35">
+   <rect x="96.966406" y="7.2" width="401.76" height="188.496"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><div class="cards"><article class="tint"><div class="big teal">58,23</div><p>melhor nota · +0,93 sobre γ = 2 para todos</p></article><article><h3>Ressalva</h3><p>Mesmo modelo treinado nas duas colunas (ruído ≈ 0,04). Mas a inversão surgiu depois do resultado ruim, e só foi testada na seed 43.</p></article></div></div></div><footer><span></span><b>13 / 14</b></footer></section><section class="slide" id="s14"><header><span>04 / Conclusão</span><b>VIRTUAL EMBRYO</b></header><h2>O que fica desta rodada</h2><div class="content"><div class="cards concl"><article class="tint"><div class="tag">sólido</div><h3>γ maior que 1</h3><p>O modelo prevê mudança de menos. γ = 2 ganhou +2,1 e +2,5 em duas seeds.</p></article><article><div class="tag">sólido</div><h3>Marcos + PCA</h3><p>Sem o Nyström (só PCA): −4 a −6 pontos.</p></article><article><div class="tag">sólido</div><h3>Arquitetura atual</h3><p>Redes menores e maior perderam 2 a 8 pontos.</p></article><article><div class="tag">em aberto</div><h3>γ por grupo</h3><p>+0,93, mas ideia surgida depois do resultado e uma seed só.</p></article></div><div class="callout">Limitação geral: γ foi escolhido pela nota do leaderboard (E10.5); a avaliação final é em outro dia.<br>Próximo passo: repetir o γ por grupo na seed 53. Se não repetir, fica o γ = 2 para todos.</div></div><footer><span></span><b>14 / 14</b></footer></section></main><nav aria-label="Navegação"><button onclick="show(index-1)" aria-label="Anterior">←</button><button id="counter" onclick="show(0)"></button><button onclick="show(index+1)" aria-label="Próximo">→</button><button onclick="print()">PDF / imprimir</button></nav><script>const slides=[...document.querySelectorAll('.slide')];let index=0;function show(i){index=Math.max(0,Math.min(i,slides.length-1));slides.forEach((s,k)=>s.classList.toggle('active',k===index));history.replaceState(null,'','#s'+(index+1));document.getElementById('counter').textContent=(index+1)+' / '+slides.length;}function resize(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1280,innerHeight/720));}document.body.classList.add('present');show(Number(location.hash.slice(2)||1)-1);resize();addEventListener('resize',resize);addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key.toLowerCase()==='p')print();else if(e.key.toLowerCase()==='f')document.documentElement.requestFullscreen?.();});</script></body></html>

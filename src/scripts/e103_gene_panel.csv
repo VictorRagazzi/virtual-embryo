@@ -1,0 +1,64 @@
+gene,grupo_de_interesse,nota
+Myl2,cardiomiocitos,sarcomero ventricular
+Myl3,cardiomiocitos,sarcomero
+Myl7,cardiomiocitos,sarcomero atrial
+Myl4,cardiomiocitos,sarcomero atrial/fetal
+Myh6,cardiomiocitos,sarcomero
+Myh7,cardiomiocitos,sarcomero
+Nppa,cardiomiocitos,marcador de camara/trabecula
+Nppb,cardiomiocitos,marcador de camara/trabecula
+Tnni1,cardiomiocitos,troponina fetal
+Tnni3,cardiomiocitos,troponina cardiaca
+Tnnt2,cardiomiocitos,troponina
+Actc1,cardiomiocitos,actina cardiaca
+Acta1,cardiomiocitos,actina esqueletica
+Acta2,cardiomiocitos,actina de musculo liso
+Ttn,cardiomiocitos,titina
+Ryr2,cardiomiocitos,manuseio de calcio
+Atp2a2,cardiomiocitos,manuseio de calcio
+Pln,cardiomiocitos,manuseio de calcio
+Mb,cardiomiocitos,mioglobina
+Ckmt2,cardiomiocitos,metabolismo
+Gja1,cardiomiocitos,juncao gap
+Hey2,cardiomiocitos,ventricular
+Irx4,cardiomiocitos,ventricular
+Tbx5,cardiomiocitos,fator de transcricao
+Hand1,cardiomiocitos,fator de transcricao
+Isl1,cardiomiocitos,progenitor/via de saida
+Tagln,cardiomiocitos,musculo liso/cito
+Mki67,cardiomiocitos,ciclo celular
+Top2a,cardiomiocitos,ciclo celular
+Ccnb1,cardiomiocitos,ciclo celular
+Wt1,epicardio_pericardio,marcador de epicardio
+Tbx18,epicardio_pericardio,marcador de epicardio
+Tcf21,epicardio_pericardio,marcador de epicardio
+Upk3b,epicardio_pericardio,marcador de mesotelio
+Msln,epicardio_pericardio,marcador de mesotelio
+Aldh1a2,epicardio_pericardio,acido retinoico
+Sema3d,epicardio_pericardio,
+Col1a1,epicardio_pericardio,colageno
+Col3a1,epicardio_pericardio,colageno
+Postn,epicardio_pericardio,matriz
+Pdgfra,epicardio_pericardio,mesenquima
+Npr3,endocardio_valvar,endocardio
+Nfatc1,endocardio_valvar,valvar
+Sox9,endocardio_valvar,valvar
+Twist1,endocardio_valvar,mesenquima valvar
+Postn,endocardio_valvar,matriz valvar
+Tbx20,endocardio_valvar,fator de transcricao
+Hapln1,endocardio_valvar,matriz valvar
+Cdh5,endocardio_valvar,endotelio
+Pecam1,endocardio_valvar,endotelio
+Hba-a1,sangue_eritroide,globina
+Hba-x,sangue_eritroide,globina embrionaria
+Hbb-y,sangue_eritroide,globina embrionaria
+Hbb-bs,sangue_eritroide,globina adulta
+Hbb-bt,sangue_eritroide,globina adulta
+Hbb-bh1,sangue_eritroide,globina embrionaria
+Gypa,sangue_eritroide,eritroide
+Klf1,sangue_eritroide,eritroide
+Alas2,sangue_eritroide,eritroide
+Mki67,sangue_eritroide,ciclo celular
+Top2a,sangue_eritroide,ciclo celular
+Ccnb1,sangue_eritroide,ciclo celular
+Hist1h2ap,sangue_eritroide,histona

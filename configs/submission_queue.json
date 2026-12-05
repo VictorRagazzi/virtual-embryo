@@ -1,0 +1,21 @@
+{
+  "task": "T1",
+  "reference_total": 55.21,
+  "items": [
+    {
+      "id": "e052_d32_h4_l2_seed51",
+      "file": "outputs/population_transformer/E052/final/d32_h4_l2_seed51/e10_5_small_zero_0.01_1500.h5ad",
+      "sha256_prefix": "467886c002d4",
+      "model": "E052 population transformer d32_h4_l2 seed51 beta0.01",
+      "experiment": "E052"
+    },
+    {
+      "id": "e052_d32_h4_l1_seed51",
+      "file": "outputs/population_transformer/E052/final/d32_h4_l1_seed51/e10_5_small_zero_0.01_1500.h5ad",
+      "sha256_prefix": "e4d9c0aaa350",
+      "model": "E052 population transformer d32_h4_l1 seed51 beta0.01",
+      "only_if_previous_total_at_least": 54.2,
+      "experiment": "E052"
+    }
+  ]
+}

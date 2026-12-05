@@ -1,0 +1,1 @@
+{"task":"T1","reference_total":56.81,"items":[{"id":"e057_seed43_inv054_lb1.25_beta0.01","file":"outputs/population_transformer/E057/seed43_inv054_lb1.25_beta0.01/e10_5_small_zero_0.01_1500.h5ad","sha256_prefix":"8bc1312e1daa","model":"E057 population transformer seed43 inverted E054 group gamma beta0.01","experiment":"E057"}]}

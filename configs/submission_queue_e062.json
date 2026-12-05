@@ -1,0 +1,1 @@
+{"task":"T1","reference_total":55.21,"items":[{"id":"e062_linearpca_seed43_g1_beta0.01","file":"outputs/population_transformer/E062/linear_seed43_g1_beta0.01/e10_5_small_zero_0.01_1500.h5ad","sha256_prefix":"24b65cdd46fb","model":"E062 population transformer linear PCA (no Nystrom) seed43_g1_beta0.01","experiment":"E062"}]}
