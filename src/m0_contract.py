@@ -65,3 +65,32 @@ def validate_task1_output(
         "min_stored": minimum,
         "max_stored": maximum,
     }
+
+
+def validate_task2_output(
+    adata: ad.AnnData,
+    expected_genes: Sequence[str],
+    *,
+    min_cells: int = 1000,
+    max_cells: int = 25179,
+) -> dict[str, int | float | str]:
+    """Valida contrato estrutural da Task 2: expressão (Task 1) + obsm['spatial_3D'] float32 (n x 3) finito."""
+    summary = validate_task1_output(adata, expected_genes, min_cells=min_cells, max_cells=max_cells)
+    if "spatial_3D" not in adata.obsm:
+        raise ValueError("obsm['spatial_3D'] ausente na saída da Task 2.")
+    coords = np.asarray(adata.obsm["spatial_3D"])
+    if coords.dtype != np.float32:
+        raise ValueError(f"obsm['spatial_3D'] deve ser float32; recebido {coords.dtype}.")
+    if coords.ndim != 2 or coords.shape != (adata.n_obs, 3):
+        raise ValueError(
+            f"obsm['spatial_3D'] deve ter shape ({adata.n_obs}, 3); recebido {coords.shape}."
+        )
+    if not np.isfinite(coords).all():
+        raise ValueError("obsm['spatial_3D'] contém NaN ou infinito.")
+    centered = coords.astype(np.float64) - coords.astype(np.float64).mean(axis=0)
+    rms = float(np.sqrt(np.mean(np.sum(centered**2, axis=1))))
+    return summary | {
+        "spatial_shape": f"{coords.shape[0]}x{coords.shape[1]}",
+        "spatial_dtype": str(coords.dtype),
+        "spatial_rms": rms,
+    }

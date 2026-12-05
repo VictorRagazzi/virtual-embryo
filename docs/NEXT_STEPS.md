@@ -1,5 +1,7 @@
 # Próximos passos
 
+**2026-11-13: as 2 submissões oficiais foram usadas.** 1ª (E080) = 68,93; 2ª (E110 γ2) = 65,09. Resultado final = 68,93. As candidatas listadas abaixo são histórico.
+
 Seções anteriores (filas de outubro e de 2026-11-10, pendências de higiene) estão em `docs/archive/NEXT_STEPS_ate_2026-11-10.md`. Nada abaixo autoriza execução por si só; ver regras em `docs/STATUS.md`.
 
 ## Estado em 2026-11-11 (fim da sessão E087–E094) e próximos passos
@@ -41,3 +43,9 @@ A queda de Rpl/Rps na candidata (6,9% vs 10,9–13,1% no real) não se explica p
 - **Robustez entre sementes de treino:** as 11 sementes variam de 54,8 a 64,9 no E10.5; a seed 53 pode ser sorte. Medir quanto o E12.5 muda entre as sementes boas.
 - **Passo único × dois passos:** pular E10.5 → E12.5 direto com mudança dobrada, em vez de passar pelo E11.5 previsto.
 - **Ligar genes no modelo (só se voltarmos a mexer no modelo):** saída extra que preveja a fração de células com cada gene ligado por grupo, treinada nas transições reais. É a solução de verdade para o "liga mal", mas é ajuste de modelo; o responsável preferiu não seguir por ora.
+
+## Antes da 2ª submissão (CONCLUÍDO em 2026-11-13 — E112)
+1. **Gabarito com sangue reduzido a 4% (`T_b04`) vs 15,1% (`T_orig`)**: `A2_s15_g2` (γ2, 15% sangue) pontua **61,80** em `T_orig` e **60,00** em `T_b04` (média **60,90**, pior caso **60,00**), superando `A2_s15` γ1,5 (**60,75** / **59,93**, média **60,34**, pior caso **59,93**) e os braços de sangue natural (`A2_g2`: 58,35 / 60,68, média 59,52; `A2`: 55,60 / 58,81, média 57,21).
+2. **Seeds de geração do pool (`gen_seed` 42/43/44)**: vantagem do γ2 se mantém nas 3 seeds (`61,63 / 61,58 / 62,19` vs `60,60 / 60,88 / 60,77` em `T_orig`).
+3. **Ablação sem corte (`t=0`)**: mesmo sem o filtro de zeros, onde γ1,5 e γ2 têm o mesmo nº de genes por célula (mediana 3.698 vs 3.695), o γ2 vence por **+1,08** (60,99 vs 59,91; variograma +3,64, MMD +1,30), confirmando que o ganho do γ2 vem da amplitude/distribuição e não de um artefato do corte.
+**Decisão final pela regra pré-registrada:** média dos cenários γ2 − γ1,5 = **+0,56 (≥ +0,5)** → submeter **E110 γ2** (`outputs/population_transformer/E110/prod_nofrz_g2_s15/e12_5_E110_nofrz_g2_s15_1500.h5ad`, SHA-256 `75bc19f5a9de20f62b4adc51fff8cfd47e81a1688dcfe0f3fc5dca94d39df82d`).

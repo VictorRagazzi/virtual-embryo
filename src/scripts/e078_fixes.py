@@ -96,3 +96,13 @@ def erythroid_gamma_fn(step_gamma: float, idx, groups: int, threshold: float = 0
             sink.update(flags=flags.tolist(), flagged=table, mode="fixed_ids" if fixed_flags is not None else "per_step")
         return np.where(flags, erythroid_gamma, step_gamma).astype(np.float64)
     return fn
+
+
+def blood_prop_freeze_fn(idx, groups: int, threshold: float = 0.05, sink: list | None = None):
+    """E110: fábrica para rollout_step(prop_gamma_fn=...): γ de proporção = 0 nos grupos de sangue (mediana de
+    globinas >= limiar; a fração da origem é mantida), base_gamma nos demais."""
+    def fn(source, labels, base_gamma):
+        flags, table = erythroid_flags(source, labels, groups, idx, threshold)
+        if sink is not None: sink.append({"flagged": table, "base_gamma": base_gamma})
+        return np.where(flags, 0.0, base_gamma).astype(np.float64)
+    return fn

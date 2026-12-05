@@ -26,10 +26,14 @@ def shares(matrix, idx: dict) -> dict:
     return out
 
 
-def make_gate(genes, reference, lineages, factor=0.0, blood_inside_factor=1.0):
+def make_gate(genes, reference, lineages, factor=0.0, blood_inside_factor=1.0, blood_inside_all=False, blood_globin_extra=1.0):
     """`reference` = população real de partida do rollout (define os limiares p90). Devolve gate(anchor, change).
     E085: `factor` ≠ 0 multiplica (em vez de zerar) a mudança dos marcadores nas células fora da linhagem.
-    E101: `blood_inside_factor` multiplica a mudança das globinas nas próprias células de sangue (1 = inalterado)."""
+    E101: `blood_inside_factor` multiplica a mudança das globinas nas próprias células de sangue (1 = inalterado).
+    E107: blood_inside_all=True aplica blood_inside_factor a toda a mudança (todos os genes) das células de sangue
+    E107b: blood_globin_extra multiplica, além do fator geral, a mudança das globinas nas células de sangue"""
+    if blood_globin_extra != 1.0 and not blood_inside_all:
+        raise ValueError("blood_globin_extra exige blood_inside_all")
     pos = {g: i for i, g in enumerate(genes)}
     idx = {k: np.array([pos[g] for g in MARKERS[k] if g in pos]) for k in lineages}
     ref = shares(reference, idx)
@@ -37,17 +41,21 @@ def make_gate(genes, reference, lineages, factor=0.0, blood_inside_factor=1.0):
     member = lambda k, s: s >= thr[k] if k == "blood" else s > thr[k]
 
     def gate(anchor, change):
-        s = shares(anchor, idx); calls = {}
+        s = shares(anchor, idx); calls = {}; blood_cells = None
         for k in lineages:
             outside = ~member(k, s[k])
             if factor == 0.0: change[np.ix_(outside, idx[k])] = 0
             else: change[np.ix_(outside, idx[k])] *= factor
-            if k == "blood" and blood_inside_factor != 1.0: change[np.ix_(~outside, idx[k])] *= blood_inside_factor
+            if k == "blood" and (blood_inside_factor != 1.0 or blood_globin_extra != 1.0):
+                if blood_inside_all: blood_cells = ~outside
+                else: change[np.ix_(~outside, idx[k])] *= blood_inside_factor
             calls[k] = 100 * float((~outside).mean())
+        if blood_cells is not None: change[blood_cells, :] *= blood_inside_factor
+        if blood_globin_extra != 1.0 and blood_cells is not None: change[np.ix_(blood_cells, idx["blood"])] *= blood_globin_extra
         gate.info["calls_pct_cells_in_lineage"].append(calls)
         return change
 
-    gate.info = {"lineages": list(lineages), "factor": factor, "blood_inside_factor": blood_inside_factor, "thresholds": thr, "genes": {k: [str(genes[i]) for i in v] for k, v in idx.items()},
+    gate.info = {"lineages": list(lineages), "factor": factor, "blood_inside_factor": blood_inside_factor, "blood_inside_all": blood_inside_all, "blood_globin_extra": blood_globin_extra, "thresholds": thr, "genes": {k: [str(genes[i]) for i in v] for k, v in idx.items()},
                  "reference_pct_in_lineage": {k: 100 * float(member(k, ref[k]).mean()) for k in lineages},
                  "calls_pct_cells_in_lineage": []}
     return gate

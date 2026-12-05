@@ -33,7 +33,7 @@ from src.scripts.run_e028_official_only import ARCHITECTURES, read_partition, se
 from src.scripts.run_e029_generate import normalize_log1p_cp10k
 from src.scripts.run_e029_grouped_official import generate_zero_weighted, group_state, state_loss
 from src.scripts.run_e031_selective_activation import scale_prediction
-from src.scripts.e078_fixes import clip_to_gene_max, erythroid_gamma_fn, gene_max_from_h5ad, globin_index
+from src.scripts.e078_fixes import blood_prop_freeze_fn, clip_to_gene_max, erythroid_gamma_fn, gene_max_from_h5ad, globin_index
 from src.scripts.e084_lineage_gate import GATE_SETS, make_gate
 from src.scripts.e079_composition import cap_water_fill, split_scale_prediction, supported_composition, top_groups
 
@@ -90,19 +90,23 @@ def group_support_of(expression, labels, groups):
 
 def rollout_step(model, encoder, normalize, clusterer, source, support, n_out, gen_seed, gamma, beta, groups, device,
                  group_gamma_fn=None, prop_gamma=None, prop_cap=None, composition_diag=False, change_gate=None,
-                 group_hook=None, self_anchor=False):
+                 group_hook=None, self_anchor=False, prop_gamma_fn=None, return_selected=False):
     """Um passo: mesmo pipeline de entrada para células reais ou previstas; γ e β aplicados.
 
     E078: `group_gamma_fn(source, labels) -> γ por grupo` substitui `gamma` (padrão None = inalterado).
     E079: `prop_gamma` = γ das log-proporções (None = o mesmo γ dos centros, inalterado); `prop_cap` = teto por
     grupo na composição realizada (após zerar grupos sem origem e renormalizar; water-filling); `composition_diag`
     só acrescenta diagnósticos ao dict de retorno. Os três em None/False = comportamento original bit a bit.
-    E084: `change_gate(anchor, change) -> change` restringe a mudança decodificada (None = inalterado)."""
+    E084: `change_gate(anchor, change) -> change` restringe a mudança decodificada (None = inalterado).
+    E110: `prop_gamma_fn(source, labels, base_prop_gamma) -> array(groups)` define o γ de proporção por grupo.
+    E113: `return_selected=True` devolve também `selected` (índices das células sorteadas de `source`)."""
     ids = torch.arange(groups, device=device)[None]
     src_latent = encoder.transform(normalize(source))
     input_state, features, labels = group_state(src_latent, clusterer)
     with torch.no_grad(): raw = model(torch.tensor(features[None], device=device), ids)
     if group_gamma_fn is not None: gamma = group_gamma_fn(source, labels)
+    if prop_gamma_fn is not None:
+        prop_gamma = prop_gamma_fn(source, labels, gamma if prop_gamma is None else prop_gamma)
     raw_np = {k: v[0].cpu().numpy().astype(np.float32) for k, v in raw.items()}
     pred = (scale_prediction(raw_np, input_state, gamma) if prop_gamma is None
             else split_scale_prediction(raw_np, input_state, gamma, prop_gamma))
@@ -110,25 +114,33 @@ def rollout_step(model, encoder, normalize, clusterer, source, support, n_out, g
     if prop_cap is not None or prop_gamma is not None or composition_diag:
         counts = np.bincount(labels, minlength=groups)
         sup, lost = supported_composition(pred["proportion"], counts)
-        comp = {"prop_gamma": prop_gamma, "prop_cap": prop_cap, "mass_in_unsupported_groups": lost,
+        comp = {"prop_gamma": prop_gamma.tolist() if isinstance(prop_gamma, np.ndarray) else prop_gamma, "prop_cap": prop_cap, "mass_in_unsupported_groups": lost,
                 "supported_groups": int((counts > 0).sum()), "target_max_before_cap": float(sup.max()),
                 "target_top3_before_cap": top_groups(sup)}
         if prop_cap is not None:
             sup, comp["cap"] = cap_water_fill(sup, prop_cap)
             pred = dict(pred); pred["proportion"] = sup.astype(np.float32)
         comp |= {"target_max": float(sup.max()), "target_top3": top_groups(sup)}
-    mats, out_groups = generate_zero_weighted(pred, input_state, src_latent, source, labels, encoder, n_out,
-                                              gen_seed, support, [beta],
-                                              **({} if change_gate is None else {"change_gate": change_gate}),
-                                              **({} if group_hook is None else {"group_hook": group_hook}),
-                                              **({"self_anchor": True} if self_anchor else {}))
+    gen_res = generate_zero_weighted(pred, input_state, src_latent, source, labels, encoder, n_out,
+                                     gen_seed, support, [beta],
+                                     **({} if change_gate is None else {"change_gate": change_gate}),
+                                     **({} if group_hook is None else {"group_hook": group_hook}),
+                                     **({"self_anchor": True} if self_anchor else {}),
+                                     **({"return_selected": True} if return_selected else {}))
+    if return_selected:
+        mats, out_groups, selected = gen_res
+    else:
+        mats, out_groups = gen_res
     out = normalize_log1p_cp10k(mats[float(beta)]); del mats
     info = {"input_proportion": input_state["proportion"].round(5).tolist(),
             "predicted_proportion": pred["proportion"].round(5).tolist(),
             "mean_center_shift_norm": float(np.linalg.norm(pred["latent_mean"] - input_state["latent_mean"], axis=1).mean())}
+    if prop_gamma_fn is not None: info["prop_gamma_per_group"] = np.asarray(prop_gamma, dtype=np.float64).tolist()
     if comp:
         realized = np.bincount(out_groups, minlength=groups) / len(out_groups)
         info["composition"] = comp | {"realized_max": float(realized.max()), "realized_top3": top_groups(realized)}
+    if return_selected:
+        return out, out_groups, info, selected
     return out, out_groups, info
 
 
@@ -193,6 +205,12 @@ def main() -> None:
                    help="E085: fator aplicado à mudança fora da linhagem (0 = zera, como no E084)")
     p.add_argument("--blood-inside-factor", type=float, default=1.0,
                    help="E101: fator na mudança das globinas dentro das células de sangue (1 = inalterado)")
+    p.add_argument("--blood-inside-all", action="store_true",
+                   help="E107: blood-inside-factor vale para todos os genes das células de sangue")
+    p.add_argument("--blood-globin-extra", type=float, default=1.0,
+                   help="E107b: fator extra nas globinas das células de sangue (exige --blood-inside-all)")
+    p.add_argument("--blood-prop-freeze", action="store_true",
+                   help="E110: γ de proporção = 0 nos grupos K-means de sangue (passos 1 e 2; não no in-sample)")
     p.add_argument("--self-anchor", action="store_true",
                    help="E106: âncora = própria célula sorteada (sem vizinho mais próximo)")
     p.add_argument("--composition-diag", action="store_true",
@@ -277,16 +295,23 @@ def main() -> None:
     fn1 = fn2 = None; ery = {"step1": {}, "step2": {}}
     p1, p2 = args.prop_gammas if args.prop_gammas is not None else (None, None)
     gate = None if args.lineage_gate == "none" else make_gate(genes, pool105, GATE_SETS[args.lineage_gate], args.lineage_gate_factor,
-                                                                  args.blood_inside_factor)
+                                                                  args.blood_inside_factor, **({"blood_inside_all": True} if args.blood_inside_all else {}),
+                                                                  **({"blood_globin_extra": args.blood_globin_extra} if args.blood_globin_extra != 1.0 else {}))
     comp_kw = lambda pg: {"prop_gamma": pg, "prop_cap": args.prop_cap, "composition_diag": args.composition_diag} | (
-        {} if gate is None else {"change_gate": gate}) | ({"self_anchor": True} if args.self_anchor else {})
+        {} if gate is None else {"change_gate": gate}) | ({"self_anchor": True} if args.self_anchor else {}) | (
+        {} if not args.blood_prop_freeze else {"prop_gamma_fn": blood_prop_freeze_fn(
+            globin_index(genes), args.groups, args.erythroid_threshold, sink=blood_freeze_sink)})
+    blood_freeze_sink = []
     comp_uns = {}  # só com as flags E079: padrão segue bit a bit
     if args.prop_gammas is not None: comp_uns["prop_gammas"] = [p1, p2]
     if args.prop_cap is not None: comp_uns["prop_cap"] = args.prop_cap
     if args.self_anchor: comp_uns["self_anchor"] = True
+    if args.blood_prop_freeze: comp_uns["blood_prop_freeze"] = True
     if gate is not None: comp_uns["lineage_gate"] = args.lineage_gate; report["lineage_gate"] = gate.info
     if gate is not None and args.lineage_gate_factor != 0.0: comp_uns["lineage_gate_factor"] = args.lineage_gate_factor
     if gate is not None and args.blood_inside_factor != 1.0: comp_uns["blood_inside_factor"] = args.blood_inside_factor
+    if gate is not None and args.blood_inside_all: comp_uns["blood_inside_all"] = True
+    if gate is not None and args.blood_globin_extra != 1.0: comp_uns["blood_globin_extra"] = args.blood_globin_extra
     if args.erythroid_gamma != "none":
         gidx = globin_index(genes)
         fn1 = erythroid_gamma_fn(g1, gidx, args.groups, args.erythroid_threshold, args.erythroid_step_gamma, sink=ery["step1"])
@@ -305,6 +330,7 @@ def main() -> None:
     e125, g125, info = rollout_step(model, encoder, normalize, clusterer, e115, support_of(e115, lab115), args.n_cells,
                                     args.seed, g2, args.beta, args.groups, device, group_gamma_fn=fn2, **comp_kw(p2))
     if args.erythroid_gamma != "none": report["erythroid"] = ery
+    if args.blood_prop_freeze: report["blood_prop_freeze"] = blood_freeze_sink
     if args.clip_gene_max is not None:
         e125, report["clip"] = clip_to_gene_max(e125, gene_max_from_h5ad(args.clip_gene_max)); log(f"clip: {report['clip']}")
     report["steps"]["step2_e125"] = info | save(

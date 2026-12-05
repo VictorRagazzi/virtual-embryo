@@ -109,10 +109,11 @@ def generate(prediction, source_state, source_latent, source_expression, source_
 
 def generate_zero_weighted(prediction, source_state, source_latent, source_expression, source_labels,
                            encoder, n_cells, seed, group_support, betas, three_class=None, return_anchor_zero=False,
-                           change_gate=None, group_hook=None, self_anchor=False):
+                           change_gate=None, group_hook=None, self_anchor=False, return_selected=False):
     """Generate E029 latents and shrink decoder changes only at anchor zeros.
 
-    E084: `change_gate` is forwarded to `decode_zero_weighted_change` (default path only; None = unchanged)."""
+    E084: `change_gate` is forwarded to `decode_zero_weighted_change` (default path only; None = unchanged).
+    E113: `return_selected=True` also appends `selected` (indices into `source_*`); False keeps the exact return tuple."""
     supported = prediction["proportion"].copy()
     supported[np.bincount(source_labels, minlength=len(supported)) == 0] = 0
     supported /= supported.sum()
@@ -124,7 +125,8 @@ def generate_zero_weighted(prediction, source_state, source_latent, source_expre
         pairs = {float(beta): decode_zero_weighted_change(
             encoder, latent.astype(np.float32), source_latent[selected], source_expression[selected],
             groups, group_support, float(beta), return_anchor_zero=True) for beta in betas}
-        return {b: v[0] for b, v in pairs.items()}, groups, {b: v[1] for b, v in pairs.items()}
+        mats, az = {b: v[0] for b, v in pairs.items()}, {b: v[1] for b, v in pairs.items()}
+        return (mats, groups, az, selected) if return_selected else (mats, groups, az)
     if three_class is None:  # default path: unchanged
         matrices = {float(beta): decode_zero_weighted_change(
             encoder, latent.astype(np.float32), source_latent[selected], source_expression[selected],
@@ -137,7 +139,7 @@ def generate_zero_weighted(prediction, source_state, source_latent, source_expre
             encoder, latent.astype(np.float32), source_latent[selected], source_expression[selected],
             groups, group_support, float(beta), **three_class,
         ) for beta in betas}
-    return matrices, groups
+    return (matrices, groups, selected) if return_selected else (matrices, groups)
 
 
 def main() -> None:

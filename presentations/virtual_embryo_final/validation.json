@@ -1,0 +1,46 @@
+{
+  "slides": 10,
+  "navigation": true,
+  "layout": [
+    {
+      "slide": 1,
+      "issues": []
+    },
+    {
+      "slide": 2,
+      "issues": []
+    },
+    {
+      "slide": 3,
+      "issues": []
+    },
+    {
+      "slide": 4,
+      "issues": []
+    },
+    {
+      "slide": 5,
+      "issues": []
+    },
+    {
+      "slide": 6,
+      "issues": []
+    },
+    {
+      "slide": 7,
+      "issues": []
+    },
+    {
+      "slide": 8,
+      "issues": []
+    },
+    {
+      "slide": 9,
+      "issues": []
+    },
+    {
+      "slide": 10,
+      "issues": []
+    }
+  ]
+}

@@ -67,3 +67,44 @@ def test_blood_inside_factor_scales_only_globins_of_blood_cells():
     expected = np.ones((4, 6), dtype=np.float32); expected[:2, :2] = 0.5; expected[2:, :2] = 0.2
     np.testing.assert_allclose(out, expected)
     assert gate.info["blood_inside_factor"] == 0.5
+
+
+def test_blood_inside_all_scales_whole_row_of_blood_cells():
+    counts = np.ones((4, 6)); counts[:2, :2] = 500; counts[2:, :2] = 0
+    anchor = _log(counts)
+    gate = make_gate(GENES, anchor.copy(), ("blood",), factor=0.2, blood_inside_factor=0.5, blood_inside_all=True)
+    out = gate(anchor, np.ones((4, 6), dtype=np.float32))
+    expected = np.ones((4, 6), dtype=np.float32); expected[:2, :] = 0.5; expected[2:, :2] = 0.2
+    np.testing.assert_allclose(out, expected)
+    assert gate.info["blood_inside_all"] is True
+
+
+def test_blood_inside_all_false_equals_default():
+    counts = np.ones((4, 6)); counts[:2, :2] = 500; counts[2:, :2] = 0
+    anchor = _log(counts)
+    g1 = make_gate(GENES, anchor.copy(), ("blood",), factor=0.2, blood_inside_factor=0.5)
+    g2 = make_gate(GENES, anchor.copy(), ("blood",), factor=0.2, blood_inside_factor=0.5, blood_inside_all=False)
+    np.testing.assert_array_equal(g1(anchor, np.ones((4, 6), dtype=np.float32)), g2(anchor, np.ones((4, 6), dtype=np.float32)))
+
+
+def test_blood_globin_extra_scales_globins_on_top_of_general_factor():
+    counts = np.ones((4, 6)); counts[:2, :2] = 500; counts[2:, :2] = 0
+    anchor = _log(counts)
+    kw = dict(factor=0.2, blood_inside_factor=0.5, blood_inside_all=True)
+    base = make_gate(GENES, anchor.copy(), ("blood",), **kw)(anchor, np.ones((4, 6), dtype=np.float32))
+    gate = make_gate(GENES, anchor.copy(), ("blood",), blood_globin_extra=0.4, **kw)
+    out = gate(anchor, np.ones((4, 6), dtype=np.float32))
+    expected = np.ones((4, 6), dtype=np.float32); expected[:2, :] = 0.5; expected[:2, :2] = 0.2; expected[2:, :2] = 0.2
+    np.testing.assert_allclose(out, expected, rtol=1e-6)
+    np.testing.assert_array_equal(out[2:], base[2:])
+    assert gate.info["blood_globin_extra"] == 0.4
+
+
+def test_blood_globin_extra_requires_blood_inside_all():
+    anchor = _log(np.ones((4, 6)))
+    try:
+        make_gate(GENES, anchor.copy(), ("blood",), factor=0.2, blood_inside_factor=0.5, blood_globin_extra=0.4)
+    except ValueError as e:
+        assert "blood_inside_all" in str(e)
+    else:
+        raise AssertionError("ValueError esperado")

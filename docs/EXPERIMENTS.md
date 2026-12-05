@@ -1385,4 +1385,635 @@ Diferença pareada +0,02 (+0,07 / −0,02 / +0,01). **Critério atendido.**
 Controle: o sorteio da base reproduz o arquivo E101b bit a bit; sarcômero da E101b 592 ≈ 590 do E103.
 **Leitura:** a âncora própria elimina as gêmeas e devolve diversidade ao sangue (mais genes por célula) sem custo no ensaio. Não corrige a hemoglobina (41%) nem o exagero do sarcômero, que vêm da mudança decodificada e do γ (E103/E104). Gene dominante > 30% sobe um pouco (7,3 → 9,1%).
 **Artefato:** `outputs/population_transformer/E106/arms/self_sangue15_bc0.1/e12_5_E106_self_sangue15_bc0.1_1500.h5ad` (SHA-256 `2c06f817426233a8ae352c07c1cb976c23a42f6bf85eecb156c2792dd830b9c5`, contrato válido). Demais em `outputs/population_transformer/E106/` (`proxy_*`, `gen10k_self/`, `arms_results.json`, `logs/`).
-**Decisão:** pendente do responsável; recomendação do agente: substituir a E101b pela E106 como candidata à 2ª submissão.
+**Decisão:** E106 escolhida pelo responsável como 2ª submissão (2026-11-12, após E107/E108).
+
+## E107 / E107b / E108 — Freio em todos os genes do sangue e γ 1,4 / 1,3 sobre a receita E106 (2026-11-12, só inferência)
+**Achado que motivou (análise da E106):** o freio do E101 só nas 7 globinas desloca a inflação para outros genes eritroides no sangue previsto: Slc25a21 14,6% médio da célula (real E10.5 0,31%; máximo real <1%; 50×), Slc25a37 7,1% (28×), Mt1 3,2% (16×); 43 células com Slc25a21 dominante. A E101b tinha o mesmo; a 1ª submissão não (globina dominava). Outras classes sem inflação comparável (pior: Vcan 11× nos cardíacos). O ensaio não vê (sangue do proxy pouco muda de perfil).
+**Código:** `make_gate(..., blood_inside_all=False, blood_globin_extra=1.0)` em `e084_lineage_gate.py` e flags `--blood-inside-all` / `--blood-globin-extra` em `run_e075_rollout_e125.py` (Sonnet; revisado; padrão inalterado; 16 testes passam). Script `src/scripts/run_e107_blood_all_genes.py` (`reference`, `run TAG` = gen + sorteio + ensaio). Receita = E106 (âncora própria, gate all 0,2, γ 1,5/1,5, seed 42, modelo seed 53, pools 10k, kNN E094, ao redor 0,15, sangue 15%, corte 0,3 / 0,1 no sangue). Ensaio = proxy E099 com a mesma receita e γ do braço.
+**Critérios declarados antes:** sangue com Slc25a21/Slc25a37/Mt1 ≤ 3× E10.5 real; hemoglobina mediana 0,17–0,45 (E107; corrigido para 0,45–0,65 no E107b, após análise da tendência real: medianas E8.5 0,048 / E9.5 0,061 / E10.5 0,177, extrapolação logit 0,48–0,70; máximo real E10.5 0,51); genes/célula de sangue ≥ 1.109; outras classes inalteradas; ensaio ≥ 59,41 − 0,3.
+**Resultados (1.500 células; sangue = % médio da célula):**
+| braço | Slc25a21 | Slc25a37 | Mt1 | hemo | genes sg | Mki67 sg | sarcômero CM | dom>30% | ensaio | SHA |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E10.5 real | 0,31 | 0,25 | 0,19 | 0,17 | 1.644 | 0,15 | 221 | 0% | — | — |
+| E106 (globinas 0,3) | 14,6 | 7,1 | 3,2 | 0,42 | 1.109 | 0,54 | 552 | 9,1% | 59,41 ± 0,16 | 2c06f817 |
+| E107 todos 0,3 | 0,51 | 0,21 | 0,16 | 0,86 | 1.425 | 0,08 | 571 | 10,8% | 58,34 ± 0,59 | 3cd34a68 |
+| E107 todos 0,5 | 0,19 | 0,10 | 0,10 | 0,98 | 219 | 0,04 | 556 | 12,5% | 58,62 ± 0,58 | 2ed3fce1 |
+| **E107b todos 0,3, globinas 0,20** | 0,93 | 0,49 | 0,33 | **0,60** | **1.621** | **0,15** | 587 | 8,8% | 58,32 ± 0,59 | 95fce430 |
+| E107b todos 0,3, globinas 0,15 | 1,23 | 0,62 | 0,47 | 0,47 | 1.735 | 0,21 | 531 | 6,7% | 58,32 ± 0,59 | 2381d5c3 |
+| E108 γ 1,4 (receita E106) | 13,6 | 6,0 | 3,0 | 0,42 | 1.015 | 0,59 | 527 | 7,5% | 58,75 ± 0,40 | 09e4acb5 |
+| E108 γ 1,3 (receita E106) | 12,0 | 5,5 | 2,6 | 0,45 | 1.188 | 0,54 | 421 | 8,1% | 57,45 ± 0,18 | 9a797c29 |
+Composição igual em todos (cardíaco 65–68, sangue 15, ao redor 4–5, ambíguos 13–16); gêmeas 0% (0,3% em todos 0,5). O sarcômero varia ±30 entre braços de γ 1,5 só pelo sorteio (o freio não toca cardiomiócitos).
+**Leitura:**
+1. Freio só em todos os genes (E107): resolve os eritroides acessórios, mas a hemoglobina dispara (0,86–0,98): na E106 a globina 0,42 era segurada pelo próprio Slc25a21 inflado na renormalização. Negativo.
+2. E107b globinas 0,20: hemoglobina 0,60 (na faixa), genes/célula 1.621 (≈ real), Mki67 = real, Slc25a21 3,0× (no limite do critério), Slc25a37/Mt1 < 2×. Globinas 0,15: hemoglobina 0,47, mas Slc25a21 4× (falha), porque menos globina devolve espaço aos acessórios.
+3. Ensaio: todos os braços com freio em todos os genes custam ~1,1 (58,3 vs 59,41) → **falham o critério de custo**. No proxy o sangue real muda muito (E8.5→E10.5) e frear o passo inteiro do sangue é penalizado; a patologia que o freio corrige só existe na produção.
+4. γ (E108): 1,4 reduz o sarcômero 5% por −0,66; 1,3 reduz 24% (421, ainda 1,9× real) por −1,96. Responsável decidiu manter γ 1,5.
+**Decisão:** γ 1,5 mantido (responsável). Sangue: E107b globinas 0,20 atende os critérios biológicos e falha o de custo (−1,1). **Responsável escolheu a E106** (critério: nota esperada; ver correção abaixo). Arquivo E107b não usado `all0.3_ge0.667` (`outputs/population_transformer/E107/all0.3_ge0.667/e12_5_E107_all0.3_ge0.667_1500.h5ad`).
+**Correção / teste de sensibilidade (2026-11-12, mesmo dia):** o agente afirmou que o artefato do sangue da E106 "tende a pesar no MMD e no variograma"; não verificado e não sustentado. Teste (alvo substituto = E10.5 real, 3 sorteios de 1.500; não é o E12.5): trazer só Slc25a21/Slc25a37/Mt1 do sangue da E106 ao nível real muda MMD +0,2 e variograma +0,3 na escala do placar (o variograma sorteia 20.000 pares de genes, só 3 tocam esses genes; o MMD usa 30 PCs ajustados no alvo). E107b fica +2,6 MMD / +5,7 variograma acima da E106 contra o E10.5, mas por construção (sangue freado = mais parecido com o E10.5), o que não diz nada sobre o E12.5. As métricas veem o quanto o sangue andou, não o artefato em si; a única evidência sobre o E12.5 é o ensaio (E107b −1,1).
+
+## E109 — Mesma régua para as receitas candidatas: ensaio de 1 e 2 passos ao lado da nota oficial (2026-11-12, só inferência)
+**Pergunta (responsável):** como o ensaio de 1 passo e o de 2 passos se relacionam com a nota oficial, e quão grave é a queda 59 → 58 da E107b.
+**Código:** `src/scripts/run_e109_proxy_ladder.py` (agente principal). Placar = o do ensaio E099/E106 (metade A, referência E9.5). Modelo seed 53, encoder/K-means seed 42. 1 passo: E9.5 real → E10.5; sub1 com pool 5.000 → 1.500 (como o 64,94); E106/E107b com pool 16.667 → 16.667 → sorteio kNN, **sangue 13%** (o E9.5 real inteiro tem só 213 células de sangue; 15% inalcançável), 3 sorteios. 2 passos: sub1 = arquivo E081 `s53_prod` reescorado; E106/E107b = médias do E106/E107. Controle: E081 `s53_single` reescorado = 64,94 (reproduz).
+**Resultados:**
+| receita | 1 passo | 2 passos | LB oficial E12.5 |
+|---|---|---|---|
+| γ3 passo único (64,94) | 64,94 | — | — |
+| 1ª submissão (γ_c 1, γ_p 1,5, sem pós-processamento) | 58,62 | 55,14 | **68,93** |
+| E106 | 62,59 ± 0,59 | 59,41 ± 0,16 | — |
+| E107b | 62,36 ± 0,69 | 58,32 ± 0,59 | — |
+Componentes (DE / direção / MMD / variograma): sub1 1 passo 51,6 / 64,0 / 62,3 / 55,1; 2 passos 48,8 / 57,0 / 59,1 / 54,7. E106 1 passo 52,1 / 61,9 / 70,3 / 65,1.
+**Leitura:**
+1. Os dois ensaios ordenam igual: E106 > E107b > 1ª submissão. Diferença E106 − sub1: +4,0 (1 passo) e +4,3 (2 passos). E106 − E107b: +0,2 (1 passo, sem discriminação: no E9.5 quase nenhuma célula de sangue passa o limiar de globina do freio) e +1,1 (2 passos).
+2. **Ressalva importante:** a vantagem da E106 sobre a 1ª submissão no ensaio vem quase toda do sorteio de sangue a 15%, e no ensaio 15% é exatamente o sangue do gabarito (E099: mesma receita com sangue natural 52,67 vs 59,60 com 15%). Sem essa aposta, a receita E106 fica ~2,5 abaixo da 1ª submissão (52,7 vs 55,1). No E12.5 os 15% são aposta, não informação.
+3. Só há um ponto de calibração ensaio → LB (sub1: 55,14 → 68,93); não dá para estimar a escala da relação.
+**Decisão:** E106 mantida pelo responsável; a ressalva 2 fica registrada (o ganho esperado da E106 depende de o sangue do E12.5 estar perto de 15%).
+**E109b — ensaio de 2 passos com sangue natural (sem reponderar; pedido do responsável):** E106 52,55 ± 0,34 (DE 45,9 / direção 53,4 / MMD 55,4 / variograma 55,6); E107b 52,39 ± 0,35 (−0,16, dentro do ruído). Sangue no sorteio 2,2–2,6% (gabarito 15,1%). 1ª submissão (E081 `s53_prod`, sem reponderar) 55,14 com sangue 4,4% (kNN). Conclusões: (1) o custo de 1,1 da E107b só aparece com 15% de sangue (o freio age nas células de sangue; com 2% quase não pesa); (2) sem a aposta no sangue, a receita E106 fica ~2,6 abaixo da 1ª submissão no ensaio; parte disso é que a 1ª submissão já gera mais sangue (4,4% vs 2,4%). Saídas: `outputs/population_transformer/E106/proxy_self_sanguenat/`, `outputs/population_transformer/E107/all0.3_ge0.667/proxy_sanguenat/`.
+
+## E110 — Composição prevista respeitada no 2º passo e sangue com fração congelada (2026-11-12/13, só inferência)
+**Hipótese:** a receita E106 perdia ~6 pontos no ensaio com sangue natural (52,55 vs E076 γ1,5 58,37 / E085 58,48) porque os pools de 10 mil fazem o 2º passo gerar 10.000 de 10.000 células (sorteio sem reposição pega todas as âncoras e ignora a composição prevista; E103). Proposta do responsável: deixar o modelo montar a composição e manter a fração do sangue (γ_prop = 0 nos grupos de sangue; o modelo prevê o sangue encolhendo 17× no passo 1, então γ_prop > 1 o encolheria mais).
+**Critério declarado antes:** algum braço com composição respeitada e sangue natural ≥ 56 no ensaio (controle E106 52,55); senão, sem produção.
+**Código:** `rollout_step(..., prop_gamma_fn=None)`, `blood_prop_freeze_fn` em `e078_fixes.py`, flag `--blood-prop-freeze` em `run_e075_rollout_e125.py` (Sonnet; revisado; padrão inalterado; testes `tests/test_e110_blood_prop_freeze.py`, 19 passam no conjunto). Script `src/scripts/run_e110_composition.py` (`proxy`, `prod`, `prod_s15`). Receita = E106 (seed 53, γ 1,5/1,5 salvo `_g2`, gate all 0,2, globinas do sangue 0,3, âncora própria, corte 0,3 / 0,1 no sangue).
+**Ensaio (E8.5 16.667 → …; média de 3 réplicas):**
+| braço | tamanhos | sangue | total ± dp | DE | direção | MMD | variograma |
+|---|---|---|---|---|---|---|---|
+| E106 (controle) | → 10.000 → 10.000 → sorteio | 2,4% | 52,55 ± 0,34 | 45,9 | 53,4 | 55,4 | 55,6 |
+| E106 sangue 15% | idem | 15% | 59,41 ± 0,16 | 51,9 | 57,5 | 65,5 | 62,0 |
+| A1 | → 5.000 → 1.500 | 4,6% | **58,21 ± 0,36** | 47,6 | 57,9 | 64,0 | 63,0 |
+| A2 | → 10.000 → 5.000 → sorteio | 4,6% | 55,27 ± 0,28 | 47,0 | 55,6 | 60,1 | 58,0 |
+| A2_s15 | idem, sangue 15% | 15% | **60,60 ± 0,29** | 51,7 | 58,2 | 68,3 | 63,1 |
+| A2_frz | idem, γ_prop 0 no sangue | 3,5% | 54,53 ± 0,17 | 46,3 | 55,5 | 58,6 | 57,4 |
+| A1_g2 | γ 2/2 | 5,1% | 59,84 ± 0,61 | 47,9 | 58,4 | 66,1 | 67,2 |
+| A2_g2 | γ 2/2 | 5,0% | 58,59 ± 0,71 | 47,7 | 57,6 | 64,9 | 63,9 |
+| A2_s15_g2 | γ 2/2, sangue 15% | 15% | 61,63 ± 0,38 | 51,0 | 59,0 | 69,3 | 66,8 |
+| A2_frz_g2 | γ 2/2, γ_prop 0 no sangue | 3,9% | 57,34 ± 0,33 | 46,9 | 56,7 | 63,0 | 62,7 |
+**Critério atendido** (A1 58,21; A1_g2 59,84). Respeitar a composição vale +5,7 (A1) / +2,7 (A2) com sangue natural e +1,2 com 15% (A2_s15 vs E106). O congelamento não é avaliável no ensaio (sangue de partida E8.5 = 1,6%) e custa −0,7.
+**Produção (E10.5 16.667 → 10.000 → 5.000 → sorteio 1.500, tecido ao redor 0,15, corte; comparação com real/E106 da análise E107):**
+| arquivo | cardíaco / sangue / ao redor / ambíguos | sangue: Slc25a21 / hemo / genes | sarcômero CM | dom>30% | SHA |
+|---|---|---|---|---|---|
+| E10.5 real | 49,3 / 14,8 / 21,3 / 14,7 | 0,31 / 0,17 / 1.644 | 221 | 0% | — |
+| E106 | 66,9 / 15,2 / 3,9 / 14,0 | 14,6 / 0,42 / 1.109 | 552 | 9,1% | 2c06f817 |
+| frz (γ_prop 0 no sangue) | 51,1 / **29,2** / 3,7 / 16,0 | 18,9 / 0,42 / 658 | 318 | 19,3% | 8ed7da40 |
+| nofrz (sangue natural) | 67,7 / 6,8 / 5,3 / 20,1 | 13,2 / 0,41 / 1.297 | 334 | 3,9% | c54675c6 |
+| **nofrz_s15** (sangue 15% no sorteio) | 62,0 / 14,9 / 4,7 / 18,3 | 13,3 / 0,40 / 1.304 | **388** | 8,1% | 7f18a30b |
+**Leitura:** (1) respeitar a composição melhora o ensaio e, na produção, reduz o exagero do sarcômero (552 → 334–388) sem mudar γ (o grupo k0 de sarcômero alto deixa de ganhar massa pela amostragem forçada); (2) o congelamento dá sangue demais (pool 24%, arquivo 29%) e degradado (658 genes): **rejeitado**; (3) o artefato Slc25a21 do sangue continua (freio só nas globinas, como na E106; não pesa nas métricas, ver E107); (4) a dependência da aposta no sangue cai: no ensaio A2 natural 55,3 vs 15% 60,6 (E106: 52,6 vs 59,4), e A1 natural (58,2) fica acima da 1ª submissão (55,1).
+**Artefatos:** `outputs/population_transformer/E110/` (`proxy_results.json`, `prod_{frz,nofrz}/`, `prod_nofrz_s15/`, `prod_results.json`, `logs/`). Arquivo candidato: `outputs/population_transformer/E110/prod_nofrz_s15/e12_5_E110_nofrz_s15_1500.h5ad` (SHA-256 `7f18a30b…`, contrato válido).
+**Decisão:** pendente do responsável. Recomendação do agente: trocar a E106 pela E110 `nofrz_s15` (mesma aposta de 15% de sangue, +1,2 no ensaio análogo, sarcômero mais perto do real). γ 2/2 dá mais +1,0 a +1,6 no ensaio, mas o responsável preferiu não mexer no γ; não gerado na produção.
+
+## E111 — Painel biológico das candidatas e E12.5 da receita E110 com γ 2/2 (2026-11-13)
+**Pedido do responsável:** antes de decidir sobre γ 2, rever os indicadores usados até aqui (tecido ao redor, globina em outras células, etc.).
+**Código:** `src/scripts/analyze_e111_full_diag.py` (agente principal; só leitura; tabela em `outputs/population_transformer/E111/diag.md`); geração γ 2 via `run_e110_composition prod g2` + `prod_s15 nofrz_g2` (receita E110 nofrz com `--step-gammas 2 2`; pool sem congelar, sorteio 15% de sangue, ao redor 0,15, corte). Real = E10.5, 1.500 células (seed 0), rótulo oficial; previstos = kNN E094.
+**Painel (cp10k = média por célula; CM = cardiomiócitos, EPI = epicárdio/proepicárdio):**
+| indicador | E10.5 real | 1ª sub | E106 | E110 γ1,5 | E110 γ2 |
+|---|---|---|---|---|---|
+| cardíaco / sangue / ao redor / ambíguos % | 49 / 15 / 21 / 15 | 46 / 4 / 28 / 23 | 67 / 15 / 4 / 14 | 62 / 15 / 5 / 19 | 65 / 15 / 4 / 16 |
+| fora do sangue: células com globina ≥5% | 0,2% | 33,2% | 0,6% | 0,6% | 1,0% |
+| globina média % (cardíaco / ambíguo / ao redor) | 0,29 / 0,35 / 0,56 | 3,1 / 6,4 / 9,8 | 0,48 / 0,92 / 2,0 | 0,48 / 1,0 / 1,7 | 0,57 / 1,1 / 1,9 |
+| sangue: hemoglobina / genes | 0,17 / 1.644 | 0,97 / 1.579 | 0,42 / 1.109 | 0,40 / 1.304 | 0,32 / 1.203 |
+| sangue: Slc25a21+Slc25a37+Mt1 / ciclo (cp10k) | 76 / 26 | 23 / 3 | 2.492 / 68 | 2.248 / 65 | 3.523 / 52 |
+| dominante p90 / células >30% | 0,07 / 0% | 0,14 / 4,7% | 0,28 / 9,1% | 0,26 / 8,1% | 0,31 / 10,3% |
+| sarcômero CM | 221 | 281 | 558 | 394 | 359 |
+| epicárdio EPI / colágeno fora do sangue | 23 / 9 | 55 / 17 | 80 / 27 | 82 / 25 | 109 / 33 |
+| ribossomais / mitocondriais % (mediana) | 10,7 / 7,5 | 8,7 / 8,7 | 6,6 / 7,0 | 7,1 / 7,7 | 6,1 / 7,2 |
+| genes/célula / células acima do máx. real | 2.957 / 0% | 3.231 / 5,9% | 3.229 / 11,8% | 3.227 / 10,8% | 3.009 / 14,2% |
+| gêmeas / tipos finos ≥1% | 0% / 19 | 2,3% / 22 | 0% / 17 | 0% / 17 | 0% / 17 |
+**Ensaio correspondente (E110):** γ 1,5 A2 natural 55,27 / 15% 60,60; γ 2 A2 natural 58,59 / 15% 61,63 (A1 59,84).
+**Leitura:** (1) tecido ao redor e globina fora do sangue seguem controlados em E106/E110 (a 1ª submissão tinha 33% das células não sanguíneas com globina ≥5%); (2) γ 2 melhora o ensaio (+1,0 com 15%, +3,3 natural) e não piora o sarcômero (359 vs 394; a composição respeitada contém o k0), mas amplia epicárdio (+33%), colágeno (+34%), eritroides acessórios no sangue (+57%) e valores acima do máximo real (14%); (3) nenhum indicador novo fora do sangue saiu do padrão já conhecido.
+**Arquivo γ 2:** `outputs/population_transformer/E110/prod_nofrz_g2_s15/e12_5_E110_nofrz_g2_s15_1500.h5ad` (contrato válido; SHA em `E110/prod_results.json`).
+**Segunda opinião (Fable 5.2, só leitura, 2026-11-13):** escolhe E110 γ2 (~55%; γ1,5 ~35%; E106 ~10%); o desempate é o melhor-de-2 (a 1ª submissão já cobre o cenário conservador). Conferiu o contrato do γ2. Riscos: γ2 extrapola além de qualquer mudança real (norma do deslocamento médio vs E10.5: real E9.5→E10.5 11,7, E8.5→E10.5 13,5; 1ª sub 7,65; γ1,5 13,0; γ2 16,8; genes com |lfc| ≥ 0,25: 452 / 621 / 171 / 627 / 950); ~0,74 do +1,03 do γ2 a 15% vem do variograma, via queda de genes/célula (média 2.725 vs γ1,5 2.948 vs real 2.980), imitando o salto técnico de detecção E9.5→E10.5 do ensaio, que não deve se repetir no E12.5; réplicas A2 variam só o sorteio (dp real maior, A1_g2 0,61); o ensaio usa o E9.5 como referência do DE; custo da aposta de 15% contra gabarito com pouco sangue nunca medido. A "incoerência" de genes/célula apontada é mediana (painel) vs média (dela), não erro. Checagens sugeridas em `docs/NEXT_STEPS.md`.
+**Decisão:** responsável e agente concordam com E110 γ2 como candidata à 2ª submissão (não submetida), condicionada às checagens baratas de `docs/NEXT_STEPS.md`; fallback E110 γ1,5.
+
+## E112 — Bateria de desempate pré-submissão: gabarito com 4% de sangue, seeds de geração do pool e ablação do corte (2026-11-13, só inferência)
+**Motivação:** executar as 3 checagens de `docs/NEXT_STEPS.md` ("Antes da 2ª submissão") para decidir entre `E110 γ2` (`prod_nofrz_g2_s15`) e `E110 γ1,5` (`prod_nofrz_s15`), medindo (1) a robustez a diferentes seeds de geração do pool `10.000 → 5.000` (`gen_seed` 42/43/44 × sorteios 42/43/44 = 9 rodadas, mantendo `model_seed=53` fixo), (2) o custo da aposta de 15% de sangue caso o gabarito tenha apenas 4% de sangue (`T_b04`, 1.104 células, remoção aleatória de sangue com seed 0 preservando as demais classes, como no E087), e (3) a avaliação sem o filtro de zeros (`t=0` vs `t=0,3 / 0,1`) em `gen_seed=42`.
+**Código:** `src/scripts/run_e112_tiebreak.py`; saída `outputs/population_transformer/E112/results.json`. Comando: `uv run --no-sync python -m src.scripts.run_e112_tiebreak`.
+**Sanidade:** em `gen_seed=42` contra `T_orig` (15,13% de sangue), reproduz bit a bit todas as médias e desvios do E110 (`A2_s15` 60,60 ± 0,29; `A2_s15_g2` 61,63 ± 0,38; `A2` 55,27 ± 0,28; `A2_g2` 58,59 ± 0,71).
+**Resultados — Matriz de decisão (média de 9 rodadas = 3 `gen_seeds` × 3 sorteios; entre parênteses `gen_seed=42`):**
+| Braço | Gabarito `T_orig` (15,1% sangue) | Gabarito `T_b04` (4,0% sangue) | **Média (15% e 4%)** | **Pior caso (mín.)** |
+|---|---|---|---|---|
+| **E110 γ2 sangue 15%** (`A2_s15_g2`) | **61,80** (61,63) | **60,00** (59,82) | **60,90** (60,73) | **60,00** (59,82) |
+| **E110 γ1,5 sangue 15%** (`A2_s15`) | 60,75 (60,60) | 59,93 (59,76) | 60,34 (60,18) | 59,93 (59,76) |
+| E110 γ2 sangue natural ~5% (`A2_g2`) | 58,35 (58,59) | 60,68 (60,96) | 59,52 (59,78) | 58,35 (58,59) |
+| E110 γ1,5 sangue natural ~4,6% (`A2`) | 55,60 (55,27) | 58,81 (58,43) | 57,21 (56,85) | 55,60 (55,27) |
+Por `gen_seed` (42 / 43 / 44) em `T_orig`: γ1,5 `s15` = 60,60 / 60,88 / 60,77 (dp 0,14); γ2 `s15` = 61,63 / 61,58 / 62,19 (dp 0,34). Em `T_b04`: γ1,5 `s15` = 59,76 / 60,05 / 59,97 (dp 0,15); γ2 `s15` = 59,82 / 59,79 / 60,39 (dp 0,34).
+**Teste sem corte (`no_cut`, `t=0` vs `with_cut`, `t=0,3 / 0,1` no sangue; `gen_seed=42`, `T_orig`):**
+- γ1,5 `s15`: sem corte **59,91** (DE 51,99 / Dir 58,04 / MMD 67,86 / Vario 60,21; mediana 3.698 genes/cél) → com corte **60,60** (+0,69; Vario +2,90; 3.584 genes/cél).
+- γ2,0 `s15`: sem corte **60,99** (DE 51,13 / Dir 58,76 / MMD 69,16 / Vario 63,85; mediana **3.695 genes/cél**) → com corte **61,63** (+0,64; Vario +2,96; 3.435 genes/cél).
+**Leitura:**
+1. **Aposta de 15% de sangue é altamente assimétrica a favor de `s15`:** se o alvo tiver 15% de sangue, `s15` ganha +3,45 (γ2) a +5,15 (γ1,5) sobre sangue natural; se o alvo tiver apenas 4% de sangue (`T_b04`), `s15` perde só −0,68 (γ2: 60,00 vs 60,68) e em γ1,5 ainda supera o sangue natural (59,93 vs 58,81). Tanto pela média dos dois cenários (60,90) quanto pelo pior caso (60,00), `s15` domina.
+2. **O ganho do γ2 no variograma não é artefato do corte:** sem corte nenhum (`t=0`), γ1,5 e γ2 têm exatamente o mesmo número de genes detectados por célula (3.698 vs 3.695) e ainda assim o γ2 vence por **+1,08** no total (60,99 vs 59,91), com +3,64 no variograma e +1,30 no MMD. O corte adiciona ~+0,65 de forma idêntica aos dois.
+3. **Desempate γ2 × γ1,5:** γ2 vence nas 3 `gen_seeds` em `T_orig` (+1,05 na média de 9 rodadas), empata com leve vantagem em `T_b04` (+0,07: 60,00 vs 59,93) e tem **média entre os cenários 15% e 4% de 60,90 vs 60,34 (+0,56 ≥ +0,50)**.
+**Decisão:** confirmada a recomendação de **E110 γ2 (`outputs/population_transformer/E110/prod_nofrz_g2_s15/e12_5_E110_nofrz_g2_s15_1500.h5ad`, SHA-256 `75bc19f5a9de20f62b4adc51fff8cfd47e81a1688dcfe0f3fc5dca94d39df82d`)** para a 2ª submissão oficial.
+**Resultado oficial (2026-11-13, submetido pelo responsável):** E110 γ2 → **LB T1:test 65,09** (DE 61,9 / direção 71,2 / MMD 69,1 / variograma 55,4). Total conferido: 0,25·61,9 + 0,25·71,2 + 0,30·69,1 + 0,20·55,4 = 65,085.
+| componente | 1ª (E080) | 2ª (E110 γ2) | Δ | peso × Δ |
+|---|---|---|---|---|
+| DE | 65,8 | 61,9 | −3,9 | −0,98 |
+| direção | 73,5 | 71,2 | −2,3 | −0,58 |
+| MMD | 68,0 | 69,1 | +1,1 | +0,33 |
+| variograma | 68,5 | 55,4 | −13,1 | −2,62 |
+| **total** | **68,93** | **65,09** | **−3,84** | |
+**Leitura:** (1) o ensaio de 2 passos ordenava E110 γ2 (61,63) muito acima da 1ª submissão (55,14), e o LB inverteu a ordem. Com dois pontos de calibração, o ensaio E9.5→E10.5 não previu o E12.5. (2) A perda veio quase toda do variograma, justamente o componente que o E111/E112 apontou como fonte do ganho do γ2 no ensaio (menos genes/célula e corte); o MMD foi o único que melhorou. (3) Ainda não se sabe qual parte (γ2, sangue 15%, corte 0,3, âncora própria, composição do 2º passo) causou a queda no variograma: não há submissões para isolar o efeito.
+**Decisão:** resultado final = melhor das 2 = **68,93** (1ª submissão). Não restam submissões oficiais.
+
+## E113 — Task 2 coração, v0: Transformer de população da Task 1 + posição herdada (2026-11-13)
+**Pedido (responsável):** primeira ideia para a Task 2 reaproveitando embedding, Transformer e delta da Task 1; implementação pelo Antigravity (Gemini 4 Hydrogen High) por pedido explícito do responsável.
+**Desenho:** `docs/E113_T2_HEART_V0.md` (escrito antes de rodar, com critérios). Dados D014/D015 (`data/T2/E8.5.h5ad`, `data/T2/E10.5.h5ad`, MERFISH 500 genes); os estágios de treino oficiais (E8.25/E8.75/E9.5) não estão na máquina, então há uma só transição real (E8.5 → E10.5). Partição 60/10/30 por estágio (seed 0); padronização por gene; AE 500→48 (hidden 256, 200 épocas, seed 42) + decoder ridge; K-means 32; `GroupTransitionTransformer` small (model_seed 53) com 16 pares de treino (1.024 → 1.024 células) e 4 de validação; geração de 5.000 células a partir de E8.5-teste (γ 1, β 0, seeds 42/43/44). Posição: cada célula herda o xyz da célula sorteada, centrado e × ŝ = rms(E10.5-treino)/rms(E8.5-treino) = **1,726**. Placar: `veckit.score("T2")` contra 16.786 células de E10.5-teste (10%), referência E8.5-teste; skill com piso = B0 (copiar E8.5) e teto = 5.000 células de E10.5-teste disjuntas; pesos oficiais (4 blocos de 25%).
+**Código:** `src/scripts/run_e113_t2_heart_v0.py`, `tests/test_e113_t2.py`, `validate_task2_output` em `src/m0_contract.py`, parâmetro opcional `return_selected` em `generate_zero_weighted` e `rollout_step` (padrão inalterado). Escrito pelo Hydrogen; revisado e executado pelo agente principal (o Antigravity em modo `-p` encerrou antes de rodar, e `--mode auto` não está disponível na conta).
+**Testes:** 24 passam; 2 falhas em `tests/test_e061_linear_encoder.py` são **anteriores** ao E113 (falham igual com as mudanças guardadas no stash; o teste espera `--encoder {nystrom,linear}` no help).
+**Comando:** `uv run --no-sync python -m src.scripts.run_e113_t2_heart_v0` (1.057 s; 980 s só no placar).
+**Resultados (média ± dp de 3 réplicas; 0–100):**
+| braço | total | expressão | estados | forma/escala | org. local |
+|---|---|---|---|---|---|
+| B0 copiar E8.5 | 50,01 ± 0,37 | 50,02 | 50,00 | 50,04 | 50,00 |
+| B1 copiar + ŝ | 54,09 ± 0,39 | 50,02 | 50,00 | 66,34 | 50,00 |
+| M1 modelo | 56,38 ± 0,33 | 61,75 | 60,94 | 52,48 | 50,38 |
+| **M2 modelo + ŝ** | **60,33 ± 0,33** | 61,75 | 60,94 | 68,26 | 50,38 |
+| C teto | 99,07 ± 1,29 | 100,00 | 99,98 | 96,34 | 99,97 |
+Brutas M2 vs B0: `de_score` 0,120 vs −0,560; `de_direction` 0,291 vs −0,029; `mmd_u` 0,0794 vs 0,1053; `variogram` 0,0682 vs 0,1367; `d2_shape` 0,0202 vs 0,0265; `occupancy_dice` 0,756 vs 0,755; |`scale_log_ratio`| 0,021 vs 0,554; `neighborhood_mmd` 0,246 vs 0,250 (teto 0,0023).
+**Ressalva do piso:** o piso local de DES/DCS (B0) é negativo (−0,56 / −0,03), enquanto o oficial é 0. Com piso 0 em DES/DCS: B0 48,53, B1 52,61, M1 54,93, **M2 58,88** (bloco de expressão de M2 = 55,93). A diferença M2 − B1 (+6,27) quase não muda.
+**Critérios declarados:** M2 ≥ B1 + 2 → **passou** (+6,24); M2 não perde mais de 1 em forma/escala e org. local → **passou** (+1,92 / +0,38); B1 > B0 em forma/escala → **passou** (+16,31).
+**Leitura:** (1) a cadeia da Task 1 transfere para o MERFISH: o delta aprendido melhora DE, direção, MMD e variograma. (2) Herdar a posição não estraga o espaço, e o sorteio pela composição prevista melhora um pouco a forma (`d2_shape`). (3) A escala resolve `scale_log_ratio`, mas aqui ŝ usa o rms verdadeiro do E10.5 (in-sample); no E12.5 terá de ser extrapolado. (4) **Organização local (25% da nota) fica no piso** (0,246 vs piso 0,250 e teto 0,002): as vizinhanças continuam sendo as do E8.5. É o maior espaço de ganho. (5) Ocupação (Dice) também não sai do piso. (6) Avaliação na própria transição de treino, com células disjuntas; **não** é validação temporal.
+**Artefatos:** `outputs/t2/E113/` (config, partições, checkpoint, predições, `results.json`, `summary.md`, `run.log`).
+**Decisão:** v0 aceito como base da Task 2. Próximos passos dependem do responsável: baixar os estágios de treino (E8.25/E8.75/E9.5, embrião E6.75/E7.25/E8.0) para validação temporal honesta; atacar a organização local.
+
+## E114 — Task 2 coração: validação temporal honesta E8.25…E9.5 → E10.5 com âncoras oficiais (2026-11-13)
+**Hipótese:** a vantagem do E113 (+6,2 sobre copiar com escala) se mantém quando o E10.5 fica totalmente fora do treino.
+**Desenho:** `docs/E114_T2_HEART_TEMPORAL.md` (escrito antes de rodar). Dados D014, D015 e D017–D019. Treino com as transições E8.25→E8.5, E8.5→E8.75 e E8.75→E9.5 (8 pares de treino e 2 de validação por transição; partição 90/10, seed 0). AE/K-means/Transformer iguais ao E113. Fonte da geração = E9.5 inteiro; 16.786 células; seeds 42/43/44. Escala `s_fit` extrapolada por regressão de log(rms) no estágio (4 estágios de treino). Placar `veckit` T2 com alvo = 10% do E10.5 e referência = 10% do E9.5, como no quadro oficial `T2:heart:val_extrap`, usando as **âncoras oficiais** desse quadro.
+**Código:** `src/scripts/run_e114_t2_heart_temporal.py`, `tests/test_e114_t2_temporal.py`, escritos pelo Antigravity/Gemini 4 Hydrogen (testes e `--quick` rodados por ele); revisado pelo agente principal sem correções. O E10.5 só é carregado depois de todas as predições. Testes: 9 passam.
+**Comando:** `uv run --no-sync python -m src.scripts.run_e114_t2_heart_temporal`.
+**Resultados (âncoras oficiais; média ± dp de 3 réplicas):**
+| braço | total | expressão | estados | forma/escala | org. local |
+|---|---|---|---|---|---|
+| B0 copiar E9.5 | 49,39 ± 0,20 | 48,55 | 47,73 | 50,19 | 51,10 |
+| B1 copiar × s_fit | 49,79 ± 0,20 | 48,55 | 47,73 | 51,76 | 51,10 |
+| M γ1 sem escala | 51,58 ± 0,26 | 52,64 | 50,68 | 48,86 | 54,15 |
+| **M γ1 × s_fit** | **52,00 ± 0,26** | 52,64 | 50,68 | 50,54 | 54,15 |
+| M γ2 × s_fit | 51,47 ± 0,22 | 52,58 | 50,14 | 49,32 | 53,83 |
+| C teto | 97,94 ± 1,79 | 100,00 | 99,98 | 91,85 | 99,95 |
+Escala: rms E8.25 354, E8.5 255, E8.75 217, E9.5 335 (não monotônico); `s_fit` = **1,047**, contra `s_oracle` = rms(E10.5)/rms(E9.5) = 1,318 (só diagnóstico).
+**Critérios:** sanidade (B0 entre 47 e 53) **passou** (49,39: o placar local reproduz o piso oficial); modelo ≥ B1 + 2 **passou por pouco** (+2,21).
+**Leitura:** (1) na validação no tempo o ganho cai de +6,2 (E113, in-sample) para **+2,2**: o E113 era otimista. (2) Ganhos pequenos em todos os blocos de expressão e na organização local (+3); `de_score` 0,058 e `de_direction` 0,136, ainda longe do teto (0,94/0,99). (3) γ2 não ajuda (−0,5). (4) A escala extrapolada erra muito (1,05 contra 1,32 real): com rms irregular entre estágios, a regressão é fraca. (5) Forma/escala do modelo fica abaixo de copiar com escala (−1,2): o sorteio por composição piora `d2_shape` e `occupancy_dice`.
+**Artefatos:** `outputs/t2/E114/`.
+**Decisão:** o v0 é melhor que copiar, mas por pouco. Próximos passos a decidir com o responsável (escala, organização local, embrião quando houver E8.0).
+
+## E115 — Task 2 embrião: validação da interpolação E7.25 → E7.5 (← E8.0) com âncoras oficiais (2026-11-13)
+**Hipótese:** a cadeia latente (interpolação de estados de grupo ou Transformer com γ = 1/3) supera copiar com escala por ≥ 3 no quadro oficial `T2:embryo:val_interp`.
+**Desenho:** `docs/E115_T2_EMBRYO_INTERP.md` (escrito antes de rodar). Dados D016 (só alvo) e D020–D022. Painel de 498 genes (o oficial de validação; ordem dos dados = ordem do painel oficial, verificada contra `data/T2/panels/`). AE/K-means/Transformer treinados só com E6.75, E7.25 e E8.0; a = 1/3; `s_interp` = (rms E8.0 / rms E7.25)^a = **1,304** (real 1,359). Alvo = 583 células de E7.5 (5%, igual ao `truth_cells` oficial), referência = 1.330 de E7.25; predições de 1.167 células; seeds 42/43/44.
+**Código:** `src/scripts/run_e115_t2_embryo_interp.py`, `tests/test_e115_t2_embryo.py` (Hydrogen; acréscimos opcionais em `_save_t2_h5ad`, `_build_pairs` e `build_temporal_transitions`, sem mudar o padrão). Revisado pelo agente principal sem correções. 17 testes da Task 2 passam.
+**Comando:** `uv run --no-sync python -m src.scripts.run_e115_t2_embryo_interp --target-cells 583`.
+**Resultados (âncoras oficiais; média ± dp):**
+| braço | total | expressão | estados | forma/escala | org. local |
+|---|---|---|---|---|---|
+| B0 copiar E7.25 | 51,55 ± 0,77 | 48,94 | 52,05 | 51,70 | 53,48 |
+| B1 copiar × s_interp | 54,76 ± 0,73 | 48,94 | 52,05 | 64,56 | 53,48 |
+| I_state (interpolação latente) | 57,71 ± 0,17 | 49,75 | 54,74 | 70,05 | 56,28 |
+| M_model (γ 1/3) | 56,34 ± 1,72 | 50,33 | 53,91 | 65,94 | 55,17 |
+| M_model_g1 (γ 1) | 57,60 ± 0,50 | 52,68 | 55,78 | 65,19 | 56,76 |
+| **MIX_cells** | **64,14 ± 0,75** | **64,75** | **68,09** | 63,65 | **60,10** |
+| C teto | 98,74 ± 1,68 | 99,79 | 99,86 | 95,32 | 100,00 |
+Brutas MIX vs I_state: `de_score` 0,246 vs −0,067; `de_direction` 0,541 vs 0,050; `mmd_u` 0,0415 vs 0,0703; `variogram` 0,0261 vs 0,0455.
+**Critérios:** sanidade **passou** (B0 51,55); interpolação latente ≥ B1 + 3 **falhou por pouco** (I_state +2,95); regra de produção → **MIX_cells**.
+**Leitura:** (1) misturar células reais dos estágios vizinhos bate por ~6,5 pontos tudo o que passa pelo latente. (2) Mesmo a interpolação exata de estados de grupo quase não melhora a expressão (49,75 vs 48,94): **o gargalo é o caminho latente → decoder**, que perde o sinal de expressão. Isso deve explicar também o ganho pequeno no coração (E114). (3) A posição herdada de E7.25 × escala dá melhor forma (70) que as nuvens canonicalizadas da mistura (63,65). (4) γ 1 supera γ 1/3 no Transformer: a mudança prevista por passo é pequena demais.
+**Artefatos:** `outputs/t2/E115/`.
+**Decisão:** produção do embrião com `MIX_cells` (E116). Próximo alvo de pesquisa: gerar expressão sem perder sinal no decoder (por exemplo, sorteio de células reais guiado pelo estado previsto) e combinar com a forma herdada.
+
+## E116 — Task 2: arquivos candidatos de submissão (coração E12.5 e embrião E7.75) (2026-11-13, nada submetido)
+**Desenho:** `docs/E116_T2_PRODUCTION.md`. Painéis oficiais baixados em `data/T2/panels/` (heart 500 = ordem dos dados; embryo test 497 = painel de 498 sem `AI646519`).
+**Código:** `src/scripts/run_e116_t2_production.py` (`heart`, `embryo`), `tests/test_e116_t2_production.py` (Hydrogen). Desta vez o Antigravity teve um comando de shell negado no modo sem interface e não rodou nada nem relatou; o agente principal revisou o código (posição encadeada em 2 passos, painel, escala), rodou os testes (21 da Task 2 passam) e a produção.
+**Comandos:** `uv run --no-sync python -m src.scripts.run_e116_t2_production embryo` (8 s) e `... heart` (249 s).
+**Coração:** treino com os 5 estágios (4 transições; decoder com até 60.000 células do E10.5; checkpoint na época 210). `s_day` = rms(E10.5)/rms(E9.5) = 1,318.
+| arquivo | receita | células | escala total | SHA-256 |
+|---|---|---|---|---|
+| `outputs/t2/E116/heart/heart_P1.h5ad` | 1 passo γ 1 a partir de E10.5 | 10.000 | 1,318 | `f183250e…dfd` |
+| `outputs/t2/E116/heart/heart_P2.h5ad` | 2 passos γ 1 (E11.5 previsto 20.000) | 10.000 | 1,738 | `bfb57cec…36c` |
+| `outputs/t2/E116/heart/heart_B.h5ad` | copiar E10.5 × escala (segurança) | 10.000 | 1,318 | `ca23aea2…217` |
+**Embrião:**
+| arquivo | receita | células | SHA-256 |
+|---|---|---|---|
+| `outputs/t2/E116/embryo/embryo_P1.h5ad` | MIX E7.5 + E8.0, a = 0,5 | 2.000 | `1a7a7c45…4a2` |
+| `outputs/t2/E116/embryo/embryo_P2.h5ad` | MIX E7.25 + E8.0, a = 2/3 (mesmos estágios da validação E115) | 2.000 | `9f06d158…b51` |
+**Verificação independente (agente principal):** os 5 arquivos têm genes = painel oficial exato e na ordem, `X` float32 finito ≥ 0, normalização CP10k (mediana 10.000), `obsm["spatial_3D"]` float32 n × 3 finito e número de células dentro dos limites (coração 1.000–34.641; embrião 1.000–5.000). Hashes completos em `outputs/t2/E116/manifest.json`.
+**Recomendação (decisão do responsável):** embrião = P1 e P2 (as 2 submissões do quadro); coração = P1 (validado no E114: +2,2 sobre copiar) e P2 (aposta de rollout mais agressiva). `heart_B` fica de reserva, porque deve ficar perto de 50.
+**Ressalvas:** não há validação do salto de 2 dias no coração; a escala do E12.5 é um palpite (o tamanho do tecido oscila entre estágios e o E12.5 pode ter outra dissecção, como na Task 1); o diagnóstico do `veckit` contra o E10.5 só confere carga e finitude, não é nota.
+
+
+### E116 — resultado oficial (2026-11-13, informado pelo responsável)
+
+Só 2 submissões de 1 arquivo cada na Task 2. Foi submetido `heart_P1.h5ad` no quadro do coração e `embryo_P1.h5ad` no do embrião. `heart_P2`, `heart_B` e `embryo_P2` ficaram sem uso.
+
+| Quadro | Total | de_score | de_direction | mmd_u | variogram | d2_shape | occupancy_dice | scale_log_ratio | neighborhood_mmd |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `T2:heart:test_extrap` (E12.5) | **50,86** | 51,1 | 60,6 | 40,7 | 52,2 | 60,9 | 49,3 | 77,0 | 45,5 |
+| `T2:embryo:test_interp` (E7.75) | **69,6** | 64,2 | 72,7 | 77,9 | 62,5 | 90,6 | 6,6 | 93,8 | 75,7 |
+
+Leitura:
+- **Embrião (69,6):** está acima do esperado pela validação (MIX 64,14 no E115). A mistura de células reais confirma-se como a receita certa para interpolação. O `occupancy_dice` muito baixo (6,6) é coerente com a validação: lá, a janela piso–teto é estreita (0,7047 a 0,7661) e o MIX ficou em 0,7012, já abaixo do piso. A métrica pouco discrimina, então a perda é provavelmente estrutural e não um erro de orientação.
+- **Coração (50,86):** praticamente no nível de copiar o estágio anterior, como o +2,2 do E114 sugeria. O `mmd_u` (40,7) e a organização local (45,5) ficaram abaixo do piso, e a forma e a escala ajudaram. Isso é consistente com o gargalo do decoder (E115) e com a provável mudança de protocolo no E12.5.
+- Decisão: as submissões da Task 2 estão esgotadas. Próxima pesquisa, se houver: decoder por recuperação de células reais guiada pelo estado previsto (E117).
+
+## E117 — Task 2 coração v2: células reais do E10.5 reponderadas na direção prevista (entropy balancing sob restrição por voxel) (2026-11-13, nada submetido)
+**Pedido (responsável):** analisar os últimos resultados e gerar mais uma versão para a Task 2 (Hydrogen desenvolve; agente principal corrige; Fable consultado).
+**Diagnóstico que motivou (só leitura, 2026-11-13):**
+- Protocolo oficial (https://virtualembryo.ai/challenge/data-protocol): MERFISH E8.25–E9.5 = porção do embrião com o tubo cardíaco; **E10.5 e E12.5 = coração dissecado inteiro, mesmo protocolo**. A transição de treino E9.5→E10.5 mistura troca de dissecção com desenvolvimento.
+- Spearman entre deltas de pseudobulk de transições consecutivas: −0,12…+0,07; dentro do tipo celular (mesmo protocolo) ρ ≈ −0,3 em 20/21 tipos (efeito de lote por estágio). Genes/célula caem 71→61→52→35→30. Extrapolar mudança por gene não é confiável.
+- No LB do `heart_P1` (50,86), a direção pontuou (dir 60,6), mas o MMD (40,7) e a vizinhança (45,5) ficaram abaixo do piso. `de_score`/`de_direction` dependem só da direção de `pb(pred) − pb(ref)`.
+- Escala: com skill hiperbólico, a nota 77 implica razão real ≈ 1,24 ou ≈ 1,48; mantido 1,318. **Pendência:** o docstring de `size_fidelity` no `veckit` instalado lista RMS do coração E12.5 = 511,5 (estatística do estágio retido) e diz que `size_fidelity` é o que ranqueia; não usado, decisão do responsável.
+- Embrião: hipótese de espelhamento na canonicalização do MIX refutada (dice igual com e sem espelho); embrião mantido.
+**Desenho:** `docs/E117_T2_HEART_REWEIGHT.md` (com emenda do modo `sbal`). Expressão = linhas reais do pool; pesos `w_i = π_v · softmax_{i∈v}(x_i·θ)` (voxels 8³), θ por L-BFGS para a média = pb(pool) + α·δ; sorteio estratificado por voxel (forma preservada); posição real × s. Validação: pool E9.5, δ = média de pb(M_g1_sfit E114) − pb(E9.5), n 8.393, s_fit 1,047, âncoras oficiais `val_extrap`, seeds 42/43/44. Produção: pool E10.5, δ = pb(`heart_P1`) − pb(E10.5) (**informado pelo teste**: sabemos que essa direção deu dir 60,6), n 11.547, s 1,318, seed 42.
+**Código:** `src/scripts/run_e117_t2_heart_reweight.py` e `tests/test_e117_t2_reweight.py` (Hydrogen; revisados sem bug); modo `sbal` (`voxel_balance_weights`) e rótulo do resumo acrescentados pelo agente principal a partir de um protótipo em scratch. 27 testes da Task 2 passam.
+**Segunda opinião (Fable 5.2, só leitura):** desenho aceito como troca de risco informada pelo teste; α mínimo que preserve a direção; critério de escolha (adotado com cos ≥ 0,95).
+**Comandos:** `uv run --no-sync python -m src.scripts.run_e117_t2_heart_reweight val`; `... prod --alpha 1 --mode sbal`.
+**Resultados da validação (âncoras oficiais; média ± dp de 3 sorteios):**
+| braço | total | expressão | estados | forma/escala | org. local | cos min |
+|---|---|---|---|---|---|---|
+| E114 copiar × s_fit | 49,79 | 48,55 | 47,73 | 51,76 | 51,10 | — |
+| E114 modelo decoder γ1 × s_fit | 52,00 | 52,64 | 50,68 | 50,54 | 54,15 | — |
+| copy_strat (α 0) | 50,14 ± 0,40 | 48,00 | 49,30 | 52,09 | 51,18 | — |
+| bal_iid α1 / α2 | 51,85 / 52,21 | 52,26 / 53,09 | 51,79 / 52,83 | 49,25 / 47,93 | 54,10 / 54,98 | 0,98 / 0,99 |
+| bal_strat α1 / α2 / α4 | 50,88 / 51,67 / 51,98 | 49,6 / 50,6 / 51,0 | 49,7 / 50,5 / 50,3 | 51,9 / 51,9 / 52,5 | 52,3 / 53,7 / 54,1 | 0,78 / 0,81 / 0,84 |
+| sbal α0,5 | 52,05 ± 0,62 | 51,46 | 50,88 | 52,49 | 53,37 | 0,89 |
+| **sbal α1 (escolhido)** | **52,77 ± 0,10** | 52,09 | 51,84 | 53,02 | 54,15 | 0,976 |
+| sbal α2 | 53,62 ± 0,20 | 53,23 | 53,12 | 52,59 | 55,51 | 0,987 (ESS 10.756 < 3n) |
+| sbal α4 | 53,77 ± 0,08 | 53,63 | 52,78 | 52,56 | 56,11 | 0,970 (ESS 451) |
+**Critério:** menor α do `sbal` que cumpre cos ≥ 0,95, expressão ≥ M_g1 − 1, estados/local ≥ B1 − 1, forma ≥ B1 − 1,5, ESS ≥ 3n → **sbal α1**; aceitação (≥ B1 + 1,5 = 51,29) → **passou** (52,77). α2/α4 pontuam mais, mas falham o ESS (concentram o sorteio em poucas células).
+**Leitura:** (1) células reais com a mesma direção do modelo empatam ou superam o decoder em todos os blocos fora da expressão; (2) o balanceamento global deforma a nuvem (forma 48–49), o sorteio por voxel com pesos globais perde direção (cos 0,8), e o balanceamento sob a restrição por voxel resolve os dois; (3) ganho sobre o decoder pequeno na validação (+0,77), mas a validação não reproduz o problema do teste (lá o decoder ficou abaixo do piso em MMD e vizinhança), que é onde a v2 deve ganhar.
+**Produção:** `outputs/t2/E117/heart_v2_a1.h5ad` (11.547 × 500, SHA-256 `4ef434d8b7bd328373b626d6770b01afc8c24ea0ef754fea8080bd1c15dbdd11`; ESS 121.010; cos 0,973; ‖sh‖/‖δ‖ 0,95; rms 583,2) e controle `heart_v2_copy.h5ad` (SHA `e2b01917…b97d`). Verificação independente: painel oficial exato e na ordem, float32 finito ≥ 0, CP10k (mediana 10.000), `spatial_3D` float32 válido, sem nomes duplicados. Manifest em `outputs/t2/E117/manifest.json`.
+**Decisão:** candidata v2 do coração = `heart_v2_a1`. Submissões da Task 2 esgotadas; uso a critério do responsável.
+
+## E118 — Task 2 coração: posição no token do Transformer (2026-11-13, NEGATIVO)
+**Pedido (responsável):** mesma cadeia que funcionou no E12.5 da Task 1, com o campo de posição no token, para o modelo prever também a movimentação.
+**Desenho:** `docs/E118_T2_HEART_SPATIAL_TOKEN.md` (escrito antes de rodar, com ressalvas e critérios). Referencial canônico próprio por estágio (centróide, eixos principais, sinal pelo 3º momento, det = +1, RMS = 1); token do grupo + centróide (3) e desvio (3) canônicos; `SpatialGroupTransitionTransformer` (nova classe; saídas extras `spatial_center`, `spatial_dispersion`); perda `state_loss` + 1,0 × MSE espacial. Geração: `z' = ĉ_g + (z − c_g)·clip(ŝ_g/s_g, 0,5, 2)`. Protocolo do E114 (treino E8.25…E9.5, fonte E9.5, alvo E10.5, âncoras oficiais, seeds 42/43/44).
+**Código:** `src/scripts/run_e118_t2_heart_spatial.py`, `tests/test_e118_t2_spatial.py`, classe nova em `nonlinear_pca.py` (Hydrogen; revisado pelo agente principal sem correções). 33 testes da Task 2 passam.
+**Comando:** `uv run --no-sync python -m src.scripts.run_e118_t2_heart_spatial val`.
+**Resultados (âncoras oficiais; média ± dp):**
+| braço | total | expressão | estados | forma/escala | org. local |
+|---|---|---|---|---|---|
+| M_inherit (modelo espacial, posição herdada) | 51,00 ± 0,18 | 51,63 | 51,01 | 48,16 | 53,20 |
+| M_spatial (centróide + dispersão) | 50,50 ± 0,68 | 51,63 | 51,01 | 52,74 | **46,60** |
+| M_spatial_center (só centróide) | 51,46 ± 0,70 | 51,63 | 51,01 | 54,76 | 48,44 |
+| R_spatial (E117 sbal α1 + posição prevista) | 50,14 ± 0,08 | 52,09 | 51,84 | 48,85 | 47,77 |
+| ref.: E117 sbal α1 (posição real) | 52,77 | 52,09 | 51,84 | 53,02 | 54,15 |
+| ref.: E114 M_g1_sfit | 52,00 | 52,64 | 50,68 | 50,54 | 54,15 |
+Diagnóstico E9.5→E10.5 (32/32 grupos): MSE do centróide previsto 0,134 vs "não mover" 0,087; dispersão 0,0300 vs 0,0298.
+**Critérios:** (1) posição prevista ajuda → **falhou** (Δ forma+local = −1,01); (2) movimento aprendido → **falhou** (prever erra mais que não mover). Produção não proposta.
+**Leitura:** (1) o modelo não aprende o movimento: entre estágios sem registro, com dissecção diferente e só 3 transições, o deslocamento previsto é pior que ficar parado; (2) mover grupos rigidamente melhora a forma global (d2) mas quebra a vizinhança (células vizinhas de grupos diferentes se separam), e o saldo é negativo; (3) o termo espacial na perda também piorou a expressão do próprio modelo (M_inherit 51,00 vs 52,00 do E114, mesma geração), pois compete pelos mesmos pesos; (4) no E117, mover as células reais custa −2,6.
+**Decisão:** ideia arquivada para a Task 2 com os dados atuais. Posição real/herdada continua sendo o melhor. Candidata do coração segue `outputs/t2/E117/heart_v2_a1.h5ad`.
+
+## E119 — Task 2 coração: teto (oráculo) da mudança espacial por grupo, E9.5 → E10.5 (2026-11-13, NEGATIVO)
+**Pergunta (responsável):** separar o modelo de expressão (como na Task 1) de um modelo espacial próprio (células antes/depois → delta dimensional). Antes de construir, medir o teto: aplicar o movimento **verdadeiro** de cada grupo (do E10.5 real) às células do E9.5.
+**Desenho (declarado antes de rodar):** só inferência. Expressão fixa = células reais do E117 `sbal_a1` (validação, seeds 42/43/44); grupos = PCA 30 + K-means 32 ajustados em E9.5 + E10.5 (oráculo); centróide e desvio de cada grupo no referencial canônico próprio de cada estágio (função do E118). Braços: `inherit` (posição real × s_fit), `rigid_full`/`rigid_center` (translação por grupo, fórmula do E118, com o alvo verdadeiro), `warp_s0.01`/`warp_s0.1` (deformação thin-plate suave ajustada nos centróides, ponderada pelo tamanho do grupo), `warp_half` (metade do warp). Âncoras oficiais `val_extrap`. Critério: melhor warp ≥ `inherit` + 1,0.
+**Código:** `src/scripts/run_e119_t2_spatial_oracle.py` (escrito pelo agente principal: script curto só de inferência, reaproveita funções do E118). Checagem: `inherit` = 52,67 reproduz o E117 `sbal_a1` (52,77; só gira a nuvem).
+**Comando:** `uv run --no-sync python -m src.scripts.run_e119_t2_spatial_oracle` (1.701 s).
+**Resultados (média ± dp; expressão e estados idênticos em todos: 52,09 / 51,84):**
+| braço | total | forma/escala | org. local | d2 | ocupação |
+|---|---|---|---|---|---|
+| **inherit** | **52,67 ± 0,28** | 52,61 | 54,15 | 50,7 | 52,3 |
+| rigid_full (oráculo) | 47,14 ± 0,15 | 36,59 | 48,03 | 16,9 | 42,7 |
+| rigid_center (oráculo) | 49,07 ± 0,23 | 44,53 | 47,84 | 37,2 | 47,1 |
+| warp_s0.01 (oráculo) | 45,60 ± 0,12 | 28,10 | 50,38 | 8,1 | 26,9 |
+| warp_s0.1 (oráculo) | 44,74 ± 0,11 | 25,53 | 49,50 | 9,0 | 27,1 |
+| warp_half (oráculo) | 44,10 ± 0,20 | 21,78 | 50,71 | 5,1 | 26,0 |
+**Critério:** **falhou** (melhor warp −7,07 vs inherit).
+**Leitura:** (1) mesmo com o movimento verdadeiro, mover piora tudo no espaço; o warp suave preserva melhor a vizinhança (50 vs 48 do rígido), mas destrói a forma. (2) O "movimento" de grupo entre referenciais canônicos não é movimento físico: os centróides se deslocam em média 0,52 raio RMS, e cada grupo (ou tipo celular) já ocupa quase o órgão inteiro (raio interno mediano 0,67–0,70 RMS). O deslocamento reflete recomposição e troca de dissecção, não migração. (3) Ressalva: E9.5→E10.5 inclui a troca de dissecção; E10.5→E12.5 (mesmo protocolo) poderia ter movimento mais físico, mas não há transição de mesmo protocolo para aprender.
+**Decisão:** modelo espacial separado arquivado para a Task 2. A posição real × escala (E117) segue como a melhor realização espacial.
+
+### E117 — resultado oficial (2026-11-13, informado pelo responsável)
+2ª submissão do quadro `T2:heart:test_extrap`: `outputs/t2/E117/heart_v2_a1.h5ad` (SHA `4ef434d8…`). Skills: de_score 51,1 / de_direction 60,5 / mmd_u **38,6** / variogram 51,0 / d2_shape 63,5 / occupancy_dice 45,3 / scale 78,0 / neighborhood_mmd 44,9 (contra `heart_P1`: 51,1 / 60,6 / 40,7 / 52,2 / 60,9 / 49,3 / 77,0 / 45,5). Pela reconstrução dos pesos dos blocos, ≈ −0,6 em relação ao `heart_P1`; o coração fica com 50,86 (melhor das duas).
+**Leitura:** (1) a hipótese do E117 (MMD abaixo do piso causado pelas células sintéticas do decoder) foi **refutada**: com células 100% reais do E10.5, o MMD ficou ainda mais baixo; quem afasta a distribuição do E12.5 é o deslocamento na direção prevista com amplitude cheia (α = 1 ≈ amplitude do `heart_P1`), embora a direção acerte o ranking de genes (dir 60,5). (2) A escolha de α na validação E9.5→E10.5 favoreceu amplitude; o teste pediu o contrário (o Fable havia recomendado α mínimo). É a terceira inversão validação → teste (γ na Task 1, E114, E117): com a troca de dissecção, a validação E9.5→E10.5 não é guia confiável para o E12.5. (3) A vizinhança abaixo do piso mesmo com posições reais indica que a reponderação altera a composição local de forma que o E12.5 não segue.
+**Receita mais defensável, se houver outra chance:** células reais do E10.5, sorteio `sbal`, α pequeno (~0,1–0,2), o bastante para a direção superar o ruído de amostragem, com MMD/vizinhança perto do piso. Não gerada.
+
+## E120 — Task 3: reprodução do piso/teto e decomposição composição × estado do delta KO − WT (2026-11-13, só diagnóstico)
+**Pergunta (responsável):** refazer o piso (`wt_identity`) com o scorer oficial e medir quanto do delta pseudobulk KO − WT vem de mudança de composição versus mudança dentro do estado, antes de escolher uma abordagem para a Task 3 (alvo oculto: β-catenina KO E8.75).
+**Código:** `src/scripts/run_e120_t3_floor_decomp.py` (escrito por subagente Sonnet, revisado pelo agente principal; removidas 2 linhas mortas) + `tests/test_e120_t3.py` (3 testes: identidade da decomposição, total 50/100 nas âncoras, pesos unitários). Métricas do pacote oficial instalado (`common.core_metrics`: de_score, de_direction, severity_slope, mmd_unbiased, variogram_score, skill). Total = pesos do site (DES 30, DCS 25, PSS 25 com |log β|, MMD 12, variograma 8).
+**Dados:** D018/D019 (WT E8.75/E9.5), D023–D025 (KOs). Seed 0; PCA 30 + MiniBatchKMeans K = 32 ajustados em até 20 mil células WT + 20 mil KO; clusters compartilhados = ≥ 20 células em cada lado.
+**Comando:** `uv run python -m src.scripts.run_e120_t3_floor_decomp --seed 0` (~5 min). Artefatos: `outputs/t3/E120/{results.json,summary.md,run.log}`.
+**Parte A — piso/teto (âncoras publicadas Gata4: MMD 0,03141, variograma 0,032212):**
+| verdade | MMD piso | variograma piso | total piso | DES teto | DCS teto |
+|---|---|---|---|---|---|
+| rep1 | 0,01839 | 0,022624 | 52,31 | 0,954 | 0,986 |
+| **rep2** | **0,03149** | **0,032912** | **49,95** | 0,978 | 0,991 |
+| rep1+rep2 | 0,02334 | 0,024872 | 51,43 | 0,905 | 0,991 |
+O piso publicado é reproduzido com a **réplica 2** como verdade (provavelmente subamostrada: o teto publicado de DES, 0,870, é menor que o nosso com 46 mil células). Oráculo réplica → réplica: rep1→rep2 = 81,07 (DES 0,46, DCS 0,73); rep2→rep1 = 84,22. Ou seja, nem a outra réplica do mesmo KO passa de ~84.
+**Parte B — decomposição (exata: comp + within + excl = dt; excl ≈ 0 nos dois quadros):**
+| quadro | R² composição | R² dentro do estado | oráculo comp | oráculo within | oráculo ambos | piso |
+|---|---|---|---|---|---|---|
+| Gata4 E8.75 (rep1+rep2) | **0,72** | 0,56 | **80,38** | 71,49 | 93,74 | 51,43 |
+| Mab21l2 E9.5 | 0,29 | **0,88** | 66,88 | **82,27** | 90,02 | 50,00 (âncoras locais) |
+**Leitura:** (1) O peso relativo de composição × estado **não é estável entre KOs**: no Gata4 a composição domina, no Mab21l2 domina o deslocamento dentro do estado. (2) Boa parte do delta **não pode ser efeito do gene**: Mesp1-Cre só deleta no mesoderma, mas no Gata4 o cluster de tubo neural cai de 7,9% para 0,9%, mesênquima extraembrionário sobe 7×, mesoderma paraxial sobe 5× (o KO é um corte maior: 42–46 mil células contra 24,8 mil do WT, que é só a região cardíaca); e o deslocamento dentro do estado (‖μK − μW‖ ≈ 3–8) é da mesma ordem em tubo neural/ectoderma/crista neural e em cardiomiócitos, nos dois KOs. Isso indica um componente grande de **cobertura do corte + lote técnico** (lâminas diferentes, M164 vs M125), e não de biologia. (3) Hipótese decorrente (não testada): se o quadro oculto da β-catenina (E8.75, Mesp1-Cre, mesmo protocolo e possivelmente mesmo lote do Gata4) compartilhar esse componente, os KOs do Gata4 trazem informação sobre a parte não específica do delta, e o efeito específico fica restrito ao mesoderma. O site avisa que copiar o delta do KO de treino (Mab21l2, E9.5) erra a direção; copiar o do Gata4 (mesmo estágio) não foi avaliado pela organização no material lido.
+**Decisão:** nenhuma ainda. Pendências com o responsável: (a) confirmar o opt-in P3 que libera o Gata4 para treino; (b) aprovar o próximo diagnóstico — quantificar o componente não específico (delta em linhagens não mesodérmicas, Gata4 rep1 vs rep2 vs Mab21l2) antes de qualquer modelo.
+
+## E121 — Candidata E12.5 conservadora: receita E094 + freio 0,25 + dissecção por cota + corte 0,1 no sangue (2026-11-17, só inferência, nada submetido)
+**Origem:** pedido do responsável depois da 2ª submissão (E110 γ2, LB 65,09 < 68,93). Voltar à receita conservadora do E094 e mudar só o freio, a dissecção e o corte do sangue. Para a dissecção, o responsável propôs seguir a tendência linear das classes oficiais (ao redor 38,1 → 30,2 → 21,2; ambíguos 30,9 → 23,4 → 14,7 entre E8.5 e E10.5). A reta dá ~4% de ao redor e ~0% de ambíguos no E12.5; foi escolhido o meio-termo com piso: **ao redor 6,5%, ambíguos 4,5%**.
+**Desenho aprovado antes de rodar:** modelo seed 53 (checkpoint E077), γ 1,5/1,5, gate `all` **fator 0,25** (sem freio dentro do sangue), âncora no vizinho mais próximo (sem `--self-anchor`), E10.5 16.667 → E11.5 5.000 → E12.5 5.000, seed 42; kNN do E094; sorteio de 1.500 (seed 42) com **cota exata** de ao redor (98) e ambíguos (68), e o restante uniforme entre coração e sangue (sangue natural, sem peso); corte x<0,3 → 0, e x<0,1 → 0 nas células classificadas como sangue.
+**Código:** `src/scripts/run_e121_conservative.py` (`quota_draw`, `cut`, fases `draw` e `proxy`; o proxy reusa o `phase_proxy` do E099 com `FACTORS=(0.5, 0.25)`, sangue natural, `BLOOD_CUT=0.1`); testes `tests/test_e121_quota.py` (3 passam). Branch `togs`, não commitado.
+**Comandos:** `run_e075_rollout_e125 --output-dir outputs/population_transformer/E121/gen5000_f0.25 --seed 42 --model-seed 53 --n-cells 5000 --final-source-pool-cells 5000 --e115-cells 5000 --step1-pool-cells 16667 --load-checkpoint outputs/population_transformer/E077/e075_small_checkpoint_used.pt --step-gammas 1.5 1.5 --lineage-gate all --lineage-gate-factor 0.25 --composition-diag`; a mesma geração com `--lineage-gate-factor 0.5` em `E121/repro_f0.5`; `uv run --no-sync python -m src.scripts.run_e121_conservative --phase draw` e `--phase proxy`.
+**Reprodutibilidade:** a geração com fator 0,5 é **bit a bit idêntica** ao `E086/gen5000` (diferença máxima 0), que é o pool do E094. Logo, a única diferença do pool para o do E094 é o freio.
+**Comparação (classes pelo kNN do E094; hemoglobina = fração das globinas nas contagens):**
+| arquivo | coração / sangue / ao redor / ambíguos | hemo ≥5% | sujas ≥5% fora do sangue | genes/célula | dominante p90 | menor não-zero |
+|---|---|---|---|---|---|---|
+| 1ª submissão (LB 68,93) | 46,1 / 3,6 / 27,7 / 22,6 | 35,6 | 32,0 | 3.231 | 0,142 | 0 |
+| 2ª submissão E110 γ2 (LB 65,09) | 65,0 / 15,1 / 4,2 / 15,7 | 15,5 | 0,9 | 3.009 | 0,309 | 0,1 |
+| E094 | 64,9 / 5,3 / 7,5 / 22,3 | 17,3 | 12,1 | 3.314 | 0,098 | 0,3 |
+| pool E121 (5.000, sem corte) | 51,1 / 3,7 / 27,6 / 17,6 | 5,6 | 2,0 | 3.180 | 0,078 | 0 |
+| **E121** | **82,7 / 6,3 / 6,5 / 4,5** | **7,2** | **1,0** | 3.416 | 0,100 | 0,1 |
+**Ensaio E8.5 → E9.5 → E10.5** (harness do E099: sem dissecção, sangue natural, corte 0,3 / 0,1 no sangue, sorteios 42/43/44): fator 0,5 = 52,97 / 52,14 / 52,74 (média 52,62); fator 0,25 = 52,97 / 52,21 / 52,76 (média **52,65**). Diferença +0,03: o freio 0,25 não custa nada no ensaio. Limitação já conhecida: o E8.5 de partida tem 1,6% de sangue, então o ensaio quase não exercita o freio, e a cota de dissecção é específica do E12.5 e não é medida por ele.
+**Leitura:** (1) o freio 0,25 corta a contaminação de globina fora do sangue de 12,1% (E094) para 1,0%, no nível da 2ª submissão, mas sem forçar sangue; (2) a remoção leva o sangue natural de 3,7% no pool para 6,3%; (3) o coração vai a 82,7%, o maior entre as candidatas, como consequência da cota de 11%; (4) com γ 1,5 o gene dominante p90 fica em 0,100, perto do E094 e longe do 0,309 da 2ª submissão; (5) nenhuma métrica local mede o E12.5, e não há submissões restantes.
+**Artefatos (git-ignored):** `outputs/population_transformer/E121/` (`gen5000_f0.25/`, `repro_f0.5/`, `results_draw.json`, `proxy/proxy_results.json`, `logs/`). Candidata: `outputs/population_transformer/E121/e12_5_E121_conservative_1500.h5ad`, SHA-256 `138175ecb919b7b06d43df29c8e49a2a982158ca459d7168e8a979488f27602f`; contrato T1:test válido (1.500 × 32.285, float32, finita, não negativa, ordem dos genes igual).
+**Decisão:** nenhuma; arquivo de referência para o responsável.
+
+## E122 — Score local de 1 passo (E9.5 → E10.5) da 2ª submissão e da E121 + diagnóstico de composição dos arquivos E12.5 (2026-11-17, só inferência)
+**Pergunta (responsável):** comparar, numa mesma página, a composição por grupo/tipo, os resíduos < 0,3 e os scores locais (1 passo e proxy 2) da 1ª submissão (E080), da 2ª (E110 γ2), da E121 e do arquivo de outro participante (`data/outros_participants/linear_balanced_OT2048_E12.5.h5ad`). Faltava o score de 1 passo da 2ª e da E121.
+**Código:** `src/scripts/run_e122_onestep_scores.py` (régua do E109: metade A do placar E10.5, referência E9.5, `lb_scale`; modelo seed 53; seed 42). Pool E9.5 real 16.667 (seed 1042) → 5.000 geradas → sorteios 42/43/44 de 1.500 → corte 0,3 (0,1 no sangue, kNN E094). sub2 = γ 2, gate all 0,2, globinas do sangue 0,3, âncora própria; sangue natural e reponderado (máximo 13,2%: o pool tem 4% de sangue). E121 = γ 1,5, gate all 0,25, âncora no vizinho, sorteio uniforme (sem cota de dissecção: o gabarito tem tecido ao redor). Comando: `uv run --no-sync python -m src.scripts.run_e122_onestep_scores`.
+**Controle:** sub1 1 passo = 58,62 (51,6 / 64,0 / 62,3 / 55,1), idêntico ao E109.
+**Resultados (1 passo; total ± dp de 3 sorteios; DE / direção / MMD / variograma):**
+| receita | 1 passo | proxy 2 (já medido) | LB E12.5 |
+|---|---|---|---|
+| 1ª submissão (E080) | 58,62 | 55,14 (E081) | 68,93 |
+| 2ª submissão (E110 γ2), sangue natural 3,9% | 64,68 ± 0,47 (51,9 / 66,9 / 72,7 / 65,9) | 58,59 | — |
+| 2ª submissão (E110 γ2), sangue 13,2% | 69,53 ± 0,14 (56,4 / 68,5 / 79,7 / 72,1) | 61,63 (15%) | 65,09 |
+| E121, sangue natural 3,6% | 61,68 ± 0,38 (51,8 / 65,4 / 67,8 / 60,2) | 52,65 | — |
+**Diagnóstico de composição (kNN E094; script em scratchpad, só leitura):** coração / sangue / ao redor / ambíguos e % de células com algum valor em (0; 0,3): 1ª 46,1 / 3,6 / 27,7 / 22,6, 90,7%; 2ª 65,0 / 15,1 / 4,2 / 15,7, 14,9% (corte em 0,1); E121 82,5 / 6,3 / 6,5 / 4,7, 6,3% (corte 0,1 no sangue); OT2048 44,4 / 17,5 / 21,3 / 16,8, 88,4%; E10.5 real 48,8 / 15,3 / 21,2 / 14,7, 0,7% (amostra de 2.000). OT2048 tem ~21% das células em tipos que só existem nos rótulos de E8.5/E9.5 (Endocardium 12,5%, OFT/RV-CM, Foregut etc.) e ~11% de cardiomiócitos.
+**Leitura:** (1) nos dois ensaios a ordem é 2ª > E121 > 1ª (exceto proxy 2, em que E121 < 1ª), e o LB pôs a 1ª acima da 2ª; os ensaios de E10.5 seguem sem prever o E12.5 (agora também no de 1 passo). (2) A E121 fica entre a 1ª e a 2ª no ensaio de 1 passo (+3,1 sobre a 1ª), com γ 1,5 e sem aposta de sangue.
+**Artefatos (git-ignored):** `outputs/population_transformer/E122/` (`results.json`, `run.log`). Página: https://claude.ai/artifact/7vmTUXL4aFwFJ9ZHGjBzzi
+**Decisão:** nenhuma; diagnóstico para o responsável.
+
+## E123 — Task 3: Δ_comum (efeito de experimento) vs Δ_específico (efeito do gene) (2026-11-19, só diagnóstico)
+**Pergunta:** o delta KO − WT tem um componente comum, medido nas células onde o Mesp1-Cre não age, que seja reprodutível e transfira para o mesoderma e entre KOs? Desenho e critérios declarados antes: `docs/E123_T3_COMMON_DELTA.md`.
+**Dados:** D018, D019, D023, D024, D025 (Gata4 liberado para treino pelo responsável em 2026-11-19; `DATA_POLICY` atualizado). Seed 0; PCA 30 + MiniBatchKMeans K = 32 conjunto; linhagem do cluster pelo rótulo majoritário do WT (≥ 50%).
+**Código:** `src/scripts/run_e123_t3_common_delta.py` + `tests/test_e123_t3.py` (4 testes passam), escritos por subagente Sonnet e revisados pelo agente principal sem correções. Checagem extra de réplica por cluster: `outputs/t3/E123/e123b_replicate_check.py` (mesma clusterização).
+**Comando:** `uv run --no-sync python -m src.scripts.run_e123_t3_common_delta --seed 0` (~3 min). Artefatos: `outputs/t3/E123/{results.json,summary.md,run.log}`.
+**Resultados:**
+| medida | valor | critério | leitura |
+|---|---|---|---|
+| Q1 cos(c_g1, c_g2) | **0,778** (nulo por permutação 0,113) | ≥ 0,7 | **passou**: o Δ_comum se repete entre réplicas |
+| Q2 FE de c_g nos clusters `meso_card` | **0,06** (R² −0,77) | R² ≥ 0,3 | **falhou**: o vetor comum global não explica o desvio dentro do mesoderma |
+| Q3 cos(c_g, c_mab) | **−0,04** | ≥ 0,5 genérico | **próprio da série**: Gata4 e Mab21l2 não compartilham o Δ_comum |
+| cos(Δ_total pseudobulk, c) | Gata4 **0,80**; Mab21l2 0,73 | — | no pseudobulk (80% da nota), o delta total está alinhado com o componente medido fora do mesoderma |
+| Q4 ‖d_k‖ médio | Gata4: meso_card 6,66, nao_meso 6,29 | — | o desvio dentro do estado tem a mesma ordem onde o gene não pode agir |
+| réplica por cluster: cos(d_k rep1, d_k rep2), mediana | meso_card 0,91; nao_meso 0,76; excl 0,85 | — | os desvios por cluster são reprodutíveis, mas cada cluster tem sua direção |
+Composição (Q5): `nao_meso` cai de 25,9% (WT) para 21,4%/12,7% (rep1/rep2); 42% das células WT ficam em clusters `excl` (rótulo Unknown ou sem maioria). Espacial (Q6): RMS WT 217 vs KOs 284/300.
+**Leitura:** (1) existe um efeito de experimento grande e reprodutível na série do Gata4, mas ele **depende do estado celular** (não é um vetor único por gene) e **não se repete no Mab21l2** (outra lâmina/estágio), coerente com o aviso do site de que copiar o delta do KO de treino erra a direção. (2) Como ‖d_k‖ fora do mesoderma ≈ ‖d_k‖ dentro, o efeito específico do Gata4 é, no máximo, uma fração modesta do desvio (se ortogonal, ≈ √(6,66² − 6,29²) ≈ 2,2, ~11% da energia); hipótese, não medida diretamente. (3) A transferência para a β-catenina depende de ela pertencer à mesma série (Mesp1-Cre, E8.75, 2 réplicas, como o Gata4); não verificável com os dados locais.
+**Decisão:** o Δ_comum entra na cadeia **por estado celular** (aprendido com o Gata4 pelo Transformer por grupo, ou por um modelo de "ganho por gene" dependente da expressão), e não como vetor global. O Mab21l2 não deve dominar o treino do Δ_comum. Próximo passo proposto ao responsável: E124 (modelo de efeito de experimento ajustado fora do mesoderma e testado dentro) + baselines.
+
+## E124 — Task 3: baselines por componente do Δ no quadro local do Gata4 (2026-11-19, sem rede neural)
+**Pergunta:** quanto da nota rende cada parte do Δ (composição/recorte, viés dentro do estado, efeito do gene) num cenário que imita o teste: mesma série, efeito do gene desconhecido. Desenho, critérios e emenda: `docs/E124_T3_BASELINES.md`.
+**Dados:** fonte = Gata4 rep1 (D024); gabarito = rep2 (D025); WT = D018. Clusterização sem a rep2 (PCA 30 + K-means 32, seed 0); n = 7.000; sorteios 42/43/44; métricas e pesos oficiais com âncoras publicadas do Gata4.
+**Código:** `src/scripts/run_e124_t3_baselines.py` + `tests/test_e124_t3.py` (4 testes passam), escritos por Sonnet e revisados pelo agente principal. Na revisão achei um erro do **desenho**: λ = 1 não regulariza com pesos em contagem de células. Rodei também a emenda `--lam 1300`, declarada antes da rodada completa.
+**Comandos:** `uv run --no-sync python -m src.scripts.run_e124_t3_baselines --seed 0` e `... --lam 1300 --out-dir outputs/t3/E124_lam1300`.
+**Resultados (total, média ± dp de 3 sorteios):**
+| braço | o que é | total | DES | DCS | PSS | MMD | var. (skills) |
+|---|---|---|---|---|---|---|---|
+| B0 | 7.000 células WT | 46,26 ± 4,00 | 0,36 | 0,50 | 0,54 | 0,48 | 0,50 |
+| B1 | cópia da rep1 (mesmo gene e série) | **81,09 ± 0,72** | 0,67 | 0,82 | 0,95 | 0,80 | 0,87 |
+| B3c | só composição da rep1 | **71,85 ± 0,57** | 0,64 | 0,72 | 0,86 | 0,67 | 0,69 |
+| B3w | só desvio por cluster da rep1 | 63,67 ± 0,95 | 0,54 | 0,68 | 0,83 | 0,56 | 0,36 |
+| B3 | composição + desvio da rep1 | 74,83 ± 0,22 | 0,65 | 0,81 | 0,91 | 0,73 | 0,47 |
+| B2 (λ 1300) | cenário β-catenina: nada do Gata4 dentro do mesoderma, exceto a massa total | 67,54 ± 0,11 | 0,58 | 0,66 | 0,88 | 0,65 | 0,48 |
+| B2c | B2 com vetor comum global | 66,44 ± 0,28 | 0,54 | 0,68 | 0,87 | 0,65 | 0,46 |
+| B2x (λ 1300) | B2 com ganho ajustado também nos clusters `excl` | **69,66 ± 0,38** | 0,60 | 0,72 | 0,89 | 0,66 | 0,46 |
+Com λ = 1 (desenho original): B2 67,24, B2x 69,53. FE do modelo de ganho no `meso_card`: λ 1 → −0,99; **λ 1300 → 0,35** (vetor global c: 0,26).
+**Critérios:**
+- **Sanidade B0 ∈ [48, 52]: falhou** (46,26 ± 4). Causa: 7.000 células sorteadas do WT não são idênticas ao WT completo. O ruído de amostragem gera um "delta" aleatório que o placar pune (DES −0,71); o piso oficial com o WT inteiro é 49,95 (E120). Isso não afeta a comparação entre braços, mas **alerta para a produção**: ruído de amostragem no pseudobulk custa pontos.
+- B2 ≥ B0 + 10: **passou** (também contra o piso oficial 49,95).
+- B2 ≥ B1 − 15 (66,09): **passou** (67,54; B2x 69,66).
+- Modelo de ganho ajuda (B2 > B2c e FE > 0,06): **passou** com λ 1300 (escolhido pelo FE, conforme a emenda).
+**Leitura:** (1) a **composição** (quais tipos celulares e em que proporção) é a parte que mais rende: sozinha dá 71,9. O desvio dentro do estado, somado a células reais, piora o variograma (skill 0,36–0,48), embora ajude a direção. (2) Sem usar nada do Gata4 dentro do mesoderma, chega-se a ~70 (B2x); o efeito específico do Gata4 vale, no máximo, ~11 pontos (B1 − B2x). (3) Somar o desvio médio do cluster a cada célula desloca toda a nuvem e estraga a estrutura de correlação entre genes (variograma). Uma versão com ganho γ < 1 ou com sorteio de células reais da fonte deve ser testada.
+**Decisão:** B2x (λ 1300) é o baseline do cenário "mesma série" que o Transformer (E125) tem de superar. O B3c mostra que a cabeça de **composição** do Transformer é a mais importante.
+
+## E125 — Task 3: cadeia da Task 1 (PCA + K-means + Transformer condicionado + decodificador por células reais + máscara) no quadro local do Gata4 (2026-11-19)
+**Pergunta:** a cadeia da Task 1 adaptada para WT → KO supera as regras do E124 (cenário β-catenina B2x = 69,66)? Desenho e critérios: `docs/E125_T3_TRANSFORMER.md`.
+**Desenho:**
+- StandardScaler + PCA 30 + K-means 32, ajustados sem a rep2.
+- `ConditionedGroupTransitionTransformer` (nova classe em `nonlinear_pca.py`; embedding de condição somado aos tokens; arquitetura small, AdamW lr 1e-3, dropout 0,05, 250 épocas, paciência 25).
+- Pares de bags de 2.048 células: WT875 → rep1 (condição 1), WT95 → Mab21l2 (condição 2), identidades (condição 0).
+- Decodificador: células reais do WT + γ·Δgene por grupo; grupos só do KO vêm da rep1.
+- T_mask: nos grupos do mesoderma, proporção relativa do WT e desvio do modelo de ganho do E124 (λ 1300).
+- γ* escolhido pela perda latente na validação interna (WT875 → rep1). Model seeds 53/54/55; sorteio 42; n = 7.000.
+**Código:** `src/scripts/run_e125_t3_transformer.py`, `tests/test_e125_t3.py` (12 testes T3 passam), escritos por Sonnet e revisados pelo agente principal sem correções.
+**Comando:** `uv run --no-sync python -m src.scripts.run_e125_t3_transformer --seed 0` (473 s).
+**Resultados (média ± dp em 3 model seeds; gabarito = rep2):**
+| braço | total | DES | DCS | PSS | MMD | var. (skills) |
+|---|---|---|---|---|---|---|
+| T_comp | 72,27 ± 2,29 | 0,65 | 0,73 | 0,85 | 0,66 | 0,68 |
+| T_full γ 0,25 / 0,5 / 1 | 73,78 / 75,04 / **76,47 ± 2,11** | 0,70 | 0,81 | 0,89 | 0,71 | 0,52 |
+| **T_mask (cenário β-catenina)** | **75,12 ± 0,91** | 0,68 | 0,81 | 0,89 | 0,67 | 0,51 |
+| T_comp_noMab | 71,63 ± 1,48 | 0,66 | 0,72 | 0,84 | 0,64 | 0,68 |
+| T_mask_noMab | 74,50 ± 0,59 | 0,68 | 0,80 | 0,88 | 0,67 | 0,51 |
+Por seed: γ* = 1,0 em todos os modelos (borda da grade); melhor época = 249 de 250 em todos (**não convergiu**). Composição prevista do `meso_card`: 0,250 (WT 0,325; rep1 0,218; rep2 0,265, só diagnóstico).
+**Critérios:**
+- T_mask ≥ 70,66: **atendido** (75,12; +5,5 sobre B2x e acima até de B3 = 74,83).
+- T_comp ≥ 70,85: **atendido** (72,27).
+- Mab ajuda: **não** (+0,62 < 1 dp).
+- Estabilidade dp ≤ 1,5: **não** para T_comp (2,29); T_mask atende (0,91).
+**Leitura:**
+1. A cadeia supera as regras por margem clara no cenário β-catenina. A máscara reduz a variância entre seeds (0,9 contra 2,1–2,3).
+2. Parte do ganho sobre B2x pode vir de o modelo **encolher a composição em direção ao WT**: p̂ meso_card 0,250 fica entre rep1 e WT e, por acaso, mais perto da rep2. Com o treino ainda não convergido, esse encolhimento pode ser em parte sub-ajuste, não generalização.
+3. γ* = 1 na borda e época 249/250 pedem estender a grade e as épocas, com escolha pela validação interna e não pela rep2.
+4. O Mab21l2 não ajuda de forma significativa; manter com peso baixo ou retirar.
+5. T_full γ 1 (76,47) usa o efeito do próprio Gata4 no mesoderma e não se aplica à β-catenina.
+**Decisão:** T_mask é a base da candidata "mesma série". Próximo (a aprovar): convergência (épocas por validação), grade γ ∈ {1; 1,25; 1,5} pela validação interna, ensemble das 3 seeds, controle do ruído de amostragem e a candidata "série desconhecida" com prior de literatura.
+
+## E126 — Task 3: ajuste por validação interna e arquivos candidatos A ("mesma série") e B ("série desconhecida") (2026-11-19, nada submetido)
+**Desenho:** `docs/E126_T3_TUNING_PRODUCTION.md` (com resultado da Parte 1 e emenda). Prior de literatura: `docs/E126_bcatenin_prior.json` (12 genes do painel, citações; central: Klaus et al. 2007 PNAS, doi:10.1073/pnas.0703113104, mesmo Cre/alelo/estágio). Painel oficial T3 baixado (D026; idêntico à ordem dos dados).
+**Código:** `src/scripts/run_e126_t3_production.py` (`val`/`prod`, `--recipe {e126,e125}`) + `tests/test_e126_t3.py`; parâmetros opcionais `patience`/`gammas` em `run_e125_t3_transformer.py` (padrão inalterado). Escrito por Sonnet, revisado pelo agente principal. 18 testes T3 passam.
+**Comandos:** `... val --seed 0`; `... val --seed 0 --recipe e125`; `... prod --seed 0 --recipe e125 --gamma 1.0 --prior docs/E126_bcatenin_prior.json`.
+**Validação (gabarito rep2; n 7.400; ensemble das seeds 53/54/55):**
+| receita | T_mask_ens | com reposição | seeds 53/54/55 | T_cmask_ens (composição de B) | γ* | melhor época |
+|---|---|---|---|---|---|---|
+| e126 (sem Mab, até 1.000 épocas, grade γ 1–1,5) | 72,19 (**falhou** ≥ 74,12) | 70,37 | 71,91 / 71,30 / 72,02 | 65,13 | 1,0 | 985–999 |
+| **e125** (com Mab, 250 épocas) + ensemble + sem reposição | **75,54 (passou)** | 75,75 | 76,81 / 73,90 / 76,11 | 68,68 | 1,0 | 249 |
+**Leitura:**
+1. Treinar até convergir piora: o modelo copia a composição da rep1 e perde o encolhimento em direção ao WT. O ponto bom de 250 épocas é empírico; não há garantia de que transfira.
+2. O ganho do sorteio sem reposição (+1,8 na receita e126) **não se repete** na e125 (−0,2). Fica neutro.
+3. O ensemble fica perto da média das seeds (75,54 contra 75,61), com menos risco que uma seed isolada. A seed 53 é a melhor individual (76,81), mas não foi escolhida, pois isso seria escolher pela rep2.
+**Produção (receita e125, treino com rep1 + rep2, γ 1, n 7.400):**
+| arquivo | receita | SHA-256 |
+|---|---|---|
+| `outputs/t3/E126/prod_e125/t3_bcatenin_A.h5ad` | ensemble + máscara + desvio γ 1 fora do mesoderma + ganho no mesoderma | `940f61c6…3e07a` |
+| `outputs/t3/E126/prod_e125/t3_bcatenin_B.h5ad` | composição com máscara + multiplicadores de literatura no mesoderma, sem desvio de viés | `16ce0d1c…14b614` |
+**Verificação independente:** 7.400 × 500, genes = painel oficial na ordem, `float32` finito ≥ 0, `spatial_3D` `float32` (7.400, 3) finito, `obs_names` únicos; `veckit.score(T3)` carrega os dois.
+**Problemas encontrados (abertos):**
+- (a) A **não está em CP10k**: a mediana de `sum(expm1(X))` é 7.871, contra 10.000 nos dados reais (o desvio somado em log + corte em 0 quebra a normalização). A validação usou a mesma construção, então os 75,54 já incluem esse efeito, mas o site exige `.X` log-normalizado. Proposta: testar na validação a variante renormalizada antes de decidir.
+- (b) Em B, o efeito do prior é **pequeno demais** no pseudobulk e foi engolido pela composição: Isl1 +0,019 e Bmp4 +0,074 em relação ao WT, contra o esperado (DOWN). O prior só age nas células `meso_card`/`meso_outro`; muitas células do mesoderma faríngeo/SHF estão em clusters `excl` (49% das células). Proposta: aplicar também em `excl` e revisar os fatores.
+**Decisão:** A é candidata validada (sujeita a (a)); B precisa de revisão (b) antes de ser submissível. Nada submetido.
+
+### E126 — emenda 2: CP10k da A e prior da B (2026-11-19)
+**Comandos:** `... val --seed 0 --recipe e125 --tag renorm`; `... prod --seed 0 --recipe e125 --gamma 1.0 --renorm-a --renorm-b --prior-lineages meso_card,meso_outro,excl --prior docs/E126_bcatenin_prior.json --tag v2` (prior revisado: Isl1/Bmp4 fold 0,25).
+**A renormalizada (validação, gabarito rep2):** T_mask_ens 75,54 (cp10k mediana 7.899) contra T_mask_ens_renorm **72,36** (10.000). Critério (≥ 75,04): **não atendido** → A fica **sem renormalizar** (`outputs/t3/E126/prod_e125/t3_bcatenin_A.h5ad`, SHA `940f61c6…3e07a`). O formato desse arquivo foi aprovado na checagem do site. Leitura: a queda de biblioteca gerada pelo desvio em log faz parte do que a validação premiou. Risco: a especificação pede `.X` log-normalizado e não diz "soma 10.000", e o validador aceitou.
+**B v2** (`outputs/t3/E126/prod_e125_v2/t3_bcatenin_B.h5ad`, SHA `3feb65f566ad67e725c88a85edd4305f3114147b070384e09044de1ccd97bd12`, CP10k exato).
+- Sanidade obrigatória: Isl1 −0,053 e Bmp4 −0,149 no pseudobulk em relação ao WT → **passou** (antes: +0,019 / +0,074).
+- Ainda discordam do prior (todos inferidos, fold 0,75): Wnt2, Msx2, Pitx2, Tbx3, Dkk1. Concordam: Bmp2, Hand1, Hey2, Tbx2, Tgfb2.
+- A parte de composição de B rende 68,68 no cenário "mesma série" (T_cmask_ens); a parte de genes não é validável.
+**Candidatas finais (a decidir pelo responsável):** A = `prod_e125/t3_bcatenin_A.h5ad` (mesma série; validada 75,54); B = `prod_e125_v2/t3_bcatenin_B.h5ad` (série desconhecida; composição + prior). Os arquivos `prod_e125/t3_bcatenin_B.h5ad` (prior fraco) e `prod_e125_v2/t3_bcatenin_A.h5ad` (A renormalizada) ficam descartados.
+
+### E126 — resultado oficial da candidata A (2026-11-19, informado pelo responsável)
+`T3:bcatenin`, arquivo `outputs/t3/E126/prod_e125/t3_bcatenin_A.h5ad` (SHA `940f61c6…3e07a`): **total 52,56**. Skills: de_score 54,1; de_direction 60,2; severity_slope 50,0 (piso); mmd_u **37,7 (abaixo do piso)**; variograma 53,1. Resta 1 submissão.
+**Leitura:**
+1. A validação local (75,54) superestimou muito. Ela usava a réplica 2 do **mesmo gene**; para a β-catenina, a aposta "mesma série" rendeu só +2,6 sobre o piso.
+2. A direção é positiva (60), mas fraca. O tamanho da mudança fica no piso (inclinação sem relação ou invertida).
+3. A distribuição fica mais longe da verdade que o próprio WT (MMD 37,7). Ou seja, o deslocamento/composição herdado do Gata4 afasta a nuvem da β-catenina.
+**Diagnóstico local A × B (sem gabarito):** cos(Δ_A, Δ_B) 0,84 (Spearman 0,79); cos com o Δ do Gata4: A 0,79 e B 0,56; ‖Δ‖ A 4,11, B 2,85, Gata4 5,77; MMD até o WT: A 0,0174, B 0,0064 (WT subamostrado: −0,0002). B fica bem mais perto do WT e menos parecida com o Gata4, mantendo boa parte da direção de A.
+
+### E126 — resultado oficial da candidata B (2026-11-19, informado pelo responsável)
+`T3:bcatenin`, arquivo `outputs/t3/E126/prod_e125_v2/t3_bcatenin_B.h5ad` (SHA `3feb65f5…bd12`): **total 54,02**. Skills: de_score 55,6; de_direction 60,8; severity_slope 50,0 (piso); mmd_u 48,7; variograma 47,5.
+**Comparação A → B:** +1,46 no total. MMD 37,7 → 48,7 (+11,0, ≈ +1,3 no total), como previsto pela distância menor até o WT. Direção e DES ficam iguais ou um pouco melhores (60,2 → 60,8; 54,1 → 55,6). O variograma cai (53,1 → 47,5). A severidade fica no piso nas duas.
+**Resultado final da Task 3 (melhor de 2):** **54,02** (B). Submissões da Task 3 esgotadas.
+**Lições:**
+1. Validar com a outra réplica do mesmo gene mede "mesma série + mesmo gene" e superestimou a A em ~23 pontos. Para um gene novo, o único teste honesto seria outro gene da mesma série, que não existia.
+2. O componente específico da série do Gata4 não transfere para a β-catenina. A parte que transferiu (direção ≈ 60) é comum a A e B: composição/recorte e máscara.
+3. A severidade ficou no piso nas duas: o tamanho da mudança por gene não acompanha o real nos genes DE da verdade.
+
+## E127 — Candidatas E12.5 pontuadas contra a 1ª submissão como gabarito (2026-11-24, só inferência)
+**Pedido do responsável:** usar o arquivo da 1ª submissão (E080, LB 68,93) como pseudo-gabarito e pontuar E094, E110 γ2 (2ª submissão, LB 65,09) e E121.
+**Desenho:** verdade = as 1.500 células de `E080/prod_g1_g1_p15_none/e12_5_rollout_small_zero_0_1500.h5ad` (sem split_half); referência do DE = E10.5 real, subamostra 10% seed 0 (2.498 células); métricas oficiais do veckit (de_score, de_direction, mmd_unbiased seed 0, variogram seed 0). As âncoras do T1:test não são conhecidas, então a escala 0–100 usa as do T1:val e é **só aproximada** (copy_last dá 62,8 aqui, não 50). Sanidade: a própria 1ª submissão (teto) e copy_last (1.500 células E10.5, seed 0).
+**Código/comando:** `src/scripts/run_e127_pseudo_truth.py`; `uv run --no-sync python -m src.scripts.run_e127_pseudo_truth` (~2 min). Resultados: `outputs/population_transformer/E127/results.json`.
+
+| braço | de_score | de_direction | mmd_u ↓ | variograma ↓ | total (escala val) |
+|---|---|---|---|---|---|
+| 1ª sub vs ela mesma (teto) | 0,992 | 1,000 | −0,0008 | 0 | 100,0 |
+| copy_last E10.5 | −0,260 | 0,018 | 0,0340 | 0,00086 | 62,83 |
+| **E094** | **0,717** | **0,579** | **0,0200** | 0,00124 | **82,87** |
+| E121 | 0,638 | 0,508 | 0,0320 | 0,00166 | 76,11 |
+| E110 γ2 (2ª sub) | 0,630 | 0,447 | 0,0441 | 0,00378 | 68,93 |
+
+**Leitura:** (1) a ordem é E094 > E121 > E110 γ2 em todas as 4 métricas; (2) E110 γ2 é a mais distante da 1ª submissão e tem MMD e variograma piores que copy_last, coerente com o LB real (a 2ª ficou −3,84 abaixo da 1ª, sobretudo no variograma); (3) a pseudo-verdade é uma previsão, não o E12.5 real: isto mede **semelhança com a 1ª submissão**, não qualidade. Só sugere que, se a 1ª acertou por estar perto do real, E094 seria a mais próxima dela.
+**Decisão:** nenhuma; Task 1 sem submissões restantes. Diagnóstico post-mortem.
+**Resultado oficial da E094 (2026-11-24, informado pelo responsável):** submetida pela conta do professor do responsável (com permissão dele), não pela conta da equipe. **LB T1:test 70,66** (DE 64,9 / direção 74,2 / MMD 74,7 / variograma 67,3; posição 253/368 naquele quadro), contra 68,93 da 1ª submissão: +1,73. Contribuições (peso × Δ): DE −0,23, direção +0,18, MMD **+2,01**, variograma −0,24. O ganho vem quase todo do MMD, a métrica mais sensível à composição. A E094 difere da 1ª sobretudo pela dissecção (ao redor 27,7% → 7,5%), o que apoia a hipótese do protocolo do E12.5 (só coração) quando ela vem sem os exageros da E110 (γ2, variograma 55,4). A ordem do E127 (E094 > E110 γ2) se confirmou no LB.
+
+## E128 — Pseudo-gabarito E12.5 ajustado às notas do LB (2026-11-24, só diagnóstico post-mortem)
+**Pedido do responsável:** montar um E12.5 "provável" cujo placar reproduza as notas reais do LB T1:test, para pontuar outras submissões sem gabarito.
+**Fatos estruturais usados:** o gabarito do T1:test deve ter 638 células (no índice oficial `min_cells = min(1000, truth_cells)`; T1:test pede 638), então o modelo usa N = 1.276 (subamostra 10%) com `split_half(1276, 0)`: verdade = metade A, teto = metade B; piso = copy_last = a própria referência E10.5 subamostrada (2.498 células), receita que reproduz as 6 âncoras do T1:val. Logo o placar é função só do gabarito, sem parâmetro livre.
+**Alvos (skill LB, DE/dir/MMD/vario):** E080 65,8/73,5/68,0/68,5 (68,93); E110 γ2 61,9/71,2/69,1/55,4 (65,09); E094 64,9/74,2/74,7/67,3 (70,66); daniel (participante daniel0, D027) 67,3/68,0/69,9/64,6 (67,72, informado pelo responsável). bahia (Foo_fighters_04) sem nota: número cego. API pública `api.virtualembryo.ai/challenge/leaderboard?task=T1` só devolve o top 200 da trilha human (corte 69,12); cópias em `outputs/population_transformer/E128/lb_T1_test_*_2026-11-24.json`.
+**Código:** `src/approaches/pseudo_truth/fast_score.py` (placar com cache, bit-idêntico ao veckit; MWU **não** é inerte: no T1:val tira 1 gene e muda o teto de DE 0,8507 → 0,8464, por isso a reavaliação final usa `exact_de=True`), `fit.py` (sep-CMA-ES em numpy, mapa pesos → células com números aleatórios comuns), `src/scripts/run_e128_verify_fast_score.py`, `run_e128_pseudo_truth_fit.py` (reservatório 65.325 células, piloto), `run_e128_source_fit.py`, `run_e128_real_fit.py`; testes `tests/test_e128_{fast_score,fit,real_fit}.py` (10 passam). Código por Sonnet, revisado pelo agente principal. Commit base `e2b93b9` + árvore não versionada. Seed 0 em tudo.
+**Etapas e resultados (total previsto vs real):**
+1. *Piloto por cluster (K=64, células reais + previsões, início no perfil E10.5, 300 aval.):* perda 1.852, todas as 12 notas 3–19 abaixo do alvo. NEGATIVO.
+2. *Pesos por fonte (8 fontes, previsões permitidas no gabarito, 200 aval.):* perda 250 com 3 alvos; leave-one-out E080 −8,4, E094 −1,1, E110 +8,6. Cego daniel (antes de saber a nota; meu palpite registrado era "a nota é do bahia", errado): ~49–50 vs real 67,72. Causa: arquivos com células no gabarito ganham nota inflada (bahia 85–90). NEGATIVO.
+3. *Só células reais E8.5/E9.5/E10.5 (regra do responsável), composição K=48 + deslocamento por gene δ = Σ a_j·(pb(arquivo j) − pb(ref)) aplicado como c·exp(δ) e renormalização CP10k (zeros preservados); base = arquivos-alvo; 500 aval.; 5 buscas:*
+
+| busca | perda | E080 | E110 | E094 | daniel | bahia (cego) |
+|---|---|---|---|---|---|---|
+| real | — | 68,93 | 65,09 | 70,66 | 67,72 | ? |
+| 4 alvos | 332 | 63,33 | 62,94 | 70,68 | 64,32 | 49,87 |
+| sem E080 | 145 | **61,75** (−7,2) | 63,66 | 69,80 | 65,96 | 52,09 |
+| sem E110 | 270 | 64,15 | **63,92** (−1,2) | 69,66 | 65,05 | 52,85 |
+| sem E094 | 292 | 64,60 | 62,85 | **71,28** (+0,6) | 65,02 | 50,22 |
+| sem daniel | 206 | 66,02 | 66,80 | 70,83 | **48,94** (−18,8) | 51,31 |
+
+Gabaritos: ~80% E10.5, ~16% E9.5, ~5% E8.5. Coeficientes a: E080 1,5–2,5, E094 1,0–2,5, daniel ~2, E110 ≈ −0,5 a 0,3.
+**Leitura:** (1) critério declarado (leave-one-out < ~2 pontos) **não atendido**: passa para E094 e E110, falha para E080 (−7,2) e daniel (−18,8). (2) A E080 fica sempre subestimada (DE ~58 vs 65,8; MMD ~59 vs 68). (3) O daniel só pontua quando a própria direção de mudança está na base: o E12.5 real tem um componente de mudança que as nossas 3 submissões não cobrem e o daniel cobre. (4) Com os 4 alvos a ordem E094 > daniel > E080 ≈ E110 sai quase certa; o bahia fica perto de 50 em todas as buscas (palpite, não validado).
+**Artefatos (git-ignored):** `outputs/population_transformer/E128/{pool,pilot,source_fit_*,real_fit_*,logs}/`, `verify_fast_score.json`.
+**Decisão:** nenhuma submissão possível; ferramenta não validada para pontuar arquivos fora do ajuste. Próximo passo possível, a decidir pelo responsável: deslocamento com base independente dos arquivos (ex.: tendência real E8.5→E9.5→E10.5 + componentes por grupo), para que a validação leave-one-out seja honesta também para direções novas.
+**Diagnóstico E128 (direções, scratch `diag_dir.py`/`diag_genes.py`):** correlação parcial de postos (controle pb(ref), como `de_direction`) entre os deltas pb(arquivo) − pb(ref): E080/E110/E094 entre si 0,45–0,62; com daniel só 0,10–0,21; com bahia 0,26–0,31. Pelas notas (piso 0, skill hiperbólico), a correlação da verdade com cada arquivo é ≈ teto × (2 − 1/skill): E094 0,65·c, E080 0,64·c, E110 0,60·c, daniel 0,53·c (c = teto split-half, ~0,8). Logo a mudança real tem uma componente grande que só o daniel cobre. Genes dessa componente (daniel − média das nossas): **caem** hemoglobinas embrionárias (Hbb-y −2,4, Hba-x −2,3, Hba-a1, Hbb-bh1), proliferação/cromatina (Ccnd2, Hmgb1, H3f3b, Dek, Ptma, Top2a), Vcan, Camk1d, Fbn2, Sox4, Nfia; **sobem** Meg3/Rian/Airn, Nrxn3, Apoe, Slc1a3, Mdk, alguns Rpl/Rps. Leitura em termos de dados: o daniel prevê um tecido mais maduro (menos divisão, sem sangue primitivo), enquanto as nossas inflavam globinas e Ccnd2. Genes/célula (mediana): E080 3.231, E094 3.313, daniel 2.664, bahia 2.620; E8.5 4.150, E9.5 4.217, E10.5 3.068.
+**Nota do bahia (Foo_fighters_04), informada pelo responsável em 2026-11-24:** LB T1:test DE 65,2 / direção 73,4 / MMD 59,5 / variograma 57,5 → total **64,00**. Teste cego das buscas E128c (base = direções dos arquivos): 49,9–52,9 nas 5 buscas → erro −11 a −14 (direção prevista 56–59 vs 73,4). As buscas E128d (base real, em andamento) não usam o bahia: servem como teste cego honesto.
+**E128d (base independente dos arquivos; 2026-11-24/25):** δ = Σ a_b·base_b com base = t1 = pb(E10.5) − pb(E9.5), t2 = pb(E9.5) − pb(E8.5) e 30 componentes TruncatedSVD de 20 mil células reais (seed 0), cada vetor com p99,9|v| = 1; + corte τ de valores baixos (τ = 0,8·sigmoid(u)) com renormalização CP10k; composição K=48; 800 aval., seed 0; alvos E080/E110/E094/daniel; bahia cego. Script `run_e128_real_fit.py --basis real --tau`; driver `src/scripts/e128_driver.sh`.
+
+| busca | perda | E080 | E110 | E094 | daniel | bahia (cego, real 64,00) |
+|---|---|---|---|---|---|---|
+| 4 alvos | 760 | 59,13 | 65,33 | 66,72 | 59,95 | 56,60 |
+| sem E080 | 329 | **57,73** (−11,2) | 64,74 | 65,47 | 62,29 | 57,32 |
+| sem E110 | 647 | 59,51 | **63,31** (−1,8) | 66,48 | 60,93 | 54,92 |
+| sem E094 | 628 | 58,49 | 64,39 | **66,50** (−4,2) | 62,91 | 56,85 |
+| sem daniel | 200 | 65,22 | 64,42 | 69,20 | **50,80** (−16,9) | 56,06 |
+
+Leitura: encaixe pior que o E128c (perda 760 vs 332) e todos os arquivos subestimados; o bahia cego melhora (erro −7 a −9 vs −11 a −14 no E128c), mas o critério leave-one-out segue falhando (E080, daniel). Gabaritos com ~1.500 genes DE (n_up+n_dn; T1:val real tinha 432) e tetos altos (DE 0,94, MMD 0,0028): deslocamento grande demais deixa o teto "fácil" e empurra todos para baixo. NEGATIVO. Em seguida: E128e (δ por 5 grupos de clusters, bahia como 5º alvo, warm do E128d, σ0 0,2, 1.200 aval.) e E128f (substituto de pseudobulk para DE/direção, MAE 0,32 de skill vs placar completo em 30 pontos; cadeia A substituto 8.000 aval. → B completo 400 aval., 2 rodadas). Teste de capacidade `f_cap`: só etapa A, 20.000 aval., 5 alvos, sem regularização.
+**E128 `f_cap` (teste de capacidade da base real, 2026-11-25):** `run_e128f_chain --alvos E080,E110,E094,daniel,bahia --warm real_fit_d_all --tag f_cap --rounds 1 --budget-a 20000 --budget-b 1 --n-per-cluster 32 --lam 0 --seed 0` (δ comum + δ por 5 grupos, τ, K=48). Etapa A (só substituto DE/direção, 20 mil aval., 1,7 h): perda DE+direção 1.137 → **282** e para aí. No placar completo exato, perda 764: E080 60,45 (DE 58,3/65,8; dir 70,4/73,5; MMD 56,6/68,0; vario 56,4/68,5), E110 66,21, E094 68,91, bahia 59,63 (DE 58,3/65,2; dir 65,6/73,4), daniel 61,48 (DE 58,6/67,3; dir 64,8/68,0). 1.439 genes DE no gabarito; tetos DE 0,93, direção 0,71. **Leitura:** nem otimizando só DE e direção a base (t1, t2, 30 SVD, 5 grupos × 8) chega nas notas de DE de E080/bahia/daniel (presas em ~58). Falta de capacidade, não de orçamento. E128f (mesma base) cancelado (driver_f morto por PID).
+**E128g-analítico (scratch `g_dir.py`, `g_dir2.py`; só vetores, sem células):** pergunta: existe *algum* vetor dt = pb(verdade) − pb(ref) que dê DE e direção dos 5 arquivos? dt = Q(posto(s)), s = Σ a_i·p_i + β·w0 (p_i = posto residualizado de dp_i; w0 = tendência E10.5−E9.5; Q = quantis da tendência real com escalas separadas para up/down), mínimos quadrados nos 10 alvos, tetos (direção, DE) fixados à mão. Resultado: com tetos (0,70; 0,80) a perda cai a 3,5, mas exige ~9.000 genes DE (escala 1.200× a tendência de 1 dia); tetos altos (0,85; 0,93) dão perda 49–95. Isso é incoerente, porque um gabarito com 9.000 genes DE teria teto split-half próximo de 1, não 0,70. Leave-one-out nesse espaço (melhor caso): E110 −0,8/−0,5 (DE/dir), E094 −2,2/−1,4, bahia −1,7/−2,3; **E080 −10/−17 e daniel −17/−14 em todas as variantes**. **Leitura:** a direção da E080 e a do daniel têm componentes próprias que não se preveem a partir das outras 4. Logo o critério "leave-one-out < 2 pontos para todos" é inatingível por identificabilidade, qualquer que seja a forma de montar as células. NEGATIVO informativo.
+**Composição por tipo celular (rótulos oficiais; arquivos por kNN-15 no PCA-50 do reservatório; `pool/celltype.npy`):** os gabaritos ajustados já são cardíacos (f_cap: ~45% CM, ~30% endocárdio/VIC, sangue 2,7%), com 30–35% de células E8.5/E9.5. Previsões: E094 tem menos tecido não cardíaco (ectoderme 2,1%, PHM 4,9%) e o melhor MMD (74,7); bahia tem PHM 17,7% e o pior (59,5); sangue alto não é decisivo (E110 14,5% → 69,1; daniel 17,2% → 69,9).
+**E128e lote 1 (δ por 5 grupos de clusters, base real, τ, bahia como 5º alvo, warm E128d, σ0 0,2, 1.200 aval., seed 0; `e128_driver_e.sh`):**
+
+| busca | perda exata | E080 (68,93) | E110 (65,09) | E094 (70,66) | daniel (67,72) | bahia (64,00) |
+|---|---|---|---|---|---|---|
+| 5 alvos | 642 | 60,60 | 65,76 | 69,57 | 62,74 | 60,08 |
+| sem E080 | 313 | **57,39** (−11,5) | 65,58 | 67,56 | 64,04 | 60,08 |
+| sem E110 | 538 | 63,09 | **68,26** (+3,2) | 72,59 | 63,26 | 59,49 |
+
+Leitura: pouco melhor que o E128d (642 vs 760 no encaixe), mas o leave-one-out continua falhando (E080 −11,5; E110 +3,2). A ordem com 5 alvos (E094 > E110 > daniel > E080 > bahia) erra a posição da E080 (real: E094 > E080 > daniel > E110 > bahia). Lote 2: sem E094 (perda 596) → E094 **69,42** (−1,2); sem daniel (210) → daniel **49,65** (−18,1); sem bahia (363) → bahia **53,27** (−10,7). Resumo do leave-one-out do E128e: E094 −1,2, E110 +3,2, E080 −11,5, bahia −10,7, daniel −18,1. NEGATIVO.
+**Conclusão E128 (2026-11-25):** em 6 famílias de pseudo-gabarito, nenhuma reproduz as 5 notas com leave-one-out < 2 pontos: só pesos por fonte, clusters, base = arquivos, base real, base real + grupos, e o teste analítico só de vetores. O teste analítico mostra que a falha vem da identificabilidade e não da busca: E080 e daniel têm componentes de direção próprias, que as outras submissões não preveem. Dá para usar a ferramenta só como indicação *relativa* para arquivos parecidos com E094/E110, cujo erro leave-one-out fica em 1–4 pontos, sempre reportando o intervalo entre gabaritos ajustados. Não dá para usá-la como nota absoluta nem para arquivos de outra "família" de método.
+
+## E129 — Evolution Strategies (ES) na previsão do E10.5: fase 0, custo de uma avaliação (2026-11-26, só inferência)
+
+**Motivação:** pedido do responsável após ler "Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning". O ES ajusta pesos usando como recompensa a nota não diferenciável (DE, direção, MMD, variograma), em vez da perda de treino. Desenho aprovado: ajuste fino do checkpoint seed 53 em dois braços, A = 1 passo E9.5→E10.5 e B = rollout de 2 passos E8.5→E9.5→E10.5; recompensa em folds do hold-out (E072), LB só para relatório. Fase 0 (aprovada): medir custo antes de qualquer perturbação.
+
+**Desenho:** `src/scripts/run_e129_es_cost.py`. Pipeline do E076 (`build_original_pipeline`, checkpoint `E069/train/ae_p48_h256_e200_s53`, seed 42, CUDA). A: pool E9.5 de 5.000 → 1.500, γ3. B: pool E8.5 de 16.667 → 5.000 → 1.500, γ 2/2. Placar rápido do E128 (`fast_score.TruthCtx`, `exact_de=True`) montado uma vez por gabarito, com âncoras oficiais: LB T1:val (1.249 células) e fold 0 do hold-out do E072 (3.000). Seeds de geração 42 (duas vezes), 43, 44.
+
+**Resultados:** sanidade: A = **64,94** e B = **59,25** no LB, idênticos ao E072/E076, então o placar em memória reproduz o `score_e105_local`. Determinismo: mesma seed gera a mesma matriz e a mesma nota nos dois braços.
+
+| | geração | nota (1 gabarito) | avaliação | LB s42/s43/s44 | hold-out f0 s42/s43/s44 | dp de sorteio (LB / f0) |
+|---|---|---|---|---|---|---|
+| A 1 passo γ3 | ~2,0 s | ~1,0 s | **~3,4 s** | 64,94 / 64,67 / 64,86 | 62,82 / 62,71 / 63,00 | 0,14 / 0,14 |
+| B 2 passos γ2/2 | ~8,5 s | ~0,9 s | **~9,4 s** | 59,25 / 59,20 / 60,55 | 58,60 / 58,43 / 59,81 | 0,76 / 0,75 |
+
+Montagem única: pipeline 11 s, pools 7 s, gabaritos 22 s. O forward do Transformer leva 1,1 ms: o custo está na decodificação e geração em genes (CPU numpy), não no modelo. Parâmetros perturbáveis: Transformer 81.633; decoder ridge 49 × 32.285 = 1.581.965.
+
+**Leitura:** (1) Com N = 30 por iteração: A ≈ 1,7 min/iteração e B ≈ 4,7 min/iteração (serial); 100 iterações ≈ 3 h (A) e ≈ 8 h (B). (2) O ruído de sorteio em B (dp 0,76) é 5× o de A e tem a ordem do ganho esperado; números aleatórios comuns (mesma seed de geração em toda a população da iteração) são obrigatórios e a avaliação final precisa de várias seeds. (3) O hold-out f0 acompanha o LB (A ≈ −2,1; B ≈ −0,7) e na mesma ordem entre seeds.
+
+**Artefatos (git-ignored):** `outputs/population_transformer/E129/cost/{config.json,report.json,run.log}`. Comando: `systemd-run --user --scope -q -p MemoryMax=20G uv run --no-sync python -m src.scripts.run_e129_es_cost --output-dir outputs/population_transformer/E129/cost`.
+
+**Decisão:** fase 1 aprovada pelo responsável (2026-11-26).
+
+### E129 fase 1a — piloto de σ no braço A (2026-11-26)
+
+**Código:** `src/scripts/run_e129_es.py` (novo). θ = θ0 + s ⊙ u, s = RMS de cada tensor do Transformer (piso 1e-3); só o Transformer é perturbado (81.633 parâmetros; encoder, decoder ridge e K-means fixos). Iteração: 15 pares antitéticos (N = 30), mesma seed de geração para toda a população (1000 + t), recompensa = média das notas nos folds 1 e 2 do hold-out do E072, postos centrados reescalados para dp 1, u ← u + α·(1/N)Σ zᵢεᵢ com α = σ/2 (regra de Qiu et al. 2025). Seed do ruído 7. Relatório: fold 0 e LB com seed 42 (não usados na seleção). Avaliação final: seeds 42/43/44. σ ∈ {0,003; 0,01; 0,03}, 15 iterações cada, partindo sempre do checkpoint original. ~103 s/iteração.
+
+**Comando:** `systemd-run --user --scope -q -p MemoryMax=20G uv run --no-sync python -m src.scripts.run_e129_es --arm A --sigmas 0.003 0.01 0.03 --iters 15 --output-dir outputs/population_transformer/E129/pilot_A`
+
+| | recompensa f1+f2 (s42/43/44) | média | fold 0 média | LB média | LB s42 DE/dir/MMD/vario |
+|---|---|---|---|---|---|
+| original | 64,36 / 64,25 / 64,55 | 64,39 | 62,84 | 64,82 | 52,9/63,8/75,7/65,3 |
+| σ 0,003 | 63,68 / 64,29 / 64,52 | 64,17 (−0,22) | 62,59 (−0,25) | 64,55 (−0,27) | 52,2/63,3/74,1/64,9 |
+| σ 0,01 | 64,71 / 64,89 / 64,52 | 64,71 (+0,32) | 63,06 (+0,21) | 65,21 (+0,38) | 53,1/64,1/75,4/66,6 |
+| σ 0,03 | 64,96 / 65,02 / 65,10 | **65,02 (+0,64)** | **63,44 (+0,60)** | **65,50 (+0,68)** | 53,4/63,7/76,0/66,5 |
+
+**Leitura:** o ganho cresce com σ; em σ 0,03 cada seed fica acima de todas as seeds do original nos três quadros, e o fold 0 (reservado) acompanha a recompensa. A média da população subiu de 64,38 para 65,05 ao longo das 15 iterações, sem estabilizar. Ainda abaixo do critério (+1 no fold 0, 5 seeds). σ 0,003 não sai do ruído (diferença ± menor que o dp de avaliação). Ganho espalhado entre DE, MMD e variograma.
+
+**Decisão:** rodada principal com σ 0,03 (melhor recompensa; o fold 0 não foi usado na escolha): A-ES 100 iterações, A-hill (controle 1+λ: 30 candidatos u+σε, move para o melhor se superar o centro na mesma seed) 100 iterações, B-ES 60 iterações; final com 5 seeds. Três processos em paralelo com 5 threads BLAS cada (a 1ª tentativa sem limite de threads deu ~2,3× de lentidão por disputa de CPU e foi interrompida; parciais em `E129/main_*` sem `_t5`, descartadas). Saídas em `E129/main_{A_es,A_hill,B_es}_t5/`.
+
+### E129 fase 1b — rodada principal, σ 0,03 (2026-11-26/27)
+
+Comandos: `src/scripts/run_e129_es.py --sigmas 0.03 --final-seeds 42 43 44 45 46` com `--arm A --method es --iters 100`, `--arm A --method hill --iters 100` e `--arm B --method es --iters 60`, em paralelo, `OMP/OPENBLAS/MKL_NUM_THREADS=5`, `MemoryMax` 10–12 GB. A iteração 1 do A-ES reproduz o piloto bit a bit. Tempo: A ~135 s/iteração (3,8 h), B ~330 s/iteração (5,6 h). Seleção = iteração final (declarado antes; nada escolhido por fold 0/LB).
+
+| braço / método | recompensa f1+f2 | fold 0 (5 seeds) | LB (5 seeds) | LB DE/dir/MMD/vario | ‖u‖ rms |
+|---|---|---|---|---|---|
+| A original | 64,44 | 62,91 | 64,91 | 52,8/63,9/75,1/66,1 | 0 |
+| A ES (100 it.) | 66,93 (+2,49) | **65,43 (+2,52)**; seeds 65,12–65,79 | 67,43 (+2,52) | 54,7/65,8/78,4/69,0 | 0,030 |
+| A hill (100 it.) | 68,91 (+4,47) | **67,62 (+4,71)**; seeds 67,21–67,94 | **69,12 (+4,20)** | 57,4/66,1/78,5/73,3 | 0,295 |
+| B original | 60,62 | 59,25 | 60,00 | 48,5/58,1/68,0/64,8 | 0 |
+| B ES (60 it.) | 63,61 (+2,99) | **62,35 (+3,10)**; seeds 61,76–63,18 | 63,27 (+3,27) | 51,7/59,5/73,9/66,5 | 0,023 |
+
+Trajetória (fold 0, seed 42, a cada 10 iterações): A-ES 62,8 → 63,4 → 63,7 → 64,0 → 64,9 → 64,3 → 64,1 → 65,3 → 64,8 → 65,1 → 65,5; A-hill 62,8 → 64,0 → 65,7 → 65,5 → 66,4 → 65,7 → 67,2 → 67,2 → 67,5 → 67,1 → 67,5 (moveu em 97 de 100 iterações); B-ES 58,6 → 60,3 → 60,2 → 61,2 → 61,4 → 62,5 → 63,2. Nenhuma curva estabilizou.
+
+**Leitura:** (1) Critério declarado (+1 no fold 0, 5 seeds) atingido nos três; o fold 0 reservado acompanha a recompensa (diferença f0 − recompensa estável em ~−1,5), então não é sobreajuste às células dos folds 1+2. (2) Ganho em todos os componentes; o maior no variograma (+7,2 no hill) e no MMD (+3,4). (3) **A subida de encosta (hill) supera o ES** com o mesmo número de avaliações: ela andou 10× mais no espaço de pesos (‖u‖ 0,30 vs 0,03). O ES ficou limitado pelo passo α = σ/2 do artigo, não pela qualidade da direção; a comparação ES × hill está confundida pelo tamanho do passo. (4) O braço B (2 passos) ganha +3,1, mais que o A-ES na mesma escala de passo: otimizar a cadeia de ponta a ponta corrige parte da degradação do 2º passo.
+
+**Ressalva central:** a recompensa usa células do E10.5, o mesmo estágio do placar. O fold 0 e o LB são células diferentes, mas da mesma população. Portanto 69,12 **não** é uma previsão fora do tempo como era o 64,94 (checkpoint treinado só em E8.5→E9.5): é ajuste ao estágio-alvo. Ele mede quanto a métrica pode ser melhorada pelos pesos, não quanto o modelo prevê melhor um estágio não visto. Para isso falta a validação temporal (recompensa num estágio, teste no seguinte).
+
+**Artefatos (git-ignored):** `outputs/population_transformer/E129/main_{A_es,A_hill,B_es}_t5/` (`summary.json`, `<método>_sigma0.03/history.json`, `u_iterNNN.npy` por iteração, `run.log`). Parciais interrompidas em `E129/main_{A_es,A_hill,B_es}/` (sem uso).
+
+### E129 fase 1c — validação temporal (braço T), NEGATIVO (2026-11-27)
+
+**Desenho:** mesmo ES/hill (σ 0,03, 100 iterações, 15 pares, seeds iguais), mas a recompensa vem só da transição em que o checkpoint foi treinado: E8.5 real (pool 16.667) → E9.5 previsto (1.500, γ3), pontuado em 2 folds de 3.000 células do E9.5 (permutação rng(0), partes 0 e 1), referência = 10% do E8.5; âncoras medidas (piso = copiar o E8.5, DE/direção piso 0; teto = 1.500 células da parte 2 do E9.5). Teste = E9.5 real → E10.5 (γ3), em f0/f1/f2/LB, que agora ficam **todos** fora da otimização. Código: `--arm T` em `run_e129_es.py`; `Board.anchors` em `run_e129_es_cost.py` (padrão = âncoras oficiais, comportamento anterior inalterado). Comando: `run_e129_es --arm T --method {es,hill} --sigmas 0.03 --iters 100 --final-seeds 42 43 44 45 46 --output-dir outputs/population_transformer/E129/temporal_T_{es,hill}` (5 threads BLAS, em paralelo, ~3,4 h).
+
+| | recompensa E8.5→E9.5 | E10.5 fold 0 | hold-out 3 folds | LB | LB DE/dir/MMD/vario |
+|---|---|---|---|---|---|
+| original | 50,36 | 62,91 | 63,93 | 64,91 | 52,8/63,9/75,1/66,1 |
+| T ES | 61,44 (+11,1) | 60,98 (**−1,93**) | 62,08 (−1,85) | 62,75 (−2,16) | 51,1/62,4/71,8/64,1 |
+| T hill | 65,37 (+15,0) | 57,80 (**−5,11**) | 58,83 (−5,10) | 59,07 (−5,84) | 48,3/60,6/66,1/60,1 |
+
+Trajetória no fold 0 (seed 42): ES 62,8 → 62,6 → 62,9 → 62,2 → 61,6 → … → 60,8 (neutro até ~20 iterações, depois cai); hill 62,8 → 61,9 → 60,5 → 58,8 → … → 57,3 (cai desde o início). Todas as 5 seeds abaixo do original nos dois métodos.
+
+**Conclusão:** ajustar os pesos para maximizar a nota numa transição **piora** a transição seguinte, e piora mais quanto mais se ajusta (hill > ES). O ganho da fase 1b (até 69,12 no LB) é ajuste ao estágio-alvo, não melhora de previsão. Não há janela útil: o ES fica neutro só enquanto quase não se move. O ajuste por métrica aprende particularidades da transição recompensada (composição/escala daquele par de estágios) que não se repetem no par seguinte; isso bate com o que já se via nos γ (γ3 bom em 1 passo, ruim em 2).
+
+**Decisão:** não levar o ES/hill para o rollout do E12.5 (a recompensa disponível é sempre a transição anterior, exatamente o caso que falhou). Encerrar o E129 aqui. Se retomado, só com regularização explícita (ex.: recompensa em várias transições ao mesmo tempo, ou penalidade de distância ‖u‖), avaliada com este mesmo teste temporal.
+
+## E130 — Score local de 1 passo (E9.5 → E10.5) da receita da submissão "extra" (E094) (2026-12-01, só inferência)
+**Pergunta (responsável):** qual é o score de 1 passo da receita da submissão extra (E094 = E085 `prod_g1.5_all_f0.5` + corte 0,3), na mesma régua do E122?
+**Código:** `src/scripts/run_e130_extra_onestep.py` (importa as constantes do E122; o `main` do E122 é uma função única, então a sequência de passos foi repetida). Branch `togs`, não commitado.
+**Comando:** `uv run --no-sync python -m src.scripts.run_e130_extra_onestep`
+**Configuração:** régua do E109 (metade A do placar E10.5, referência E9.5, `lb_scale`); modelo seed 53 (checkpoint E077), seed 42; pool E9.5 real 16.667 (seed 1042) → 5.000 geradas → sorteios 42/43/44 de 1.500 uniformes (sem cota de dissecção, sangue natural). extra = γ 1,5/1,5, gate `all` fator 0,5, sem freio dentro do sangue, âncora no vizinho, corte x<0,3 → 0 em todas as células (sem corte 0,1 no sangue).
+**Controles:** sub1 1 passo = 58,62 (51,6 / 64,0 / 62,3 / 55,1), reproduz o E109; E121 = 61,68 ± 0,38 (51,75 / 65,4 / 67,8 / 60,2), reproduz o E122.
+**Resultado (total ± dp de 3 sorteios; DE / direção / MMD / variograma):**
+| receita | 1 passo |
+|---|---|
+| **extra (E094)** | **61,69 ± 0,38** (51,79 / 65,40 / 67,83 / 60,24) |
+| E121 (fator 0,25, corte 0,1 no sangue) | 61,68 ± 0,38 (51,75 / 65,40 / 67,82 / 60,23) |
+| 1ª submissão | 58,62 |
+**Leitura:** a extra empata com a E121 no 1 passo (+0,01, muito abaixo do dp 0,38): no E9.5 → E10.5 o fator do gate (0,5 vs 0,25) e o corte do sangue (0,3 vs 0,1) não mudam a nota, coerente com o E121 no proxy de 2 passos (+0,03). Ambas ficam +3,1 acima da 1ª e abaixo da 2ª (64,68 / 69,53), como já visto: o ensaio não prevê a ordem do LB no E12.5. O pool tem 3,4% de sangue (3,6% nos sorteios).
+**Artefatos (git-ignored):** `outputs/population_transformer/E130/` (`results.json`, `run.log`).
+**Decisão:** nenhuma; diagnóstico para a apresentação final.

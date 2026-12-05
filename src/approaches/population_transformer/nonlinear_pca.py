@@ -386,6 +386,63 @@ class GroupTransitionTransformer(nn.Module):
                 "latent_dispersion": torch.nn.functional.softplus(self.dispersion(hidden))}
 
 
+class ConditionedGroupTransitionTransformer(GroupTransitionTransformer):
+    """E125: GroupTransitionTransformer com embedding de condição somado a todos os tokens."""
+
+    def __init__(self, latent_dim: int, groups: int, model_dim: int, heads: int, layers: int, dropout: float,
+                 n_conditions: int, zero_init_center: bool = False):
+        super().__init__(latent_dim, groups, model_dim, heads, layers, dropout, zero_init_center)
+        self.condition_embedding = nn.Embedding(n_conditions, model_dim)
+
+    def forward(self, state: torch.Tensor, group_ids: torch.Tensor,
+                condition_ids: torch.Tensor) -> dict[str, torch.Tensor]:
+        hidden = self.encoder(self.projection(state) + self.group_embedding(group_ids)
+                              + self.condition_embedding(condition_ids)[:, None, :])
+        center = state[..., 1:1 + self.center_delta.out_features]
+        return {"proportion": torch.softmax(self.proportion(hidden).squeeze(-1), dim=-1),
+                "latent_mean": center + self.center_delta(hidden),
+                "latent_dispersion": torch.nn.functional.softplus(self.dispersion(hidden))}
+
+
+class SpatialGroupTransitionTransformer(nn.Module):
+    """Map one shared K-means population state (latent + canonical 3D spatial) to the next state."""
+
+    def __init__(self, latent_dim: int, groups: int, model_dim: int, heads: int, layers: int, dropout: float,
+                 spatial_dim: int = 3, zero_init_center: bool = False):
+        super().__init__()
+        self.latent_dim = int(latent_dim)
+        self.groups = int(groups)
+        self.spatial_dim = int(spatial_dim)
+        self.projection = nn.Linear(2 * self.latent_dim + 2 + 2 * self.spatial_dim, model_dim)
+        self.group_embedding = nn.Embedding(groups, model_dim)
+        layer = nn.TransformerEncoderLayer(model_dim, heads, model_dim * 2, dropout,
+                                           batch_first=True, activation="gelu", norm_first=True)
+        self.encoder = nn.TransformerEncoder(layer, layers)
+        self.proportion = nn.Linear(model_dim, 1)
+        self.center_delta = nn.Linear(model_dim, self.latent_dim)
+        self.dispersion = nn.Linear(model_dim, self.latent_dim)
+        self.spatial_center_delta = nn.Linear(model_dim, self.spatial_dim)
+        self.spatial_dispersion = nn.Linear(model_dim, self.spatial_dim)
+        if zero_init_center:
+            nn.init.zeros_(self.center_delta.weight)
+            nn.init.zeros_(self.center_delta.bias)
+            nn.init.zeros_(self.spatial_center_delta.weight)
+            nn.init.zeros_(self.spatial_center_delta.bias)
+
+    def forward(self, state: torch.Tensor, group_ids: torch.Tensor) -> dict[str, torch.Tensor]:
+        hidden = self.encoder(self.projection(state) + self.group_embedding(group_ids))
+        center = state[..., 1:1 + self.latent_dim]
+        sp_offset = 2 * self.latent_dim + 2
+        spatial_center = state[..., sp_offset:sp_offset + self.spatial_dim]
+        return {
+            "proportion": torch.softmax(self.proportion(hidden).squeeze(-1), dim=-1),
+            "latent_mean": center + self.center_delta(hidden),
+            "latent_dispersion": torch.nn.functional.softplus(self.dispersion(hidden)),
+            "spatial_center": spatial_center + self.spatial_center_delta(hidden),
+            "spatial_dispersion": torch.nn.functional.softplus(self.spatial_dispersion(hidden)),
+        }
+
+
 def distribution_loss(prediction: torch.Tensor, target: torch.Tensor, projections: torch.Tensor) -> torch.Tensor:
     """Permutation-invariant mean, dispersion and sliced-Wasserstein loss."""
     moment = (prediction.mean(1) - target.mean(1)).square().mean()

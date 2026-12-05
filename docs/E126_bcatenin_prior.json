@@ -1,0 +1,65 @@
+{
+  "descricao": "Prior de literatura para Mesp1-Cre; Ctnnb1 F/F em E8.75, aplicado só às células de grupos meso_card/meso_outro (candidata B do E126). Só genes do painel T3. 'direct' = medido em Mesp1-Cre;Ctnnb1 cKO no estágio certo (Klaus 2007); 'inferred' = outro Cre/estágio ou inferência de via. Genes com evidência direta de 'sem mudança' (Fgf8, Tbx5, Gata4, Hand2, Fgf10, Myl7) ficam de fora de propósito. Hand1 marcado como inferred porque a leitura automatizada pediu reconferência no PDF.",
+  "data": "2026-11-19",
+  "genes": {
+    "Isl1": {
+      "dir": "down",
+      "evidence": "direct",
+      "fold": 0.25
+    },
+    "Bmp4": {
+      "dir": "down",
+      "evidence": "direct",
+      "fold": 0.25
+    },
+    "Bmp2": {
+      "dir": "up",
+      "evidence": "direct"
+    },
+    "Hand1": {
+      "dir": "up",
+      "evidence": "inferred"
+    },
+    "Wnt2": {
+      "dir": "down",
+      "evidence": "inferred"
+    },
+    "Msx2": {
+      "dir": "down",
+      "evidence": "inferred"
+    },
+    "Hey2": {
+      "dir": "down",
+      "evidence": "inferred"
+    },
+    "Pitx2": {
+      "dir": "down",
+      "evidence": "inferred"
+    },
+    "Tbx3": {
+      "dir": "down",
+      "evidence": "inferred"
+    },
+    "Tbx2": {
+      "dir": "down",
+      "evidence": "inferred"
+    },
+    "Tgfb2": {
+      "dir": "down",
+      "evidence": "inferred"
+    },
+    "Dkk1": {
+      "dir": "down",
+      "evidence": "inferred"
+    }
+  },
+  "citations": [
+    "Klaus A, Saga Y, Taketo MM, Tzahor E, Birchmeier W. PNAS 2007;104:18531-18536. doi:10.1073/pnas.0703113104 (Isl1, Bmp4 DOWN; Bmp2 UP no OFT; eHand/Hand1 expandido; Fgf8, Tbx5, Gata4, Hand2 inalterados)",
+    "Lin L et al. PNAS 2007;104:9313-9318. doi:10.1073/pnas.0700923104 (Pitx2, Tbx3, Tbx2 DOWN em E9.5, Isl1-Cre)",
+    "Ai D et al. PNAS 2007;104:9319-9324. doi:10.1073/pnas.0701212104 (Bmp4, Tgfb2 DOWN)",
+    "Kwon C et al. PNAS 2007;104:10894-10899. doi:10.1073/pnas.0704044104 (Hey2 DOWN)",
+    "Klaus A et al. PNAS 2012;109:10921-10926. doi:10.1073/pnas.1121236109 (Wnt2, Msx2, Dkk1 como leitura de Wnt)",
+    "Cohen ED et al. J Clin Invest 2007;117:1794-1804. doi:10.1172/JCI31731"
+  ],
+  "revisao_2026-11-19": "Isl1 e Bmp4 com fold 0,25 ('fortemente reduzido'/'quase ausente' em Klaus 2007); prior aplicado também aos grupos 'excl' (flag --prior-lineages), após a sanidade do pseudobulk mostrar efeito engolido pela composição."
+}
